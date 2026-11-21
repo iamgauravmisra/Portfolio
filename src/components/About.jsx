@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, ArrowUpRight, Code2, Award, BookOpen, Sparkles } from 'lucide-react';
+import { GraduationCap, ArrowUpRight, School } from 'lucide-react';
 import { personalInfo, education } from '../data/portfolioData';
 
 export default function About() {
@@ -18,14 +18,14 @@ export default function About() {
             Professional Summary
           </span>
           <span className="text-xs font-mono font-semibold text-[#455ce9]">
-            B.Tech CSE • CGPA {education.cgpa}
+            B.Tech CSE • {education.period}
           </span>
         </div>
 
         {/* Big Statement */}
         <div className="max-w-4xl mb-16 sm:mb-20">
           <h3 className="text-2xl sm:text-4xl md:text-5xl font-medium text-[#1c1d20] tracking-tight leading-snug">
-            Computer Science student with expertise in MERN stack development and hands-on experience building scalable, production-ready applications.
+            Final-year B.Tech Computer Science student with hands-on internship experience in full-stack web and mobile development, GenAI systems, and production engineering.
           </h3>
         </div>
 
@@ -45,7 +45,7 @@ export default function About() {
                   key={i}
                   className="p-5 rounded-2xl bg-white border border-black/10 shadow-sm flex flex-col justify-center"
                 >
-                  <span className="text-xl sm:text-2xl font-bold text-[#1c1d20] font-mono">
+                  <span className="text-lg sm:text-xl font-bold text-[#1c1d20] font-mono">
                     {stat.value}
                   </span>
                   <span className="text-xs text-slate-500 mt-1 font-medium">
@@ -74,9 +74,6 @@ export default function About() {
 
                 <div className="flex items-center gap-2">
                   <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#455ce9]/10 text-[#455ce9] border border-[#455ce9]/20">
-                    CGPA: {education.cgpa}
-                  </span>
-                  <span className="text-xs font-mono text-slate-500">
                     {education.period}
                   </span>
                 </div>

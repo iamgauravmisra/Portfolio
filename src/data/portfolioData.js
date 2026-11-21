@@ -2,16 +2,16 @@ export const personalInfo = {
   name: "Gaurav Mishra",
   shortName: "GM",
   role: "Full Stack Developer & Software Engineer",
-  tagline: "Specializing in MERN Stack, real-time WebSocket systems, and scalable full-stack web applications.",
-  status: "Available for full-time & freelance opportunities",
+  tagline: "Specializing in Full-Stack Web & Mobile development, Python, React, Node.js, and GenAI / RAG systems.",
+  status: "Available for full-time opportunities",
   location: "Satna, Madhya Pradesh, India",
-  phone: "+91-6394482175",
+  phone: "+91 6394482175",
   email: "iamgauravmisra@gmail.com",
   secondaryEmail: "gauravmishrawork@gmail.com",
   portfolioUrl: "https://iamgauravmisra.vercel.app",
   socials: {
     github: "https://github.com/iamgauravmisra",
-    linkedin: "https://www.linkedin.com/in/gaurav-mishra-8aa936288/",
+    linkedin: "https://www.linkedin.com/in/gaurav-mishra-8aa936288",
     twitter: "https://x.com/gaurav_misra_",
     email: "mailto:iamgauravmisra@gmail.com"
   },
@@ -19,181 +19,172 @@ export const personalInfo = {
   avatarUrl: "/gaurav-profile.jpg",
   avatarFallback: "/gaurav.JPG",
   summary: [
-    "Computer Science student with expertise in MERN stack development and hands-on experience building scalable applications with focus on performance optimization, system design, and delivering exceptional user experiences.",
-    "Strong foundation in Data Structures, Algorithms, DBMS, and software design principles with proven ability to implement complex application logic and RESTful APIs for production-ready applications."
+    "Final-year B.Tech Computer Science student (2023–2027) with hands-on internship experience in full-stack web and mobile application development. Skilled in React, React Native, Node.js, Python, and SQL, building reliable applications and contributing to real production systems.",
+    "Experienced in engineering Retrieval-Augmented Generation (RAG) pipelines, low-latency FAISS vector search, real-time WebSocket architectures, and automated end-to-end testing to deliver robust user experiences."
   ],
   stats: [
-    { label: "B.Tech CSE CGPA", value: "8.38 / 10.0" },
-    { label: "DSA Problems Solved", value: "300+ Solved" },
-    { label: "GitHub Contributions", value: "200+ Active" },
-    { label: "Blog Readers", value: "1,000+ / mo" }
+    { label: "B.Tech CSE", value: "2023 — 2027" },
+    { label: "DSA Problems Solved", value: "50+ Solved" },
+    { label: "Production Role", value: "Software Eng. Intern" },
+    { label: "College Hackathon", value: "1st Place Winner" }
   ]
 };
 
 export const technicalSkills = {
   languages: [
-    { name: "JavaScript", type: "Core" },
-    { name: "Java", type: "OOP & DSA" },
+    { name: "Python", type: "Core & AI" },
+    { name: "JavaScript (ES6+)", type: "Core Web" },
     { name: "C++", type: "Algorithms" },
-    { name: "Python", type: "Backend & Scripting" },
-    { name: "SQL", type: "Relational Queries" },
-    { name: "HTML5", type: "Semantic Markup" },
-    { name: "CSS3", type: "Modern Styling" }
+    { name: "Java", type: "OOP & Backend" },
+    { name: "SQL", type: "Relational Queries" }
   ],
-  frontend: [
-    { name: "React.js", type: "Core UI" },
-    { name: "Redux", type: "State Architecture" },
-    { name: "Redux Toolkit", type: "Store Management" },
-    { name: "Tailwind CSS", type: "Utility Styling" },
-    { name: "Bootstrap", type: "Framework" },
-    { name: "Material-UI", type: "Component System" },
-    { name: "Responsive Design", type: "Cross-Device UX" }
-  ],
-  backend: [
+  webAndMobile: [
+    { name: "React", type: "Frontend UI" },
+    { name: "React Native", type: "Mobile Apps" },
     { name: "Node.js", type: "Runtime Environment" },
-    { name: "Express.js", type: "Web Framework" },
-    { name: "RESTful APIs", type: "API Architecture" },
-    { name: "JWT Authentication", type: "Role-Based Security" },
-    { name: "WebSocket / Socket.io", type: "Real-Time Bi-directional" }
+    { name: "Express.js", type: "REST APIs" },
+    { name: "Socket.IO", type: "Real-Time WebSockets" },
+    { name: "Tailwind CSS", type: "Utility Styling" },
+    { name: "HTML5 / CSS3", type: "Semantic Design" },
+    { name: "Streamlit", type: "Data Apps" }
+  ],
+  aiDataAutomation: [
+    { name: "LangChain", type: "RAG & LLM Workflows" },
+    { name: "FAISS", type: "Vector Indexing" },
+    { name: "RAG Architecture", type: "Document Grounding" },
+    { name: "Scikit-Learn", type: "Machine Learning" },
+    { name: "Pandas", type: "Data Processing" },
+    { name: "Selenium", type: "Browser Automation" },
+    { name: "OAuth 2.0", type: "Authentication" },
+    { name: "Application Testing", type: "Functional & E2E" }
   ],
   databasesAndTools: [
+    { name: "PostgreSQL", type: "Relational DBMS" },
     { name: "MongoDB", type: "NoSQL Database" },
     { name: "MySQL", type: "Relational DBMS" },
-    { name: "Git", type: "Version Control" },
-    { name: "GitHub", type: "Collaboration & CI" },
-    { name: "Postman", type: "API Testing" },
-    { name: "npm", type: "Package Management" },
-    { name: "Vercel", type: "Cloud Deployment" },
-    { name: "Netlify", type: "Web Hosting" }
+    { name: "Git & GitHub", type: "Version Control" },
+    { name: "Render", type: "Cloud Deployment" },
+    { name: "Vercel", type: "Web Hosting" },
+    { name: "Postman", type: "API Testing" }
   ]
 };
 
 export const projectsData = [
   {
-    id: "chessmaster",
-    title: "ChessMaster",
-    subtitle: "Real-Time Multiplayer Chess Application",
-    stackSummary: "React.js, Node.js, MongoDB, Socket.io",
-    category: "Full Stack",
+    id: "pdf-rag-assistant",
+    title: "PDF RAG Assistant",
+    subtitle: "Conversational Q&A Over Documents with Grounded Citations",
+    stackSummary: "Python, LangChain, FAISS, Streamlit, PyPDF",
+    category: "AI & Retrieval Systems",
     featured: true,
-    image: "https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=1200&h=800&fit=crop&q=80",
-    liveUrl: "https://minorproject-chessmaster.vercel.app/",
-    githubUrl: "https://github.com/iamgauravmisra",
-    technologies: ["React.js", "Node.js", "MongoDB", "Socket.io", "Express.js", "Tailwind CSS"],
+    image: "/pdf-rag-assistant.jpg",
+    liveUrl: "https://pdf-rag-assistant-vits.streamlit.app/",
+    githubUrl: "https://github.com/iamgauravmisra/PDF-RAG-Assistant-",
+    technologies: ["Python", "LangChain", "FAISS", "Streamlit", "PyPDF", "Vector Embeddings"],
     highlights: [
-      "Engineered full-stack chess application with real-time multiplayer functionality supporting 100+ concurrent games using WebSocket technology and optimized React state management.",
-      "Implemented complex game logic engine with move validation and check/checkmate detection achieving 99.9% accuracy.",
-      "Built responsive UI with drag-and-drop functionality and sub-100ms latency for seamless gameplay experience.",
-      "Developed RESTful APIs with Express.js and MongoDB for user authentication and game history tracking."
+      "Built a Retrieval-Augmented Generation (RAG) web application enabling conversational Q&A over uploaded PDF documents with source-grounded citations.",
+      "Engineered an automated document ingestion pipeline using PyPDF and recursive text chunking, storing vector embeddings in a FAISS index for low-latency semantic search.",
+      "Deployed a responsive live web application on Streamlit Community Cloud with real-time query responses and page-level reference verification."
     ],
     metrics: [
-      { label: "Concurrent Games", value: "100+ Supported" },
-      { label: "Logic Accuracy", value: "99.9%" },
+      { label: "Search Index", value: "FAISS Vectors" },
+      { label: "Grounding", value: "Source Citations" },
+      { label: "Deployment", value: "Streamlit Cloud" }
+    ]
+  },
+  {
+    id: "chessmaster",
+    title: "Real-Time Online Chess Platform",
+    subtitle: "Two-Player Live Matches & Move Validation Engine",
+    stackSummary: "React, Node.js, Socket.IO, Chess.js",
+    category: "Full Stack & WebSockets",
+    featured: false,
+    image: "https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=1200&h=800&fit=crop&q=80",
+    liveUrl: "https://minorproject-chessmaster.vercel.app/login",
+    githubUrl: "https://github.com/iamgauravmisra/Chess-MinorProject",
+    technologies: ["React", "Node.js", "Socket.IO", "Chess.js", "Express.js", "Tailwind CSS"],
+    highlights: [
+      "Built a multiplayer chess web app supporting live two-player matches, server-side move validation, and real-time board updates over WebSockets.",
+      "Engineered fully responsive UI layout ensuring smooth, lag-free matches across both desktop and mobile web browsers.",
+      "Integrated Chess.js rules engine for turn management, legal move calculations, check/checkmate detection, and board state synchronization."
+    ],
+    metrics: [
+      { label: "Sync Engine", value: "Socket.IO" },
+      { label: "Move Logic", value: "Chess.js Engine" },
       { label: "Latency", value: "<100ms" }
     ]
   },
   {
-    id: "ecommerce-platform",
-    title: "E-Commerce Platform",
-    subtitle: "Full-Stack Online Store with Admin Dashboard",
-    stackSummary: "MERN Stack, Redux, JWT, Payment Integration",
-    category: "Full Stack",
+    id: "heart-disease-predictor",
+    title: "Heart Disease Predictor Web App",
+    subtitle: "Supervised Clinical Risk Classification System",
+    stackSummary: "Python, Scikit-Learn, Streamlit, Pandas, Joblib",
+    category: "Machine Learning & Health",
     featured: false,
-    image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=1200&h=800&fit=crop&q=80",
-    liveUrl: "https://github.com/iamgauravmisra",
-    githubUrl: "https://github.com/iamgauravmisra",
-    technologies: ["React.js", "Redux", "Node.js", "Express.js", "MongoDB", "JWT", "Stripe API"],
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=800&fit=crop&q=80",
+    liveUrl: "https://cardiopredicter.streamlit.app/",
+    githubUrl: "https://github.com/iamgauravmisra/Heart_Disease_Predictor",
+    technologies: ["Python", "Scikit-Learn", "Streamlit", "Pandas", "Joblib", "Machine Learning"],
     highlights: [
-      "Developed scalable e-commerce platform with dynamic product catalog, shopping cart, and secure payment processing.",
-      "Created admin panel for inventory management with full CRUD operations and real-time stock tracking for 1000+ products.",
-      "Implemented JWT authentication with role-based access control (RBAC) securing customer data and administrative privileges.",
-      "Optimized MongoDB queries with indexing and pagination, successfully reducing API response time by 60%."
+      "Trained a classification model on clinical health records to predict heart disease risk and serialized the full preprocessing and inference pipeline with Joblib.",
+      "Developed an interactive web interface with Streamlit for quick biometric input parameter testing and instant patient risk scoring.",
+      "Hosted the machine learning web application on Streamlit Community Cloud for public access and demonstration."
     ],
     metrics: [
-      { label: "Catalog Products", value: "1,000+ Tracked" },
-      { label: "API Query Speedup", value: "60% Faster" },
-      { label: "Security", value: "JWT & RBAC" }
-    ]
-  },
-  {
-    id: "task-management",
-    title: "Task Management System",
-    subtitle: "Collaborative Kanban Board & Activity Feed",
-    stackSummary: "React.js, Node.js, MongoDB, Redux Toolkit",
-    category: "Full Stack",
-    featured: false,
-    image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&h=800&fit=crop&q=80",
-    liveUrl: "https://github.com/iamgauravmisra",
-    githubUrl: "https://github.com/iamgauravmisra",
-    technologies: ["React.js", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "WebSocket"],
-    highlights: [
-      "Built collaborative Kanban board with fluid drag-and-drop interface supporting synchronized team workflows for 50+ users.",
-      "Implemented real-time notifications using WebSocket for instant task updates, assignments, and live activity feeds.",
-      "Designed RESTful API with filtering, sorting, and multi-field search handling 10,000+ tasks with indexed MongoDB queries."
-    ],
-    metrics: [
-      { label: "Concurrent Teams", value: "50+ Users" },
-      { label: "Tasks Capacity", value: "10,000+ Indexed" },
-      { label: "Updates", value: "Real-Time Sockets" }
+      { label: "ML Model", value: "Scikit-Learn" },
+      { label: "Serialization", value: "Joblib Pipeline" },
+      { label: "Hosting", value: "Streamlit Cloud" }
     ]
   }
 ];
 
 export const education = {
-  institution: "Vindhya Institute of Technology & Science",
-  degree: "Bachelor of Technology in Computer Science and Engineering",
-  cgpa: "8.38 / 10.0",
+  institution: "VITS Satna (RGPV, Bhopal, MP)",
+  degree: "B.Tech in Computer Science and Engineering",
   location: "Satna, Madhya Pradesh",
-  period: "Aug 2023 — May 2027",
+  period: "2023 — 2027",
   coursework: [
-    "Data Structures & Algorithms",
+    "Data Structures & Algorithms (DSA)",
+    "Object-Oriented Programming (OOP)",
     "Database Management Systems (DBMS)",
-    "Object-Oriented Programming (Java/C++)",
     "Operating Systems & Computer Networks",
-    "Software Engineering & System Design"
+    "Problem Solving & Application Testing"
+  ],
+  schooling: [
+    { school: "Ashok Public School, Karwi, Uttar Pradesh (CBSE)", title: "Class XII (PCM)", status: "Completed" },
+    { school: "Ashok Public School, Karwi, Uttar Pradesh (CBSE)", title: "Class X (Matriculation)", status: "Completed" }
   ]
 };
 
 export const achievements = [
   {
-    title: "300+ DSA Problems Solved",
-    description: "Solved 300+ Data Structures and Algorithms problems across LeetCode, HackerRank, and CodeChef platforms, strengthening core algorithmic efficiency and problem-solving.",
+    title: "Hackathon Winner (1st Place)",
+    description: "Won first place in the College Hackathon by developing an IoT-based pothole detection system utilizing ESP32-CAM, MPU-6050 accelerometer, and GPS modules for real-time hazard identification.",
+    tag: "Hardware & IoT Innovation",
+    highlight: "1st Place Winner"
+  },
+  {
+    title: "50+ DSA Problems Solved",
+    description: "Solved 50+ Data Structures and Algorithms problems across LeetCode, GeeksforGeeks, CodeForces, and CodeChef, strengthening core algorithmic efficiency, problem-solving, and clean code principles.",
     tag: "Algorithms & Problem Solving",
-    highlight: "300+ Problems"
-  },
-  {
-    title: "Active Open-Source Contributor",
-    description: "Active contributor on GitHub with 200+ contributions and well-documented personal open-source repositories and utility projects.",
-    tag: "Community & Collaboration",
-    highlight: "200+ Contributions"
-  },
-  {
-    title: "Industry Certifications",
-    description: "Completed professional certifications in Advanced JavaScript, React.js, Node.js, and MongoDB from Udemy, Coursera, and FreeCodeCamp.",
-    tag: "Continuous Learning",
-    highlight: "MERN Stack Certified"
-  },
-  {
-    title: "Technical Blog Writer",
-    description: "Authored technical articles and guides sharing full-stack development tutorials, MERN architecture, and JavaScript best practices reaching 1,000+ monthly readers.",
-    tag: "Technical Writing",
-    highlight: "1,000+ Readers/mo"
+    highlight: "50+ Problems"
   }
 ];
 
 export const professionalExperience = [
   {
-    role: "Freelance Full-Stack Developer",
-    organization: "Self-Employed / Client Projects",
-    period: "2023 — Present",
-    type: "Contract & Client Engagements",
-    description: "Delivering bespoke, high-performance web applications and responsive user interfaces with modern JavaScript, React, and Node.js.",
+    role: "Software Engineering Intern",
+    organization: "Dream Filler",
+    location: "Satna, Madhya Pradesh",
+    period: "April 2026 — Present",
+    type: "Internship",
+    description: "Developing production full-stack mobile applications, backend REST APIs, automated social media workflows, and quality assurance testing suites for industrial transport and mining operations.",
     contributions: [
-      "Architecting end-to-end web applications with React, Tailwind CSS, Express, and MongoDB.",
-      "Implementing JWT-secured APIs, database indexing, and responsive user interfaces with sub-second page loads.",
-      "Collaborating directly with clients to translate functional specifications into reliable code."
+      "Built a full-stack mobile application for transport and mining operations, handling backend REST APIs, database queries, and server-side pagination for large record sets.",
+      "Integrated OAuth login flows and created an automated workflow to generate and publish Instagram posts.",
+      "Worked on updating existing production projects and ran functional and end-to-end tests across multiple applications to catch and fix bugs before release."
     ],
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Git"]
+    technologies: ["React Native", "Node.js", "Express.js", "REST APIs", "OAuth", "Social Media Automation", "Application Testing", "SQL", "Git"]
   }
 ];
 
@@ -201,7 +192,6 @@ export const navigationItems = [
   { name: "Work", href: "#work" },
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
-  { name: "Achievements", href: "#achievements" },
-  { name: "Education", href: "#education" },
+  { name: "Experience", href: "#experience" },
   { name: "Contact", href: "#contact" }
 ];

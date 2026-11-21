@@ -4,8 +4,8 @@ import { technicalSkills } from '../data/portfolioData';
 export default function Skills() {
   const categories = [
     { title: "Programming Languages", skills: technicalSkills.languages },
-    { title: "Frontend Development", skills: technicalSkills.frontend },
-    { title: "Backend & Systems", skills: technicalSkills.backend },
+    { title: "Web & Mobile Development", skills: technicalSkills.webAndMobile },
+    { title: "AI, Data & Automation", skills: technicalSkills.aiDataAutomation },
     { title: "Databases & Tools", skills: technicalSkills.databasesAndTools },
   ];
 
@@ -33,11 +33,13 @@ export default function Skills() {
               <div>
                 <h4 className="text-lg font-bold text-[#1c1d20] tracking-tight mb-6 flex items-center justify-between">
                   <span>{cat.title}</span>
-                  <span className="text-xs font-mono font-semibold text-[#455ce9] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">{cat.skills.length}</span>
+                  <span className="text-xs font-mono font-semibold text-[#455ce9] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
+                    {cat.skills?.length || 0}
+                  </span>
                 </h4>
 
                 <div className="space-y-2.5">
-                  {cat.skills.map((skill) => (
+                  {cat.skills?.map((skill) => (
                     <div
                       key={skill.name}
                       className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs hover:bg-slate-100 transition-colors"

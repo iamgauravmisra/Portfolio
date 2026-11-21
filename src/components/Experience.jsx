@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Briefcase, GraduationCap, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Award, Briefcase, GraduationCap, CheckCircle2, School } from 'lucide-react';
 import { achievements, professionalExperience, education } from '../data/portfolioData';
 
 export default function Experience() {
@@ -12,8 +12,8 @@ export default function Experience() {
           <span className="text-xs uppercase font-mono tracking-widest text-slate-500">
             Achievements & Experience
           </span>
-          <span className="text-xs font-mono text-slate-500">
-            Resume Record
+          <span className="text-xs font-mono font-semibold text-[#455ce9]">
+            Directly from Resume
           </span>
         </div>
 
@@ -80,10 +80,10 @@ export default function Experience() {
                       {exp.role}
                     </h4>
                     <span className="text-xs font-mono text-slate-500 block mt-0.5">
-                      {exp.organization} — {exp.type}
+                      {exp.organization} • {exp.location} — {exp.type}
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1 rounded-full border border-slate-200 self-start">
+                  <span className="text-xs font-mono text-[#455ce9] bg-blue-50 px-3 py-1 rounded-full border border-blue-100 font-semibold self-start">
                     {exp.period}
                   </span>
                 </div>
@@ -127,10 +127,10 @@ export default function Experience() {
             <div className="p-7 rounded-3xl bg-white border border-black/10 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-[#455ce9] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
-                  CGPA: {education.cgpa}
+                  {education.period}
                 </span>
                 <span className="text-xs font-mono text-slate-500">
-                  {education.period}
+                  {education.location}
                 </span>
               </div>
 
@@ -139,7 +139,7 @@ export default function Experience() {
               </h4>
 
               <p className="text-xs text-slate-500 leading-relaxed">
-                {education.institution}, {education.location}
+                {education.institution}
               </p>
 
               <div className="pt-4 border-t border-black/5">
@@ -155,6 +155,20 @@ export default function Experience() {
                   ))}
                 </ul>
               </div>
+
+              {education.schooling && (
+                <div className="pt-4 border-t border-black/5 space-y-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">
+                    Secondary & Higher Secondary
+                  </span>
+                  {education.schooling.map((item, idx) => (
+                    <div key={idx} className="flex items-center justify-between text-xs font-mono text-slate-600">
+                      <span className="truncate pr-2">{item.title}</span>
+                      <span className="text-[11px] text-slate-400 flex-shrink-0">{item.status}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
