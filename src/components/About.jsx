@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, ArrowUpRight, School } from 'lucide-react';
+import { GraduationCap, ArrowUpRight } from 'lucide-react';
 import { personalInfo, education } from '../data/portfolioData';
 
 export default function About() {
@@ -9,11 +9,11 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="py-24 sm:py-36 bg-[#f8f9fa] relative border-t border-black/10">
+    <section id="about" className="py-20 sm:py-28 bg-[#f8f9fa] relative border-t border-black/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
         
         {/* Header Tag */}
-        <div className="flex items-center justify-between pb-8 mb-12 border-b border-black/10">
+        <div className="flex items-center justify-between pb-6 mb-10 border-b border-black/10">
           <span className="text-xs uppercase font-mono tracking-widest text-slate-500">
             Professional Summary
           </span>
@@ -23,29 +23,29 @@ export default function About() {
         </div>
 
         {/* Big Statement */}
-        <div className="max-w-4xl mb-16 sm:mb-20">
-          <h3 className="text-2xl sm:text-4xl md:text-5xl font-medium text-[#1c1d20] tracking-tight leading-snug">
+        <div className="max-w-4xl mb-12 sm:mb-14">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-medium text-[#1c1d20] tracking-tight leading-snug">
             Final-year B.Tech Computer Science student with hands-on internship experience in full-stack web and mobile development, GenAI systems, and production engineering.
           </h3>
         </div>
 
         {/* Narrative & Metrics */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
           {/* Left Column: Full Resume Summary */}
-          <div className="lg:col-span-8 space-y-6 text-[#575b63] text-base sm:text-lg leading-relaxed font-normal">
+          <div className="lg:col-span-8 space-y-6 text-[#575b63] text-base leading-relaxed font-normal">
             {personalInfo.summary.map((para, i) => (
               <p key={i}>{para}</p>
             ))}
 
             {/* Quick Metrics Bar from Resume */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
               {personalInfo.stats.map((stat, i) => (
                 <div
                   key={i}
-                  className="p-5 rounded-2xl bg-white border border-black/10 shadow-sm flex flex-col justify-center"
+                  className="p-4 sm:p-5 rounded-2xl bg-white border border-black/10 shadow-sm flex flex-col justify-center"
                 >
-                  <span className="text-lg sm:text-xl font-bold text-[#1c1d20] font-mono">
+                  <span className="text-lg sm:text-xl font-bold text-[#1c1d20] font-mono tabular-nums">
                     {stat.value}
                   </span>
                   <span className="text-xs text-slate-500 mt-1 font-medium">
@@ -56,7 +56,7 @@ export default function About() {
             </div>
 
             {/* Education Spotlight Card */}
-            <div className="p-7 rounded-2xl bg-white border border-black/10 shadow-sm mt-8">
+            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-black/10 shadow-sm mt-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-[#455ce9]/10 text-[#455ce9]">
@@ -97,12 +97,12 @@ export default function About() {
 
           </div>
 
-          {/* Right Column: Giant Circular Button */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center pt-8">
+          {/* Right Column: Circular Connect Button */}
+          <div className="lg:col-span-4 flex flex-col items-center justify-center pt-4">
             <a
               href="#contact"
               onClick={scrollToContact}
-              className="btn-round w-44 h-44 sm:w-52 sm:h-52 group shadow-xl"
+              className="btn-round w-44 h-44 sm:w-48 sm:h-48 group shadow-lg"
               aria-label="Get in touch"
             >
               <div className="btn-fill" />
@@ -116,7 +116,7 @@ export default function About() {
               </div>
             </a>
 
-            <div className="mt-8 text-center text-xs font-mono text-slate-500 space-y-1">
+            <div className="mt-6 text-center text-xs font-mono text-slate-500 space-y-1">
               <span className="block text-[#1c1d20] font-semibold">{personalInfo.phone}</span>
               <span className="block">{personalInfo.email}</span>
             </div>

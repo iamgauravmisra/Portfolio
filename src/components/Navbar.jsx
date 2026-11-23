@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { X } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Navbar({ activeSection }) {
@@ -8,7 +8,7 @@ export default function Navbar({ activeSection }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 200) {
+      if (window.scrollY > 150) {
         setShowFixedNav(true);
       } else {
         setShowFixedNav(false);
@@ -18,13 +18,39 @@ export default function Navbar({ activeSection }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const handleScrollTo = (e, id) => {
     e.preventDefault();
+    setIsMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      // Small timeout to allow overlay unmount before smooth scroll
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
     }
-    setIsMenuOpen(false);
   };
 
   const navLinks = [
@@ -38,7 +64,7 @@ export default function Navbar({ activeSection }) {
   return (
     <>
       {/* Top Main Navigation Bar */}
-      <header className="absolute top-0 left-0 right-0 z-40 px-6 sm:px-12 py-8 flex items-center justify-between pointer-events-auto">
+      <header className="absolute top-0 left-0 right-0 z-30 px-6 sm:px-12 py-8 flex items-center justify-between pointer-events-auto">
         
         {/* Left: Signature "Code by Gaurav Mishra" */}
         <a
@@ -52,7 +78,7 @@ export default function Navbar({ activeSection }) {
           <span className="font-semibold text-[#1c1d20] tracking-tight">Mishra</span>
         </a>
 
-        {/* Right: Clean Text Navigation Links */}
+        {/* Right: Clean Text Navigation Links (Desktop) */}
         <nav aria-label="Desktop Nav" className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
@@ -66,37 +92,40 @@ export default function Navbar({ activeSection }) {
                 }`}
               >
                 <span>{link.name}</span>
-                {isActive ? (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#1c1d20]" />
-                ) : (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#1c1d20] opacity-0 group-hover:opacity-100 transition-opacity" />
-                )}
+                <span
+                  className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#1c1d20] transition-opacity ${
+                    isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                  }`}
+                />
               </a>
             );
           })}
         </nav>
       </header>
 
-      {/* Floating Magnetic Hamburger Button */}
+      {/* Floating Magnetic Hamburger Button
+          - Always visible and active on mobile (< md)
+          - On desktop (>= md), appears when scrolled or when menu is open */}
       <div
-        className={`fixed top-6 right-6 sm:top-8 sm:right-10 z-50 transition-all duration-500 ease-out ${
+        className={`fixed top-5 right-5 sm:top-8 sm:right-10 z-[60] transition-all duration-300 ease-out ${
           showFixedNav || isMenuOpen
             ? 'opacity-100 scale-100 pointer-events-auto'
-            : 'opacity-0 scale-75 pointer-events-none md:opacity-0 md:pointer-events-none opacity-100 scale-100 pointer-events-auto'
+            : 'opacity-100 scale-100 pointer-events-auto md:opacity-0 md:scale-75 md:pointer-events-none'
         }`}
       >
         <button
           type="button"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle Navigation Menu"
-          className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white hover:bg-[#455ce9] border border-black/10 text-[#1c1d20] hover:text-white flex flex-col items-center justify-center gap-1.5 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 group"
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+          className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-white hover:bg-[#455ce9] border border-black/10 text-[#1c1d20] hover:text-white flex flex-col items-center justify-center gap-1.5 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455ce9]"
         >
           {isMenuOpen ? (
-            <X size={24} />
+            <X size={24} className="transition-transform duration-200" />
           ) : (
             <>
-              <span className="w-6 h-0.5 bg-[#1c1d20] group-hover:bg-white rounded-full transition-all duration-300" />
-              <span className="w-6 h-0.5 bg-[#1c1d20] group-hover:bg-white rounded-full transition-all duration-300" />
+              <span className="w-5 sm:w-6 h-0.5 bg-[#1c1d20] group-hover:bg-white rounded-full transition-all duration-300" />
+              <span className="w-5 sm:w-6 h-0.5 bg-[#1c1d20] group-hover:bg-white rounded-full transition-all duration-300" />
             </>
           )}
         </button>
@@ -104,28 +133,46 @@ export default function Navbar({ activeSection }) {
 
       {/* Full-Screen Overlay Navigation Menu */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-white/98 backdrop-blur-2xl flex flex-col justify-between p-8 sm:p-16 animate-fadeIn">
-          
-          <div className="flex justify-between items-center border-b border-black/10 pb-6">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation Menu"
+          className="fixed inset-0 z-50 bg-white/98 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-12 md:p-16 overflow-y-auto"
+        >
+          {/* Header row in overlay */}
+          <div className="flex justify-between items-center border-b border-black/10 pb-6 pr-16 sm:pr-20">
             <span className="text-xs uppercase font-mono text-slate-500 tracking-widest">
               Navigation
             </span>
           </div>
 
-          <div className="flex flex-col gap-5 sm:gap-7 my-auto">
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => handleScrollTo(e, link.id)}
-                className="text-4xl sm:text-6xl font-bold text-slate-700 hover:text-[#1c1d20] hover:translate-x-3 transition-all duration-300 flex items-center justify-between group"
-              >
-                <span>{link.name}</span>
-                <span className="w-3 h-3 rounded-full bg-[#455ce9] opacity-0 group-hover:opacity-100 transition-opacity" />
-              </a>
-            ))}
-          </div>
+          {/* Nav links */}
+          <nav className="flex flex-col gap-4 sm:gap-6 my-auto py-8">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => handleScrollTo(e, link.id)}
+                  className={`text-3xl sm:text-5xl md:text-6xl font-bold transition-all duration-300 flex items-center justify-between group py-1 ${
+                    isActive
+                      ? 'text-[#1c1d20] translate-x-2'
+                      : 'text-slate-600 hover:text-[#1c1d20] hover:translate-x-2'
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full bg-[#455ce9] transition-opacity ${
+                      isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </nav>
 
+          {/* Socials & Email footer in overlay */}
           <div className="border-t border-black/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-slate-500">
             <div className="flex items-center gap-6">
               <a
@@ -153,7 +200,12 @@ export default function Navbar({ activeSection }) {
                 Twitter
               </a>
             </div>
-            <span className="text-[#1c1d20] font-semibold">{personalInfo.email}</span>
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="text-[#1c1d20] font-semibold hover:text-[#455ce9] transition-colors"
+            >
+              {personalInfo.email}
+            </a>
           </div>
 
         </div>

@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowDownRight } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Hero() {
@@ -11,11 +10,8 @@ export default function Hero() {
       {/* Top Content Row: Location Globe & Headline */}
       <div className="max-w-7xl w-full mx-auto px-6 sm:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-20">
         
-        {/* Left: Role Headline with Minimalist Arrow */}
+        {/* Left: Role Headline */}
         <div className="flex items-start gap-3">
-          <div className="mt-1 text-[#1c1d20]">
-            <ArrowDownRight size={24} className="text-[#1c1d20]" />
-          </div>
           <div>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#1c1d20] tracking-tight leading-tight">
               Full Stack Developer
