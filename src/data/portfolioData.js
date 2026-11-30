@@ -19,8 +19,7 @@ export const personalInfo = {
   avatarUrl: "/gaurav-profile.jpg",
   avatarFallback: "/gaurav.JPG",
   summary: [
-    "Final-year B.Tech Computer Science student (2023–2027) with hands-on internship experience in full-stack web and mobile application development. Skilled in React, React Native, Node.js, Python, and SQL, building reliable applications and contributing to real production systems.",
-    "Experienced in engineering Retrieval-Augmented Generation (RAG) pipelines, low-latency FAISS vector search, real-time WebSocket architectures, and automated end-to-end testing to deliver robust user experiences."
+    "B.Tech CSE student (2023–2027) with internship experience in full-stack web and mobile development. Skilled in React, React Native, Node.js, Python, and SQL, with hands-on experience in GenAI, RAG pipelines, FAISS vector search, WebSockets, and automated testing."
   ],
   stats: [
     { label: "B.Tech CSE", value: "2023 — 2027" },

@@ -72,10 +72,10 @@ export default function Navbar({ activeSection }) {
           onClick={(e) => handleScrollTo(e, 'home')}
           className="group flex items-center gap-1.5 text-sm sm:text-base font-medium text-slate-600 hover:text-[#1c1d20] transition-colors"
         >
-          <span className="text-slate-400 group-hover:text-[#1c1d20] transition-colors">©</span>
-          <span className="text-slate-500 group-hover:text-[#1c1d20] transition-colors">Code by</span>
-          <span className="font-semibold text-[#1c1d20] tracking-tight ml-0.5">Gaurav</span>
-          <span className="font-semibold text-[#1c1d20] tracking-tight">Mishra</span>
+          {/* <span className="text-slate-400 group-hover:text-[#1c1d20] transition-colors">©</span> */}
+          {/* <span className="text-slate-500 group-hover:text-[#1c1d20] transition-colors">Code by</span> */}
+          {/* <span className="font-semibold text-[#1c1d20] tracking-tight ml-0.5">Gaurav</span> */}
+          {/* <span className="font-semibold text-[#1c1d20] tracking-tight">Mishra</span> */}
         </a>
 
         {/* Right: Clean Text Navigation Links (Desktop) */}

@@ -9,10 +9,10 @@ export default function Projects() {
         
         {/* Section Header */}
         <div className="flex items-center justify-between pb-6 mb-10 border-b border-black/10">
-          <span className="text-xs uppercase font-mono tracking-widest text-slate-500">
+          <span className="text-xl uppercase font-mono tracking-widest text-slate-500">
             Selected Work & Implementations
           </span>
-          <span className="text-xs font-mono font-semibold text-[#455ce9]">
+          <span className="text-xl font-mono font-semibold text-[#455ce9]">
             Directly from Resume
           </span>
         </div>
@@ -28,15 +28,13 @@ export default function Projects() {
               <div className="p-6 sm:p-8 border-b border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="text-xs font-mono text-[#455ce9] font-bold">
-                      {project.category}
-                    </span>
-                    {project.featured && (
-                      <span className="text-[11px] font-mono text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 font-semibold">
+                    
+                    {/* {project.featured && ( */}
+                      {/* <span className="text-[11px] font-mono text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 font-semibold"> */}
                         {/* <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> */}
                         {/* Featured Application */}
-                      </span>
-                    )}
+                      {/* </span> */}
+                    
                   </div>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1c1d20] tracking-tight">
                     {project.title}
@@ -47,7 +45,7 @@ export default function Projects() {
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="text-xs font-mono text-slate-600 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200">
+                  <span className="text-xs text-slate-600 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200">
                     {project.stackSummary}
                   </span>
                 </div>
@@ -72,7 +70,7 @@ export default function Projects() {
 
                     {/* Resume Bullet Points with Clean Hanging Indent */}
                     <div className="space-y-3">
-                      <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                      <h4 className="text-xl uppercase tracking-wider text-slate-900 font-semibold">
                         Key Architectural Highlights (From Resume)
                       </h4>
                       <ul className="space-y-2.5">
@@ -90,7 +88,7 @@ export default function Projects() {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700 border border-slate-200"
+                          className="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700 border border-slate-200"
                         >
                           {tech}
                         </span>

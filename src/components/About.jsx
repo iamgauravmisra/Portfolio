@@ -14,10 +14,10 @@ export default function About() {
         
         {/* Header Tag */}
         <div className="flex items-center justify-between pb-6 mb-10 border-b border-black/10">
-          <span className="text-xs uppercase font-mono tracking-widest text-slate-500">
+          <span className="text-xl uppercase font-mono tracking-widest text-slate-500">
             Professional Summary
           </span>
-          <span className="text-xs font-mono font-semibold text-[#455ce9]">
+          <span className="text-xl font-mono font-semibold text-[#455ce9]">
             B.Tech CSE • {education.period}
           </span>
         </div>
@@ -25,8 +25,7 @@ export default function About() {
         {/* Big Statement */}
         <div className="max-w-4xl mb-12 sm:mb-14">
           <h3 className="text-2xl sm:text-3xl md:text-4xl font-medium text-[#1c1d20] tracking-tight leading-snug">
-            Final-year B.Tech Computer Science student with hands-on internship experience in full-stack web and mobile development, GenAI systems, and production engineering.
-          </h3>
+B.Tech CSE student skilled in full-stack development, GenAI, and production systems.          </h3>
         </div>
 
         {/* Narrative & Metrics */}

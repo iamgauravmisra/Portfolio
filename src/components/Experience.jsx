@@ -9,10 +9,10 @@ export default function Experience() {
         
         {/* Section Header */}
         <div className="flex items-center justify-between pb-6 mb-12 border-b border-black/10">
-          <span className="text-xs uppercase font-mono tracking-widest text-slate-500">
+          <span className="text-xl uppercase tracking-widest text-slate-500">
             Achievements & Experience
           </span>
-          <span className="text-xs font-mono font-semibold text-[#455ce9]">
+          <span className="text-xl font-mono font-semibold text-[#455ce9]">
             Directly from Resume
           </span>
         </div>
@@ -33,14 +33,14 @@ export default function Experience() {
                 className="p-6 sm:p-7 rounded-2xl bg-white border border-black/10 hover:border-[#455ce9]/40 transition-all duration-300 flex flex-col justify-between h-full shadow-sm"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
+                  {/* <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="text-xs font-mono text-[#455ce9] font-bold">
                       {item.tag}
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-blue-50 text-[#455ce9] border border-blue-100 font-semibold">
                       {item.highlight}
                     </span>
-                  </div>
+                  </div> */}
 
                   <h4 className="text-lg font-bold text-[#1c1d20] tracking-tight mb-2">
                     {item.title}
@@ -80,11 +80,11 @@ export default function Experience() {
                       <h4 className="text-lg font-bold text-[#1c1d20] tracking-tight">
                         {exp.role}
                       </h4>
-                      <span className="text-xs font-mono text-slate-500 block mt-0.5">
+                      <span className="text-xs  text-slate-500 block mt-0.5">
                         {exp.organization} • {exp.location} — {exp.type}
                       </span>
                     </div>
-                    <span className="text-xs font-mono text-[#455ce9] bg-blue-50 px-3 py-1 rounded-full border border-blue-100 font-semibold self-start">
+                    <span className="text-xs text-[#455ce9] bg-blue-50 px-3 py-1 rounded-full border border-blue-100 font-semibold self-start">
                       {exp.period}
                     </span>
                   </div>
@@ -129,10 +129,10 @@ export default function Experience() {
             <div className="p-6 sm:p-7 rounded-2xl bg-white border border-black/10 shadow-sm space-y-4 flex flex-col justify-between flex-1">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-[#455ce9] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
+                  <span className="text-xs font-bold text-[#455ce9] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
                     {education.period}
                   </span>
-                  <span className="text-xs font-mono text-slate-500">
+                  <span className="text-xs text-slate-900">
                     {education.location}
                   </span>
                 </div>
@@ -146,10 +146,10 @@ export default function Experience() {
                 </p>
 
                 <div className="pt-3 border-t border-black/5">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block mb-2">
+                  <span className="text-[11px] uppercase tracking-wider text-slate-400 block mb-2">
                     Core Relevant Coursework
                   </span>
-                  <ul className="space-y-1.5 text-xs text-slate-600 font-mono">
+                  <ul className="space-y-1.5 text-xs text-slate-600 ">
                     {education.coursework.map((course, idx) => (
                       <li key={idx} className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#455ce9]" />
@@ -162,11 +162,11 @@ export default function Experience() {
 
               {education.schooling && (
                 <div className="pt-3 border-t border-black/5 space-y-1.5">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block mb-1">
+                  <span className="text-[11px]  uppercase tracking-wider text-slate-400 block mb-1">
                     Secondary & Higher Secondary
                   </span>
                   {education.schooling.map((item, idx) => (
-                    <div key={idx} className="flex items-center justify-between text-xs font-mono text-slate-600">
+                    <div key={idx} className="flex items-center justify-between text-xs text-slate-600">
                       <span className="truncate pr-2">{item.title}</span>
                       <span className="text-[11px] text-slate-400 shrink-0">{item.status}</span>
                     </div>

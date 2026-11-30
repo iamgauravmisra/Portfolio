@@ -15,10 +15,10 @@ export default function Skills() {
         
         {/* Header */}
         <div className="flex items-center justify-between pb-6 mb-12 border-b border-black/10">
-          <span className="text-xs uppercase font-mono tracking-widest text-slate-500">
+          <span className="text-xl uppercase tracking-widest text-slate-500">
             Technical Skills
           </span>
-          <span className="text-xs font-mono font-semibold text-[#455ce9]">
+          <span className="text-xl  font-semibold text-[#455ce9]">
             Directly from Resume
           </span>
         </div>
