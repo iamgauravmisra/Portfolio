@@ -114,9 +114,9 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="w-full flex items-center justify-between p-4 rounded-2xl bg-white border border-black/10 hover:border-black/25 text-left text-xs font-mono transition-colors shadow-sm group"
+                className="w-full flex items-center justify-between p-4 rounded-2xl bg-white border border-black/10 hover:border-black/25 text-left text-xs  transition-colors shadow-sm group"
               >
-                <span className="font-semibold text-slate-800">{personalInfo.email}</span>
+                <span className=" text-slate-900">{personalInfo.email}</span>
                 <span className="flex items-center gap-1.5 text-slate-500 group-hover:text-[#455ce9]">
                   {copiedEmail ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedEmail ? "Copied" : "Copy"}</span>
@@ -126,7 +126,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={handleCopyPhone}
-                className="w-full flex items-center justify-between p-4 rounded-2xl bg-white border border-black/10 hover:border-black/25 text-left text-xs font-mono transition-colors shadow-sm group"
+                className="w-full flex items-center justify-between p-4 rounded-2xl bg-white border border-black/10 hover:border-black/25 text-left text-xs transition-colors shadow-sm group"
               >
                 <span className="font-semibold text-slate-800">{personalInfo.phone}</span>
                 <span className="flex items-center gap-1.5 text-slate-500 group-hover:text-[#455ce9]">
@@ -137,7 +137,7 @@ export default function Contact() {
             </div>
 
             {/* Live IST clock */}
-            <div className="p-4 rounded-2xl bg-white/70 border border-black/5 text-xs font-mono text-slate-500 flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-white/70 border border-black/5 text-xs text-slate-900 flex items-center justify-between">
               <span>Satna, MP (IST Timezone)</span>
               <span className="font-bold text-[#1c1d20] tabular-nums">{time}</span>
             </div>
@@ -147,7 +147,7 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <form onSubmit={handleSubmit} className="p-6 sm:p-8 rounded-3xl bg-white border border-black/10 shadow-sm space-y-4">
               <div>
-                <label className="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs text-slate-500 uppercase tracking-wider mb-1.5">
                   Your Name
                 </label>
                 <input
@@ -161,7 +161,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs text-slate-500 uppercase tracking-wider mb-1.5">
                   Your Email
                 </label>
                 <input
@@ -175,7 +175,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs text-slate-500 uppercase tracking-wider mb-1.5">
                   Message
                 </label>
                 <textarea
