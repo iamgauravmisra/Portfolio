@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Twitter } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Footer() {
@@ -9,13 +9,10 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#f1f3f5] border-t border-black/10 py-10 text-[#1c1d20]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs font-mono text-slate-500">
+      <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs    text-slate-500">
         
         {/* Version info */}
-        <div>
-          <span className="block text-[10px] uppercase text-slate-400 mb-0.5">Version</span>
-          <span className="text-[#1c1d20] font-semibold">2025 © Edition</span>
-        </div>
+        
 
         {/* Socials */}
         <div className="flex items-center gap-6">
@@ -23,25 +20,31 @@ export default function Footer() {
             href={personalInfo.socials.github}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
             className="hover:text-[#1c1d20] transition-colors"
           >
-            GitHub
+            <Github size={17} strokeWidth={1.8} />
           </a>
           <a
             href={personalInfo.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
             className="hover:text-[#1c1d20] transition-colors"
           >
-            LinkedIn
+            <Linkedin size={17} strokeWidth={1.8} />
           </a>
           <a
             href={personalInfo.socials.twitter}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Twitter"
+            title="Twitter"
             className="hover:text-[#1c1d20] transition-colors"
           >
-            Twitter
+            <Twitter size={17} strokeWidth={1.8} />
           </a>
         </div>
 
