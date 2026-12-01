@@ -3,6 +3,7 @@ import { MessageCircle, Share2, Check, CornerDownRight } from 'lucide-react';
 import {
   getSavedCommenterProfile,
   saveCommenterProfile,
+  copyTextToClipboard,
 } from '../../utils/interactionFormatters';
 import ReactionSummaryBar from './ReactionSummaryBar';
 import ReactionPicker from './ReactionPicker';
@@ -14,6 +15,7 @@ import CommentItem from './CommentItem';
  */
 export default function ProjectInteractions({
   projectId,
+  shareUrl,
   data,
   loading,
   onSetReaction,
@@ -72,13 +74,14 @@ export default function ProjectInteractions({
   };
 
   const handleShare = async () => {
-    const shareUrl = `${window.location.origin}/#project-${projectId}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
+    const urlToShare = shareUrl || `${window.location.origin}/#project-${projectId}`;
+    setFeedbackError('');
+    const copied = await copyTextToClipboard(urlToShare);
+    if (copied) {
       setCopiedShare(true);
       setTimeout(() => setCopiedShare(false), 2000);
-    } catch {
-      setFeedbackError('Could not copy link to clipboard.');
+    } else {
+      setFeedbackError(`Copy failed in this browser. Share link: ${urlToShare}`);
     }
   };
 

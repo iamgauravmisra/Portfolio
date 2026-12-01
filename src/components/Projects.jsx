@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Github, Play, ExternalLink } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import ProjectInteractions from './interactions/ProjectInteractions';
@@ -7,6 +7,23 @@ import { useProjectInteractions } from '../hooks/useProjectInteractions';
 export default function Projects() {
   const { getProjectData, loading, setReaction, addComment, toggleCommentLike } =
     useProjectInteractions();
+
+  useEffect(() => {
+    const scrollToHashProject = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith('#project-')) return;
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    };
+
+    scrollToHashProject();
+    window.addEventListener('hashchange', scrollToHashProject);
+    return () => window.removeEventListener('hashchange', scrollToHashProject);
+  }, []);
   return (
     <section id="work" className="py-20 sm:py-28 bg-[#f8f9fa] relative border-t border-black/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
@@ -27,7 +44,7 @@ export default function Projects() {
             <div
               key={project.id}
               id={`project-${project.id}`}
-              className="rounded-3xl border border-black/10 bg-white shadow-md hover:shadow-xl hover:border-black/20 transition-all duration-300 overflow-hidden"
+              className="scroll-mt-12 rounded-3xl border border-black/10 bg-white shadow-md hover:shadow-xl hover:border-black/20 transition-all duration-300 overflow-hidden"
             >
               {/* Header Row */}
               <div className="p-6 sm:p-8 border-b border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -146,6 +163,7 @@ export default function Projects() {
               {/* LinkedIn-style Reactions, Comments & Share Interactions */}
               <ProjectInteractions
                 projectId={project.id}
+                shareUrl={project.liveUrl || project.githubUrl}
                 data={getProjectData(project.id)}
                 loading={loading}
                 onSetReaction={setReaction}
