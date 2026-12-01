@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iamgauravmisra.vercel.app/sitemap.xml
