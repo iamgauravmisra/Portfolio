@@ -17,6 +17,8 @@
   },
   "dependencies": {
     "lucide-react": "^0.556.0",
+    "mongodb": "^7.9.1",
+    "nodemailer": "^10.6.2",
     "react": "^19.2.1",
     "react-dom": "^19.2.1"
   }

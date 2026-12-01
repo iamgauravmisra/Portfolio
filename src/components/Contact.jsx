@@ -5,6 +5,7 @@ import { personalInfo } from '../data/portfolioData';
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [time, setTime] = useState('');
@@ -40,30 +41,36 @@ export default function Contact() {
     setTimeout(() => setCopiedPhone(false), 2500);
   };
 
-  const [redirectLinks, setRedirectLinks] = useState(null);
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      message: formData.message.trim(),
+    };
+    if (!payload.name || !payload.email || !payload.message) return;
 
-    const recipient = personalInfo.email;
-    const subject = `Portfolio Inquiry from ${formData.name.trim()}`;
-    const body = `Hi Gaurav,\n\n${formData.message.trim()}\n\n---\nSender Details:\nName: ${formData.name.trim()}\nEmail: ${formData.email.trim()}`;
+    setStatus('submitting');
+    setErrorMessage('');
 
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const mailtoUrl = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const text = await res.text();
+      const data = text ? JSON.parse(text) : {};
 
-    setRedirectLinks({ gmail: gmailUrl, mailto: mailtoUrl });
-    setStatus('redirecting');
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not send message. Please try again.');
+      }
 
-    const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-
-    if (!opened) {
-      setStatus('blocked');
-    } else {
-      setTimeout(() => {
-        setStatus('opened');
-      }, 600);
+      setFormData({ name: '', email: '', message: '' });
+      setStatus('sent');
+    } catch (err) {
+      setErrorMessage(err.message || 'Something went wrong while sending your message.');
+      setStatus('error');
     }
   };
 
@@ -190,10 +197,23 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-[#455ce9] hover:bg-[#334bd3] text-white font-medium text-sm transition-colors shadow-sm"
+                disabled={status === 'submitting'}
+                className="w-full py-3.5 rounded-xl bg-[#455ce9] hover:bg-[#334bd3] disabled:opacity-60 text-white font-medium text-sm transition-colors shadow-sm"
               >
-                Send Message via Email
+                {status === 'submitting' ? 'Sending Message...' : 'Send Message via Email'}
               </button>
+
+              {status === 'sent' && (
+                <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+                  Message sent! Thanks for reaching out — your inquiry has been saved and I&apos;ve been notified.
+                </p>
+              )}
+
+              {status === 'error' && errorMessage && (
+                <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+                  {errorMessage}
+                </p>
+              )}
             </form>
           </div>
 

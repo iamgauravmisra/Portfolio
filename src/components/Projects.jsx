@@ -1,8 +1,12 @@
 import React from 'react';
 import { Github, Play, ExternalLink } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
+import ProjectInteractions from './interactions/ProjectInteractions';
+import { useProjectInteractions } from '../hooks/useProjectInteractions';
 
 export default function Projects() {
+  const { getProjectData, loading, setReaction, addComment, toggleCommentLike } =
+    useProjectInteractions();
   return (
     <section id="work" className="py-20 sm:py-28 bg-[#f8f9fa] relative border-t border-black/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
@@ -22,6 +26,7 @@ export default function Projects() {
           {projectsData.map((project) => (
             <div
               key={project.id}
+              id={`project-${project.id}`}
               className="rounded-3xl border border-black/10 bg-white shadow-md hover:shadow-xl hover:border-black/20 transition-all duration-300 overflow-hidden"
             >
               {/* Header Row */}
@@ -137,6 +142,16 @@ export default function Projects() {
 
                 </div>
               </div>
+
+              {/* LinkedIn-style Reactions, Comments & Share Interactions */}
+              <ProjectInteractions
+                projectId={project.id}
+                data={getProjectData(project.id)}
+                loading={loading}
+                onSetReaction={setReaction}
+                onAddComment={addComment}
+                onToggleCommentLike={toggleCommentLike}
+              />
 
             </div>
           ))}
