@@ -65,7 +65,7 @@ export default function Navbar({ activeSection }) {
     <>
       {/* Top Main Navigation Bar */}
       <header className="absolute top-0 left-0 right-0 z-30 px-6 sm:px-12 py-8 flex items-center justify-between pointer-events-auto">
-        
+
         {/* Left: Signature "Code by Gaurav Mishra" */}
         <a
           href="#home"
@@ -87,15 +87,13 @@ export default function Navbar({ activeSection }) {
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={(e) => handleScrollTo(e, link.id)}
-                className={`relative text-sm sm:text-base font-medium transition-colors group py-1 ${
-                  isActive ? 'text-[#1c1d20]' : 'text-slate-600 hover:text-[#1c1d20]'
-                }`}
+                className={`relative text-sm sm:text-base font-medium transition-colors group py-1 ${isActive ? 'text-[#1c1d20]' : 'text-slate-600 hover:text-[#1c1d20]'
+                  }`}
               >
                 <span>{link.name}</span>
                 <span
-                  className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#1c1d20] transition-opacity ${
-                    isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                  }`}
+                  className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#1c1d20] transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`}
                 />
               </a>
             );
@@ -107,11 +105,10 @@ export default function Navbar({ activeSection }) {
           - Always visible and active on mobile (< md)
           - On desktop (>= md), appears when scrolled or when menu is open */}
       <div
-        className={`fixed top-5 right-5 sm:top-8 sm:right-10 z-[60] transition-all duration-300 ease-out ${
-          showFixedNav || isMenuOpen
+        className={`fixed top-5 right-5 sm:top-8 sm:right-10 z-[60] transition-all duration-300 ease-out ${showFixedNav || isMenuOpen
             ? 'opacity-100 scale-100 pointer-events-auto'
             : 'opacity-100 scale-100 pointer-events-auto md:opacity-0 md:scale-75 md:pointer-events-none'
-        }`}
+          }`}
       >
         <button
           type="button"
@@ -141,7 +138,7 @@ export default function Navbar({ activeSection }) {
         >
           {/* Header row in overlay */}
           <div className="flex justify-between items-center border-b border-black/10 pb-6 pr-16 sm:pr-20">
-            <span className="text-xs uppercase font-mono text-slate-500 tracking-widest">
+            <span className="text-xs uppercase   text-slate-500 tracking-widest">
               Navigation
             </span>
           </div>
@@ -155,17 +152,15 @@ export default function Navbar({ activeSection }) {
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={(e) => handleScrollTo(e, link.id)}
-                  className={`text-3xl sm:text-5xl md:text-6xl font-bold transition-all duration-300 flex items-center justify-between group py-1 ${
-                    isActive
+                  className={`text-3xl sm:text-5xl md:text-6xl font-bold transition-all duration-300 flex items-center justify-between group py-1 ${isActive
                       ? 'text-[#1c1d20] translate-x-2'
                       : 'text-slate-600 hover:text-[#1c1d20] hover:translate-x-2'
-                  }`}
+                    }`}
                 >
                   <span>{link.name}</span>
                   <span
-                    className={`w-2.5 h-2.5 rounded-full bg-[#455ce9] transition-opacity ${
-                      isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                    }`}
+                    className={`w-2.5 h-2.5 rounded-full bg-[#455ce9] transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                      }`}
                   />
                 </a>
               );
@@ -173,7 +168,7 @@ export default function Navbar({ activeSection }) {
           </nav>
 
           {/* Socials & Email footer in overlay */}
-          <div className="border-t border-black/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-slate-500">
+          <div className="border-t border-black/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs   text-slate-500">
             <div className="flex items-center gap-6">
               <a
                 href={personalInfo.socials.github}

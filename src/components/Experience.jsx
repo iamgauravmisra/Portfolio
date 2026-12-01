@@ -6,13 +6,13 @@ export default function Experience() {
   return (
     <section id="experience" className="py-20 sm:py-28 bg-[#f8f9fa] relative border-t border-black/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
-        
+
         {/* Section Header */}
         <div className="flex items-center justify-between pb-6 mb-12 border-b border-black/10">
-          <span className="text-xl uppercase tracking-widest text-slate-500">
+          <span className="text-xl uppercase tracking-widest text-slate-900">
             Achievements & Experience
           </span>
-          <span className="text-xl font-mono font-semibold text-[#455ce9]">
+          <span className="text-xl   font-semibold">
             Directly from Resume
           </span>
         </div>
@@ -20,7 +20,7 @@ export default function Experience() {
         {/* 1. Achievements & Activities Grid */}
         <div className="mb-20">
           <h3 className="text-xl sm:text-2xl font-bold text-[#1c1d20] tracking-tight mb-6 flex items-center gap-3">
-            <span className="p-2 rounded-xl bg-[#455ce9]/10 text-[#455ce9]">
+            <span className="p-2 rounded-xl bg-[#455ce9]/10 ">
               <Award size={20} />
             </span>
             Achievements & Activities
@@ -34,10 +34,10 @@ export default function Experience() {
               >
                 <div>
                   {/* <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-mono text-[#455ce9] font-bold">
+                    <span className="text-xs   text-[#455ce9] font-bold">
                       {item.tag}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-blue-50 text-[#455ce9] border border-blue-100 font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px]   bg-blue-50 text-[#455ce9] border border-blue-100 font-semibold">
                       {item.highlight}
                     </span>
                   </div> */}
@@ -51,10 +51,10 @@ export default function Experience() {
                   </p>
                 </div>
 
-                {/* <div className="mt-6 pt-4 border-t border-black/5 flex items-center gap-2 text-xs font-mono text-slate-500">
+                {/* <div className="mt-6 pt-4 border-t border-black/5 flex items-center gap-2 text-xs   text-slate-500">
                   <CheckCircle2 size={14} className="text-emerald-500" />
                   {/* <span>Verified Resume Credential</span> */}
-                {/* </div> */} 
+                {/* </div> */}
               </div>
             ))}
           </div>
@@ -62,11 +62,11 @@ export default function Experience() {
 
         {/* 2. Professional Experience & Education */}
         <div className="grid lg:grid-cols-12 gap-8 pt-12 border-t border-black/10 items-stretch">
-          
+
           {/* Experience Timeline (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col">
             <h3 className="text-xl font-bold text-[#1c1d20] mb-6 flex items-center gap-3">
-              <span className="p-2 rounded-xl bg-[#455ce9]/10 text-[#455ce9]">
+              <span className="p-2 rounded-xl bg-[#455ce9]/10 ">
                 <Briefcase size={20} />
               </span>
               Practical Experience
@@ -84,7 +84,7 @@ export default function Experience() {
                         {exp.organization} • {exp.location} — {exp.type}
                       </span>
                     </div>
-                    <span className="text-xs text-[#455ce9] bg-blue-50 px-3 py-1 rounded-full border border-blue-100 font-semibold self-start">
+                    <span className="text-xs px-3 py-1 rounded-full border border-blue-100 font-semibold self-start">
                       {exp.period}
                     </span>
                   </div>
@@ -107,7 +107,7 @@ export default function Experience() {
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700 border border-slate-200"
+                      className="px-2.5 py-1 rounded-md text-xs   bg-slate-100 text-slate-700 border border-slate-200"
                     >
                       {tech}
                     </span>
@@ -120,7 +120,7 @@ export default function Experience() {
           {/* Education Summary (5 Cols) */}
           <div className="lg:col-span-5 flex flex-col">
             <h3 className="text-xl font-bold text-[#1c1d20] mb-6 flex items-center gap-3">
-              <span className="p-2 rounded-xl bg-[#455ce9]/10 text-[#455ce9]">
+              <span className="p-2 rounded-xl bg-[#455ce9]/10 ">
                 <GraduationCap size={20} />
               </span>
               Academic Background
@@ -129,7 +129,7 @@ export default function Experience() {
             <div className="p-6 sm:p-7 rounded-2xl bg-white border border-black/10 shadow-sm space-y-4 flex flex-col justify-between flex-1">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#455ce9] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
+                  <span className="text-xs font-bold  px-2.5 py-0.5 rounded-full border border-blue-100">
                     {education.period}
                   </span>
                   <span className="text-xs text-slate-900">
@@ -146,13 +146,13 @@ export default function Experience() {
                 </p>
 
                 <div className="pt-3 border-t border-black/5">
-                  <span className="text-[11px] uppercase tracking-wider text-slate-400 block mb-2">
+                  <span className="text-[11px] uppercase tracking-wider text-slate-900 block mb-2">
                     Core Relevant Coursework
                   </span>
                   <ul className="space-y-1.5 text-xs text-slate-600 ">
                     {education.coursework.map((course, idx) => (
                       <li key={idx} className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#455ce9]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-black" />
                         <span>{course}</span>
                       </li>
                     ))}

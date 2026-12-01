@@ -9,7 +9,7 @@ export default function Hero() {
     >
       {/* Top Content Row: Location Globe & Headline */}
       <div className="max-w-7xl w-full mx-auto px-6 sm:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-20">
-        
+
         {/* Left: Role Headline */}
         <div className="flex items-start gap-3">
           <div>
@@ -25,7 +25,7 @@ export default function Hero() {
         {/* Right: Signature Hanger with Spinning 3D Wireframe Globe */}
         <div className="flex items-center gap-4 bg-white border border-black/10 px-5 py-3 rounded-full shadow-sm backdrop-blur-md">
           <div className="text-right">
-            <span className="block text-xs font-mono text-slate-500">Located in</span>
+            <span className="block text-xs   text-slate-500">Located in</span>
             <span className="block text-xs font-semibold text-[#1c1d20]">Madhya Pradesh, India</span>
           </div>
 
@@ -42,7 +42,7 @@ export default function Hero() {
 
       {/* Center: Hero Developer Portrait Presentation */}
       <div className="relative flex-1 flex items-end justify-center pointer-events-none z-10 w-full min-h-[350px] sm:min-h-[480px]">
-        
+
         {/* Ambient Gradient Fade at Bottom */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#f8f9fa] via-transparent to-transparent z-10" />
 

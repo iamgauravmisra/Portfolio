@@ -6,13 +6,13 @@ export default function Projects() {
   return (
     <section id="work" className="py-20 sm:py-28 bg-[#f8f9fa] relative border-t border-black/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
-        
+
         {/* Section Header */}
         <div className="flex items-center justify-between pb-6 mb-10 border-b border-black/10">
-          <span className="text-xl uppercase font-mono tracking-widest text-slate-500">
+          <span className="text-xl uppercase   tracking-widest text-slate-900">
             Selected Work & Implementations
           </span>
-          <span className="text-xl font-mono font-semibold text-[#455ce9]">
+          <span className="text-xl   font-semibold ">
             Directly from Resume
           </span>
         </div>
@@ -28,13 +28,13 @@ export default function Projects() {
               <div className="p-6 sm:p-8 border-b border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    
+
                     {/* {project.featured && ( */}
-                      {/* <span className="text-[11px] font-mono text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 font-semibold"> */}
-                        {/* <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> */}
-                        {/* Featured Application */}
-                      {/* </span> */}
-                    
+                    {/* <span className="text-[11px]   text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 font-semibold"> */}
+                    {/* <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> */}
+                    {/* Featured Application */}
+                    {/* </span> */}
+
                   </div>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1c1d20] tracking-tight">
                     {project.title}
@@ -54,15 +54,15 @@ export default function Projects() {
               {/* Detailed Content (Clean Expanded View) */}
               <div className="p-6 sm:p-8">
                 <div className="grid lg:grid-cols-12 gap-8 items-start">
-                  
+
                   {/* Left: Bullets & Metrics */}
                   <div className="lg:col-span-8 space-y-6">
-                    
+
                     {/* Metrics Badges */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {project.metrics.map((m, i) => (
                         <div key={i} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center flex flex-col justify-center">
-                          <span className="block text-sm sm:text-base font-bold text-[#1c1d20] font-mono tabular-nums">{m.value}</span>
+                          <span className="block text-sm sm:text-base font-bold text-[#1c1d20]   tabular-nums">{m.value}</span>
                           <span className="block text-[11px] text-slate-500 mt-0.5">{m.label}</span>
                         </div>
                       ))}
@@ -102,7 +102,7 @@ export default function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#455ce9] hover:bg-[#334bd3] text-white shadow-sm transition-all"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold hover:bg-[#334bd3] text-black shadow-sm transition-all"
                         >
                           <Play size={13} fill="currentColor" />
                           <span>Live Application</span>
@@ -115,7 +115,7 @@ export default function Projects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition-all"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold hover:bg-[#334bd3] text-black shadow-sm transition-all"
                         >
                           <Github size={14} />
                           <span>GitHub Repository</span>
