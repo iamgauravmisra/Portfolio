@@ -76,7 +76,7 @@ export default function Projects() {
                       <ul className="space-y-2.5">
                         {project.highlights.map((bullet, idx) => (
                           <li key={idx} className="flex items-start gap-2.5 text-sm text-[#575b63] leading-relaxed">
-                            <span className="text-[#455ce9] mt-0.5 shrink-0 font-bold">▪</span>
+                            <span className="text-black mt-0.5 shrink-0 font-bold">▪</span>
                             <span className="flex-1">{bullet}</span>
                           </li>
                         ))}
