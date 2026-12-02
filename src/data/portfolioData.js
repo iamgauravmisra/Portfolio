@@ -70,6 +70,28 @@ export const technicalSkills = {
 
 export const projectsData = [
   {
+    id: "multi-agent-research",
+    title: "ResearchMind — Multi-Agent AI Research System",
+    subtitle: "Automated 4-Agent Pipeline for Search, Scraping, Writing & Critique",
+    stackSummary: "Python, LangChain, Gemini 2.5 Flash, Tavily, Streamlit",
+    category: "AI & Multi-Agent Systems",
+    featured: true,
+    image: "/multi-agent-research.svg",
+    liveUrl: "https://multi-agents-research.streamlit.app/",
+    githubUrl: "https://github.com/iamgauravmisra/Multi-Agents",
+    technologies: ["Python", "LangChain", "Gemini 2.5 Flash", "Tavily", "BeautifulSoup", "Streamlit"],
+    highlights: [
+      "Built an automated 4-agent AI research pipeline (Search, Reader/Scraper, Writer, and Critic) orchestrated with LangChain and Google Gemini 2.5 Flash.",
+      "Implemented custom LangChain tools powered by Tavily web search and BeautifulSoup HTML extraction to gather, clean, and synthesize live web content.",
+      "Designed structured report generation with source citations and an automated Critic chain review, deployed live on Streamlit Community Cloud."
+    ],
+    metrics: [
+      { label: "Architecture", value: "4-Agent Pipeline" },
+      { label: "LLM Engine", value: "Gemini 2.5 Flash" },
+      { label: "Live Search", value: "Tavily + BS4" }
+    ]
+  },
+  {
     id: "pdf-rag-assistant",
     title: "PDF RAG Assistant",
     subtitle: "Conversational Q&A Over Documents with Grounded Citations",
