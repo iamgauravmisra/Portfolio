@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { X } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { runRippleTransition } from '../utils/viewTransition';
 
 export default function Navbar({ activeSection }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -43,14 +45,50 @@ export default function Navbar({ activeSection }) {
 
   const handleScrollTo = (e, id) => {
     e.preventDefault();
-    setIsMenuOpen(false);
     const el = document.getElementById(id);
-    if (el) {
-      // Small timeout to allow overlay unmount before smooth scroll
-      setTimeout(() => {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
-    }
+    if (!el) return;
+
+    runRippleTransition(
+      e,
+      () => {
+        if (isMenuOpen) {
+          document.body.style.overflow = '';
+        }
+        const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        el.scrollIntoView({ behavior: 'instant' });
+        document.documentElement.style.scrollBehavior = prevScrollBehavior;
+
+        const nextShowFixedNav = window.scrollY > 150;
+        if (isMenuOpen || showFixedNav !== nextShowFixedNav) {
+          flushSync(() => {
+            setIsMenuOpen(false);
+            setShowFixedNav(nextShowFixedNav);
+          });
+        }
+      },
+      () => {
+        setIsMenuOpen(false);
+        // Small timeout to allow overlay unmount before smooth scroll
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      }
+    );
+  };
+
+  const handleToggleMenu = (e) => {
+    runRippleTransition(
+      e,
+      () => {
+        flushSync(() => {
+          setIsMenuOpen((prev) => !prev);
+        });
+      },
+      () => {
+        setIsMenuOpen((prev) => !prev);
+      }
+    );
   };
 
   const navLinks = [
@@ -64,21 +102,9 @@ export default function Navbar({ activeSection }) {
   return (
     <>
       {/* Top Main Navigation Bar */}
-      <header className="absolute top-0 left-0 right-0 z-30 px-6 sm:px-12 py-8 flex items-center justify-between pointer-events-auto">
+      <header className="absolute top-0 left-0 right-0 z-30 px-6 sm:px-12 py-8 flex items-center justify-center pointer-events-auto">
 
-        {/* Left: Signature "Code by Gaurav Mishra" */}
-        <a
-          href="#home"
-          onClick={(e) => handleScrollTo(e, 'home')}
-          className="group flex items-center gap-1.5 text-sm sm:text-base font-medium text-slate-600 hover:text-[#1c1d20] transition-colors"
-        >
-          {/* <span className="text-slate-400 group-hover:text-[#1c1d20] transition-colors">©</span> */}
-          {/* <span className="text-slate-500 group-hover:text-[#1c1d20] transition-colors">Code by</span> */}
-          {/* <span className="font-semibold text-[#1c1d20] tracking-tight ml-0.5">Gaurav</span> */}
-          {/* <span className="font-semibold text-[#1c1d20] tracking-tight">Mishra</span> */}
-        </a>
-
-        {/* Right: Clean Text Navigation Links (Desktop) */}
+        {/* Center: Clean Text Navigation Links (Desktop) */}
         <nav aria-label="Desktop Nav" className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
@@ -105,14 +131,14 @@ export default function Navbar({ activeSection }) {
           - Always visible and active on mobile (< md)
           - On desktop (>= md), appears when scrolled or when menu is open */}
       <div
-        className={`fixed top-5 right-5 sm:top-8 sm:right-10 z-[60] transition-all duration-300 ease-out ${showFixedNav || isMenuOpen
+        className={`fixed top-5 right-5 sm:top-8 sm:right-10 z-[60] transition-[opacity,transform] duration-300 ease-out ${showFixedNav || isMenuOpen
             ? 'opacity-100 scale-100 pointer-events-auto'
             : 'opacity-100 scale-100 pointer-events-auto md:opacity-0 md:scale-75 md:pointer-events-none'
           }`}
       >
         <button
           type="button"
-          onClick={() => setIsMenuOpen((prev) => !prev)}
+          onClick={handleToggleMenu}
           aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isMenuOpen}
           className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-white hover:bg-[#455ce9] border border-black/10 text-[#1c1d20] hover:text-white flex flex-col items-center justify-center gap-1.5 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455ce9]"
@@ -134,7 +160,7 @@ export default function Navbar({ activeSection }) {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation Menu"
-          className="fixed inset-0 z-50 bg-white/98 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-12 md:p-16 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#f8f9fa] flex flex-col justify-between p-6 sm:p-12 md:p-16 overflow-y-auto"
         >
           {/* Header row in overlay */}
           <div className="flex justify-between items-center border-b border-black/10 pb-6 pr-16 sm:pr-20">

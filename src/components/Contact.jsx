@@ -75,10 +75,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative bg-[#f1f3f5] pt-12 pb-20 sm:pb-28 text-[#1c1d20] overflow-hidden border-t border-black/10">
+    <section id="contact" className="relative bg-[#f1f3f5] pt-6 pb-12 sm:pb-16 text-[#1c1d20] overflow-hidden border-t border-black/10">
       
       {/* Curved Divider at Top */}
-      <div className="rounded-div-wrap mb-12 sm:mb-16">
+      <div className="rounded-div-wrap mb-6 sm:mb-8">
         <div className="rounded-div rounded-div-light-contrast" />
       </div>
 

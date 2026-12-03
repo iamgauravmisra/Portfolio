@@ -5,31 +5,29 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-between bg-[#f8f9fa] overflow-hidden pt-28 sm:pt-32"
+      className="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-between bg-[#f8f9fa] overflow-hidden pt-14 sm:pt-16"
     >
-      {/* Top Content Row: Location Globe & Headline */}
-      <div className="max-w-7xl w-full mx-auto px-6 sm:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-20">
+      {/* Top Content Row: Left role / Right location */}
+      <div className="max-w-7xl w-full mx-auto px-6 sm:px-12 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:gap-8 relative z-20">
 
         {/* Left: Role Headline */}
-        <div className="flex items-start gap-3">
-          <div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#1c1d20] tracking-tight leading-tight">
-              Full Stack Developer
-            </h2>
-            <p className="text-base sm:text-lg text-slate-500 font-light mt-0.5">
-              & Software Engineer
-            </p>
-          </div>
+        <div className="justify-self-start text-left min-w-0">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#1c1d20] tracking-tight leading-tight">
+            Full Stack Developer
+          </h2>
+          <p className="text-base sm:text-lg text-slate-500 font-light mt-0.5">
+            &amp; Software Engineer
+          </p>
         </div>
 
-        {/* Right: Signature Hanger with Spinning 3D Wireframe Globe */}
-        <div className="flex items-center gap-4 bg-white border border-black/10 px-5 py-3 rounded-full shadow-sm backdrop-blur-md">
-          <div className="text-right">
-            <span className="block text-xs   text-slate-500">Located in</span>
-            <span className="block text-xs font-semibold text-[#1c1d20]">Madhya Pradesh, India</span>
+        {/* Right: Location, always right aligned */}
+        <div className="justify-self-end flex items-center gap-2 sm:gap-4 bg-white border border-black/10 px-3 sm:px-5 py-2 sm:py-3 rounded-full shadow-sm backdrop-blur-md">
+          <div className="text-right whitespace-nowrap">
+            <span className="block text-[10px] sm:text-xs text-slate-500">Located in</span>
+            <span className="block text-[10px] sm:text-xs font-semibold text-[#1c1d20]">Madhya Pradesh, India</span>
           </div>
 
-          <div className="globe">
+          <div className="globe shrink-0">
             <div className="globe-wrap">
               <div className="circle" />
               <div className="circle" />

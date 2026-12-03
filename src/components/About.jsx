@@ -9,7 +9,7 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="py-20 sm:py-28 bg-[#f8f9fa] relative border-t border-black/10">
+    <section id="about" className="py-10 sm:py-14 bg-[#f8f9fa] relative border-t border-black/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
 
         {/* Header Tag */}

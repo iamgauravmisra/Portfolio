@@ -4,7 +4,7 @@ import { achievements, professionalExperience, education } from '../data/portfol
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 sm:py-28 bg-[#f8f9fa] relative border-t border-black/10">
+    <section id="experience" className="py-10 sm:py-14 bg-[#f8f9fa] relative border-t border-black/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
 
         {/* Section Header */}

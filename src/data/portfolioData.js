@@ -44,7 +44,7 @@ export const technicalSkills = {
     { name: "Express.js", type: "REST APIs" },
     { name: "Socket.IO", type: "Real-Time WebSockets" },
     { name: "Tailwind CSS", type: "Utility Styling" },
-    { name: "HTML5 / CSS3", type: "Semantic Design" },
+    // { name: "HTML5 / CSS3", type: "Semantic Design" },
     { name: "Streamlit", type: "Data Apps" }
   ],
   aiDataAutomation: [
@@ -53,9 +53,9 @@ export const technicalSkills = {
     { name: "RAG Architecture", type: "Document Grounding" },
     { name: "Scikit-Learn", type: "Machine Learning" },
     { name: "Pandas", type: "Data Processing" },
-    { name: "Selenium", type: "Browser Automation" },
+    // { name: "Selenium", type: "Browser Automation" },
     { name: "OAuth 2.0", type: "Authentication" },
-    { name: "Application Testing", type: "Functional & E2E" }
+    // { name: "Application Testing", type: "Functional & E2E" }
   ],
   databasesAndTools: [
     { name: "PostgreSQL", type: "Relational DBMS" },
