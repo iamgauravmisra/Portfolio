@@ -2,7 +2,7 @@ export const personalInfo = {
   name: "Gaurav Mishra",
   shortName: "GM",
   role: "Full Stack Developer & Software Engineer",
-  tagline: "Specializing in Full-Stack Web & Mobile development, Python, React, Node.js, and GenAI / RAG systems.",
+  tagline: "Specializing in Full-Stack Web & Mobile development, Python, React, Node.js, RAG, and Multi-Agent AI workflows.",
   status: "Available for full-time opportunities",
   location: "Satna, Madhya Pradesh, India",
   phone: "+91 6394482175",
@@ -15,11 +15,11 @@ export const personalInfo = {
     twitter: "https://x.com/gaurav_misra_",
     email: "mailto:iamgauravmisra@gmail.com"
   },
-  resumeUrl: "/GauravMishraResume.pdf",
+  resumeUrl: "/Gaurav%20Mishra%20Resume%20(4).pdf",
   avatarUrl: "/gaurav-profile.jpg",
   avatarFallback: "/gaurav.JPG",
   summary: [
-    "B.Tech CSE student (2023–2027) with internship experience in full-stack web and mobile development. Skilled in React, React Native, Node.js, Python, and SQL, with hands-on experience in GenAI, RAG pipelines, FAISS vector search, WebSockets, and automated testing."
+    "Final-year B.Tech Computer Science student (2023–2027) with hands-on internship experience in full-stack web and mobile application development, Retrieval-Augmented Generation (RAG), and multi-agent AI workflows. Skilled in React, Node.js, Python, and SQL, focused on building reliable applications and contributing to real production systems."
   ],
   stats: [
     { label: "B.Tech CSE", value: "2023 — 2027" },
@@ -42,74 +42,76 @@ export const technicalSkills = {
     { name: "React Native", type: "Mobile Apps" },
     { name: "Node.js", type: "Runtime Environment" },
     { name: "Express.js", type: "REST APIs" },
+    { name: "FastAPI", type: "Python APIs" },
     { name: "Socket.IO", type: "Real-Time WebSockets" },
+    { name: "HTML5", type: "Semantic Markup" },
+    { name: "CSS3", type: "Modern Styling" },
     { name: "Tailwind CSS", type: "Utility Styling" },
-    // { name: "HTML5 / CSS3", type: "Semantic Design" },
     { name: "Streamlit", type: "Data Apps" }
   ],
   aiDataAutomation: [
     { name: "LangChain", type: "RAG & LLM Workflows" },
-    { name: "FAISS", type: "Vector Indexing" },
-    { name: "RAG Architecture", type: "Document Grounding" },
+    { name: "LangGraph", type: "Multi-Agent Orchestration" },
+    { name: "RAG", type: "Document Grounding" },
+    { name: "Ollama", type: "Local LLMs" },
     { name: "Scikit-Learn", type: "Machine Learning" },
     { name: "Pandas", type: "Data Processing" },
-    // { name: "Selenium", type: "Browser Automation" },
-    { name: "OAuth 2.0", type: "Authentication" },
-    // { name: "Application Testing", type: "Functional & E2E" }
+    { name: "Selenium", type: "Browser Automation" },
+    { name: "OAuth", type: "Authentication" },
+    { name: "API Pagination", type: "Backend Scalability" },
+    { name: "Application Testing", type: "Functional & E2E" }
   ],
   databasesAndTools: [
     { name: "PostgreSQL", type: "Relational DBMS" },
     { name: "MongoDB", type: "NoSQL Database" },
     { name: "MySQL", type: "Relational DBMS" },
-    { name: "Git & GitHub", type: "Version Control" },
-    { name: "Render", type: "Cloud Deployment" },
-    { name: "Vercel", type: "Web Hosting" },
-    { name: "Postman", type: "API Testing" }
+    { name: "ChromaDB", type: "Vector Database" },
+    { name: "Git", type: "Version Control" },
+    { name: "GitHub", type: "Code Hosting" },
+    { name: "Render", type: "Cloud Deployment" }
   ]
 };
 
 export const projectsData = [
   {
     id: "multi-agent-research",
-    title: "ResearchMind — Multi-Agent AI Research System",
-    subtitle: "Automated 4-Agent Pipeline for Search, Scraping, Writing & Critique",
-    stackSummary: "Python, LangChain, Gemini 2.5 Flash, Tavily, Streamlit",
+    title: "Multi-Agent System",
+    subtitle: "Stateful Multi-Agent Orchestration & Privacy-Preserving LLM Workflows",
+    stackSummary: "Python, LangGraph, FastAPI, Ollama, PostgreSQL",
     category: "AI & Multi-Agent Systems",
     featured: true,
     image: "/multi-agent-research.jpg",
     liveUrl: "https://multi-agents-research.streamlit.app/",
     githubUrl: "https://github.com/iamgauravmisra/Multi-Agents",
-    technologies: ["Python", "LangChain", "Gemini 2.5 Flash", "Tavily", "BeautifulSoup", "Streamlit"],
+    technologies: ["Python", "LangGraph", "FastAPI", "Ollama", "PostgreSQL"],
     highlights: [
-      "Built an automated 4-agent AI research pipeline (Search, Reader/Scraper, Writer, and Critic) orchestrated with LangChain and Google Gemini 2.5 Flash.",
-      "Implemented custom LangChain tools powered by Tavily web search and BeautifulSoup HTML extraction to gather, clean, and synthesize live web content.",
-      "Designed structured report generation with source citations and an automated Critic chain review, deployed live on Streamlit Community Cloud."
+      "Architected a stateful multi-agent orchestration pipeline using LangGraph and Python to coordinate specialized LLM agents for automated task routing, analysis, and structured execution.",
+      "Integrated local open-weights LLMs via Ollama alongside RESTful FastAPI endpoints and relational database persistence for reliable, privacy-preserving workflow automation."
     ],
     metrics: [
-      { label: "Architecture", value: "4-Agent Pipeline" },
-      { label: "LLM Engine", value: "Gemini 2.5 Flash" },
-      { label: "Live Search", value: "Tavily + BS4" }
+      { label: "Orchestration", value: "LangGraph" },
+      { label: "LLM Engine", value: "Ollama (Local)" },
+      { label: "Backend & DB", value: "FastAPI + PostgreSQL" }
     ]
   },
   {
     id: "pdf-rag-assistant",
     title: "PDF RAG Assistant",
-    subtitle: "Conversational Q&A Over Documents with Grounded Citations",
-    stackSummary: "Python, LangChain, FAISS, Streamlit, PyPDF",
+    subtitle: "Conversational Q&A Over Multi-Document PDFs with Grounded Citations",
+    stackSummary: "Python, LangChain, ChromaDB, Streamlit, Ollama / LLMs",
     category: "AI & Retrieval Systems",
     featured: true,
     image: "/pdf-rag-assistant.jpg",
     liveUrl: "https://pdf-rag-assistant-vits.streamlit.app/",
     githubUrl: "https://github.com/iamgauravmisra/PDF-RAG-Assistant-",
-    technologies: ["Python", "LangChain", "FAISS", "Streamlit", "PyPDF", "Vector Embeddings"],
+    technologies: ["Python", "LangChain", "ChromaDB", "Streamlit", "Ollama / LLMs"],
     highlights: [
-      "Built a Retrieval-Augmented Generation (RAG) web application enabling conversational Q&A over uploaded PDF documents with source-grounded citations.",
-      "Engineered an automated document ingestion pipeline using PyPDF and recursive text chunking, storing vector embeddings in a FAISS index for low-latency semantic search.",
-      "Deployed a responsive live web application on Streamlit Community Cloud with real-time query responses and page-level reference verification."
+      "Built a Retrieval-Augmented Generation (RAG) document Q&A assistant that parses PDF files, chunks text, generates vector embeddings, and retrieves contextually grounded answers via ChromaDB.",
+      "Developed an interactive Streamlit interface and deployed the application on Streamlit Community Cloud for real-time multi-document querying."
     ],
     metrics: [
-      { label: "Search Index", value: "FAISS Vectors" },
-      { label: "Grounding", value: "Source Citations" },
+      { label: "Vector Store", value: "ChromaDB" },
+      { label: "LLM Engine", value: "Ollama / LLMs" },
       { label: "Deployment", value: "Streamlit Cloud" }
     ]
   },
@@ -168,8 +170,8 @@ export const education = {
     "Data Structures & Algorithms (DSA)",
     "Object-Oriented Programming (OOP)",
     "Database Management Systems (DBMS)",
-    "Operating Systems & Computer Networks",
-    "Problem Solving & Application Testing"
+    "Multi-Agent Systems",
+    "Problem Solving"
   ],
   schooling: [
     { school: "Ashok Public School, Karwi, Uttar Pradesh (CBSE)", title: "Class XII (PCM)", status: "Completed" },
