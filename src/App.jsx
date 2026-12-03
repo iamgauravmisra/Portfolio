@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
+import About from './components/About';
+import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -12,7 +13,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'work', 'skills', 'experience', 'contact'];
+    const sectionIds = ['home', 'skills', 'experience', 'about', 'work', 'contact'];
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 250;
@@ -37,17 +38,19 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] text-[#1c1d20] flex flex-col selection:bg-[#455ce9] selection:text-white">
-      <Navbar activeSection={activeSection} />
-      <main className="flex-1">
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-white text-black font-sora flex flex-col selection:bg-black selection:text-white">
+        <Navbar activeSection={activeSection} />
+        <main className="flex-1">
+          <Hero />
+          <Skills />
+          <Experience />
+          <About />
+          <Projects />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

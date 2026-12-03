@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Copy, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Copy, Check, Mail, Phone, Github, Linkedin, Twitter } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+
+const socialLinks = [
+  { name: 'GitHub', href: personalInfo.socials.github, icon: Github, external: true },
+  { name: 'LinkedIn', href: personalInfo.socials.linkedin, icon: Linkedin, external: true },
+  { name: 'Twitter', href: personalInfo.socials.twitter, icon: Twitter, external: true },
+  { name: 'Email', href: personalInfo.socials.email, icon: Mail, external: false },
+];
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -19,7 +27,7 @@ export default function Contact() {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: true
+        hour12: true,
       };
       setTime(new Intl.DateTimeFormat('en-US', options).format(now));
     };
@@ -75,150 +83,198 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative bg-[#f1f3f5] pt-6 pb-12 sm:pb-16 text-[#1c1d20] overflow-hidden border-t border-black/10">
-      
-      {/* Curved Divider at Top */}
-      <div className="rounded-div-wrap mb-6 sm:mb-8">
-        <div className="rounded-div rounded-div-light-contrast" />
-      </div>
+    <section
+      id="contact"
+      className="bg-white py-12 lg:py-20 px-5 lg:px-16 xl:px-24 text-black overflow-x-clip"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Centered Reference Heading */}
+        <motion.h2
+          initial={{ y: -30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.2 }}
+          className="text-2xl lg:text-4xl text-center text-black"
+        >
+          Contact <span className="font-extrabold">Me</span>
+        </motion.h2>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 relative z-10">
-        
-        {/* Giant Headline */}
-        <div className="pb-12 sm:pb-16 border-b border-black/10">
-          <div className="flex items-center gap-4 sm:gap-6 mb-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border border-black/15 bg-white shrink-0 shadow-md">
-              <img
-                src={personalInfo.avatarUrl}
-                alt={personalInfo.name}
-                className="w-full h-full object-cover object-top filter grayscale contrast-110"
-                onError={(e) => {
-                  e.target.src = personalInfo.avatarFallback;
-                }}
+        <div className="flex justify-between items-start mt-10 lg:mt-16 flex-col lg:flex-row gap-12">
+          {/* Left: Reference-Styled Contact Form & Social Squares */}
+          <motion.div
+            initial={{ x: -40, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="lg:w-[44%] w-full"
+          >
+            <form onSubmit={handleSubmit} className="w-full space-y-4">
+              <input
+                type="text"
+                required
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                placeholder="Your name"
+                aria-label="Your name"
+                className="border-2 px-5 py-3 border-black rounded placeholder:text-[#71717A] text-sm w-full bg-white text-black focus:outline-none focus:ring-2 focus:ring-black/15"
               />
-            </div>
-            <span className="text-xl sm:text-2xl font-light text-slate-600">
-              Let's work
-            </span>
-          </div>
 
-          <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-[#1c1d20] leading-none">
-            together
-          </h2>
-        </div>
+              <input
+                type="email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                placeholder="Email"
+                aria-label="Your email"
+                className="border-2 px-5 py-3 border-black rounded placeholder:text-[#71717A] text-sm w-full bg-white text-black focus:outline-none focus:ring-2 focus:ring-black/15"
+              />
 
-        {/* Contact Info Grid */}
-        <div className="grid lg:grid-cols-12 gap-10 pt-12">
-          
-          {/* Left Details */}
-          <div className="lg:col-span-5 space-y-8">
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              I'm actively seeking full-stack software development roles. Whether you have an open position, an engineering project, or simply want to connect, feel free to reach out.
-            </p>
+              <textarea
+                required
+                rows={5}
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                placeholder="How can I help?*"
+                aria-label="Message"
+                className="resize-none border-2 px-5 py-3 h-36 border-black placeholder:text-[#71717A] rounded text-sm w-full bg-white text-black focus:outline-none focus:ring-2 focus:ring-black/15"
+              />
 
-            {/* Quick Contact Chips */}
-            <div className="space-y-3">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="w-full flex items-center justify-between p-4 rounded-2xl bg-white border border-black/10 hover:border-black/25 text-left text-xs  transition-colors shadow-sm group"
-              >
-                <span className=" text-slate-900">{personalInfo.email}</span>
-                <span className="flex items-center gap-1.5 text-slate-500 group-hover:text-[#455ce9]">
-                  {copiedEmail ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-                  <span>{copiedEmail ? "Copied" : "Copy"}</span>
-                </span>
-              </button>
+              <div className="flex justify-between gap-3 lg:gap-4 flex-col sm:flex-row pt-1">
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  type="submit"
+                  disabled={status === 'submitting'}
+                  className="bg-black justify-center sm:flex-1 hover:shadow-lg text-white px-5 py-3 rounded flex items-center gap-x-3 font-medium text-sm disabled:opacity-60 cursor-pointer transition-shadow"
+                >
+                  {status === 'submitting' ? 'Sending...' : 'Get In Touch'}
+                </motion.button>
 
-              <button
-                type="button"
-                onClick={handleCopyPhone}
-                className="w-full flex items-center justify-between p-4 rounded-2xl bg-white border border-black/10 hover:border-black/25 text-left text-xs transition-colors shadow-sm group"
-              >
-                <span className="font-semibold text-slate-800">{personalInfo.phone}</span>
-                <span className="flex items-center gap-1.5 text-slate-500 group-hover:text-[#455ce9]">
-                  {copiedPhone ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-                  <span>{copiedPhone ? "Copied" : "Copy"}</span>
-                </span>
-              </button>
-            </div>
-
-            {/* Live IST clock */}
-            <div className="p-4 rounded-2xl bg-white/70 border border-black/5 text-xs text-slate-900 flex items-center justify-between">
-              <span>Satna, MP (IST Timezone)</span>
-              <span className="font-bold text-[#1c1d20] tabular-nums">{time}</span>
-            </div>
-          </div>
-
-          {/* Right Direct Compose Form */}
-          <div className="lg:col-span-7">
-            <form onSubmit={handleSubmit} className="p-6 sm:p-8 rounded-3xl bg-white border border-black/10 shadow-sm space-y-4">
-              <div>
-                <label className="block text-xs text-slate-500 uppercase tracking-wider mb-1.5">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="John Doe"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-[#1c1d20] focus:outline-none focus:border-[#455ce9] transition-colors"
-                />
+                <div className="flex items-center gap-x-3">
+                  {socialLinks.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <motion.a
+                        key={item.name}
+                        href={item.href}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noopener noreferrer' : undefined}
+                        aria-label={item.name}
+                        title={item.name}
+                        className="bg-white text-black p-2.5 lg:p-3 rounded border-2 border-black"
+                        whileHover={{
+                          scale: 1.1,
+                          backgroundColor: '#000000',
+                          color: '#ffffff',
+                        }}
+                        whileTap={{ scale: 0.9 }}
+                      >
+                        <Icon className="w-4 h-4 lg:w-5 lg:h-5" />
+                      </motion.a>
+                    );
+                  })}
+                </div>
               </div>
-
-              <div>
-                <label className="block text-xs text-slate-500 uppercase tracking-wider mb-1.5">
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="john@example.com"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-[#1c1d20] focus:outline-none focus:border-[#455ce9] transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs text-slate-500 uppercase tracking-wider mb-1.5">
-                  Message
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Hi Gaurav, I'd like to discuss an opportunity..."
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-[#1c1d20] focus:outline-none focus:border-[#455ce9] transition-colors resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={status === 'submitting'}
-                className="w-full py-3.5 rounded-xl bg-[#455ce9] hover:bg-[#334bd3] disabled:opacity-60 text-white font-medium text-sm transition-colors shadow-sm"
-              >
-                {status === 'submitting' ? 'Sending Message...' : 'Send Message via Email'}
-              </button>
 
               {status === 'sent' && (
-                <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+                <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-4 py-3">
                   Message sent! Thanks for reaching out — your inquiry has been saved and I&apos;ve been notified.
                 </p>
               )}
 
-              {status === 'error' && errorMessage && (
-                <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+              {status === 'error' && (
+                <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded px-4 py-3">
                   {errorMessage}
                 </p>
               )}
             </form>
-          </div>
+          </motion.div>
 
+          {/* Right: Editorial Talk Section & Authentic Contact Details */}
+          <motion.div
+            initial={{ x: 40, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="lg:w-[50%] w-full"
+          >
+            <div className="font-extrabold text-2xl sm:text-3xl lg:text-5xl space-y-1 lg:space-y-3 text-black">
+              <h3>
+                Let&apos;s{' '}
+                <span
+                  className="text-white"
+                  style={{ WebkitTextStroke: '1.25px #000000', paintOrder: 'stroke fill' }}
+                >
+                  talk
+                </span>{' '}
+                for
+              </h3>
+              <h3>Something special</h3>
+            </div>
+
+            <p className="text-[#71717A] text-sm/6 lg:text-base mt-4 lg:mt-6 leading-relaxed">
+              I&apos;m actively seeking full-stack software development roles. Whether you
+              have an open position, an engineering project, or simply want to connect,
+              feel free to reach out.
+            </p>
+
+            <div className="font-semibold text-sm sm:text-base lg:text-lg flex flex-col mt-6 gap-3 lg:gap-4">
+              {/* Email Row */}
+              <div className="flex items-center justify-between gap-3 flex-wrap">
+                <motion.a
+                  whileHover={{ x: 5 }}
+                  className="flex items-center gap-2.5 group text-black"
+                  href={`mailto:${personalInfo.email}`}
+                >
+                  <span className="border-2 transition-all border-transparent group-hover:border-black rounded-full p-1.5">
+                    <Mail className="w-4 h-4 lg:w-5 lg:h-5" />
+                  </span>
+                  <span>{personalInfo.email}</span>
+                </motion.a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded border border-black/25 hover:border-black text-[#71717A] hover:text-black transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                  <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+
+              {/* Phone Row */}
+              <div className="flex items-center justify-between gap-3 flex-wrap">
+                <motion.a
+                  whileHover={{ x: 5 }}
+                  className="flex items-center gap-2.5 group text-black"
+                  href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
+                >
+                  <span className="border-2 transition-all border-transparent group-hover:border-black rounded-full p-1.5">
+                    <Phone className="w-4 h-4 lg:w-5 lg:h-5" />
+                  </span>
+                  <span>{personalInfo.phone}</span>
+                </motion.a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyPhone}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded border border-black/25 hover:border-black text-[#71717A] hover:text-black transition-colors cursor-pointer"
+                >
+                  {copiedPhone ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                  <span>{copiedPhone ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Live IST Clock */}
+            <div className="mt-6 p-3.5 rounded border-2 border-black bg-white text-xs text-black flex items-center justify-between">
+              <span className="text-[#71717A] font-medium">
+                {personalInfo.location} (IST)
+              </span>
+              <span className="font-bold tabular-nums">{time}</span>
+            </div>
+          </motion.div>
         </div>
-
       </div>
     </section>
   );

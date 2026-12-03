@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #f8f9fa;
+  --color-bg: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f1f3f5;
-  --color-dark: #1c1d20;
-  --color-text-primary: #1c1d20;
-  --color-text-secondary: #575b63;
-  --color-text-muted: #8c9099;
-  --color-blue: #455ce9;
-  --color-blue-dark: #334bd3;
-  --color-border: rgba(28, 29, 32, 0.1);
-  --color-border-strong: rgba(28, 29, 32, 0.2);
-  --font-main: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-surface-subtle: #f4f4f5;
+  --color-dark: #000000;
+  --color-text-primary: #000000;
+  --color-text-secondary: #71717a;
+  --color-text-muted: #a1a1aa;
+  --color-blue: #000000;
+  --color-blue-dark: #27272a;
+  --color-border: rgba(0, 0, 0, 0.12);
+  --color-border-strong: rgba(0, 0, 0, 0.25);
+  --font-sora: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-main: var(--font-sora);
   -- : 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.font-sora {
+  font-family: var(--font-sora);
 }
 
 /* Editorial Typography: Tight Headings & Custom Apertures */
@@ -58,11 +63,11 @@ body {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: #d4d4d8;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-blue);
+  background: #000000;
 }
 
 /* Marquee Text Animation */
@@ -199,7 +204,7 @@ body {
 }
 
 .rounded-div-light-contrast {
-  background: #f1f3f5;
+  background: rgba(241, 243, 245, 0.75);
 }
 
 /* Horizontal Stripe Divider */

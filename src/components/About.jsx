@@ -1,128 +1,116 @@
 import React from 'react';
-import { GraduationCap, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, GraduationCap } from 'lucide-react';
 import { personalInfo, education } from '../data/portfolioData';
+import AboutIllustration from './AboutIllustration';
 
 export default function About() {
   const scrollToContact = (e) => {
     e.preventDefault();
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById('contact');
+    if (el) {
+      window.scrollTo({
+        top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90),
+        behavior: 'smooth',
+      });
+    }
   };
 
   return (
-    <section id="about" className="py-10 sm:py-14 bg-[#f8f9fa] relative border-t border-black/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12">
+    <section
+      id="about"
+      className="bg-white px-5 lg:px-16 xl:px-24 py-12 lg:py-20 overflow-x-clip"
+    >
+      <div className="max-w-7xl mx-auto flex justify-between items-center flex-col lg:flex-row gap-10 lg:gap-14">
+        {/* Left: Crisp Vector Illustration (No Personal Photo) */}
+        <motion.div
+          className="lg:w-[46%] w-full max-w-md lg:max-w-none"
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ type: 'spring', stiffness: 80, damping: 14 }}
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <AboutIllustration className="w-full h-auto" />
+        </motion.div>
 
-        {/* Header Tag */}
-        <div className="flex items-center justify-between pb-6 mb-10 border-b border-black/10">
-          <span className="text-xl uppercase   tracking-widest text-slate-900">
-            Professional Summary
-          </span>
-          <span className="text-xl   font-semibold text">
-            B.Tech CSE • {education.period}
-          </span>
-        </div>
+        {/* Right: About Me Narrative, Stats & Education */}
+        <motion.div
+          className="lg:w-[54%] w-full"
+          initial={{ opacity: 0, x: 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ type: 'spring', stiffness: 80, damping: 14, delay: 0.15 }}
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <h2 className="text-2xl lg:text-4xl text-black mt-2 lg:mt-0">
+            About <span className="font-extrabold">Me</span>
+          </h2>
 
-        {/* Big Statement */}
-        <div className="max-w-4xl mb-12 sm:mb-14">
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-medium text-[#1c1d20] tracking-tight leading-snug">
-            B.Tech CSE student skilled in full-stack development, GenAI, and production systems.          </h3>
-        </div>
-
-        {/* Narrative & Metrics */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-
-          {/* Left Column: Full Resume Summary */}
-          <div className="lg:col-span-8 space-y-6 text-[#575b63] text-base leading-relaxed font-normal">
-            {personalInfo.summary.map((para, i) => (
-              <p key={i}>{para}</p>
+          <div className="text-[#71717A] text-sm/6 lg:text-base mt-5 lg:mt-8 space-y-4">
+            {personalInfo.summary.map((para, idx) => (
+              <p key={idx}>{para}</p>
             ))}
-
-            {/* Quick Metrics Bar from Resume */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
-              {personalInfo.stats.map((stat, i) => (
-                <div
-                  key={i}
-                  className="p-4 sm:p-5 rounded-2xl bg-white border border-black/10 shadow-sm flex flex-col justify-center"
-                >
-                  <span className="text-lg sm:text-xl font-bold text-[#1c1d20]   tabular-nums">
-                    {stat.value}
-                  </span>
-                  <span className="text-xs text-slate-500 mt-1 font-medium">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Education Spotlight Card */}
-            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-black/10 shadow-sm mt-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-[#455ce9]/10">
-                    <GraduationCap size={22} />
-                  </div>
-                  <div>
-                    <h4 className="text-base font-bold text-[#1c1d20]">
-                      {education.institution}
-                    </h4>
-                    <span className="text-xs text-slate-500">
-                      {education.location}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#455ce9]/10  border-[#455ce9]/20">
-                    {education.period}
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-sm font-semibold text-slate-700 mb-3">
-                {education.degree}
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-black/5">
-                {education.coursework.map((course, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2.5 py-1 rounded-md text-xs   bg-slate-100 text-slate-700 border border-slate-200"
-                  >
-                    {course}
-                  </span>
-                ))}
-              </div>
-            </div>
-
           </div>
 
-          {/* Right Column: Circular Connect Button */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center pt-4">
-            <a
-              href="#contact"
-              onClick={scrollToContact}
-              className="btn-round w-44 h-44 sm:w-48 sm:h-48 group shadow-lg"
-              aria-label="Get in touch"
-            >
-              <div className="btn-fill" />
-              <div className="flex flex-col items-center gap-2 text-center px-4">
-                <span className="text-lg sm:text-xl font-bold tracking-tight text-white">
-                  Let's Connect
+          {/* Genuine Resume Highlights Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+            {personalInfo.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="p-3.5 rounded border-2 border-black bg-white text-black flex flex-col justify-center"
+              >
+                <span className="text-sm sm:text-base font-extrabold tabular-nums leading-snug">
+                  {stat.value}
                 </span>
-                <span className="text-xs   text-white/90 flex items-center gap-1">
-                  Get in touch <ArrowUpRight size={14} />
+                <span className="text-[11px] text-[#71717A] mt-1 font-medium">
+                  {stat.label}
                 </span>
               </div>
-            </a>
+            ))}
+          </div>
 
-            <div className="mt-6 text-center text-xs   text-slate-500 space-y-1">
-              <span className="block text-[#1c1d20] font-semibold">{personalInfo.phone}</span>
+          {/* Education Summary Box */}
+          <div className="p-5 rounded border-2 border-black bg-white mt-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded bg-black text-white flex items-center justify-center shrink-0">
+                  <GraduationCap size={18} />
+                </span>
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-black">
+                    {education.institution}
+                  </h3>
+                  <p className="text-xs text-[#71717A]">{education.degree}</p>
+                </div>
+              </div>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded border border-black text-black self-start sm:self-center">
+                {education.period}
+              </span>
+            </div>
+          </div>
+
+          {/* Offset-Shadow Action Link */}
+          <div className="mt-7 flex flex-wrap items-center gap-6">
+            <motion.a
+              href="#contact"
+              onClick={scrollToContact}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="relative inline-block px-5 py-2.5 font-medium group"
+            >
+              <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-black group-hover:translate-x-0 group-hover:translate-y-0" />
+              <span className="absolute inset-0 w-full h-full bg-white border-2 border-black transition-colors duration-200 group-hover:bg-black" />
+              <span className="relative text-black group-hover:text-white flex items-center gap-2 text-sm font-semibold transition-colors duration-200">
+                <span>Let&apos;s Connect</span>
+                <ArrowUpRight size={16} />
+              </span>
+            </motion.a>
+
+            <div className="text-xs text-[#71717A] space-y-0.5">
+              <span className="block font-semibold text-black">{personalInfo.phone}</span>
               <span className="block">{personalInfo.email}</span>
             </div>
           </div>
-
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

@@ -76,7 +76,7 @@ export const projectsData = [
     stackSummary: "Python, LangChain, Gemini 2.5 Flash, Tavily, Streamlit",
     category: "AI & Multi-Agent Systems",
     featured: true,
-    image: "/multi-agent-research.svg",
+    image: "/multi-agent-research.jpg",
     liveUrl: "https://multi-agents-research.streamlit.app/",
     githubUrl: "https://github.com/iamgauravmisra/Multi-Agents",
     technologies: ["Python", "LangChain", "Gemini 2.5 Flash", "Tavily", "BeautifulSoup", "Streamlit"],

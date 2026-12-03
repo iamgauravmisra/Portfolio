@@ -1,64 +1,143 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Code2,
+  Terminal,
+  Cpu,
+  Database,
+  Layers,
+  Smartphone,
+  Server,
+  Globe,
+  BrainCircuit,
+  Search,
+  ShieldCheck,
+  GitBranch,
+  Cloud,
+  Send,
+  Sparkles,
+  FileCode2,
+  Workflow,
+  Table2,
+} from 'lucide-react';
 import { technicalSkills } from '../data/portfolioData';
 
+const SKILL_ICONS = {
+  Python: Terminal,
+  'JavaScript (ES6+)': FileCode2,
+  'C++': Cpu,
+  Java: Code2,
+  SQL: Table2,
+  React: Layers,
+  'React Native': Smartphone,
+  'Node.js': Server,
+  'Express.js': Workflow,
+  'Socket.IO': Globe,
+  'Tailwind CSS': Sparkles,
+  Streamlit: Globe,
+  LangChain: BrainCircuit,
+  FAISS: Search,
+  'RAG Architecture': BrainCircuit,
+  'Scikit-Learn': Cpu,
+  Pandas: Table2,
+  'OAuth 2.0': ShieldCheck,
+  PostgreSQL: Database,
+  MongoDB: Database,
+  MySQL: Database,
+  'Git & GitHub': GitBranch,
+  Render: Cloud,
+  Vercel: Cloud,
+  Postman: Send,
+};
+
+const CATEGORIES = [
+  { key: 'all', label: 'All Skills' },
+  { key: 'languages', label: 'Languages' },
+  { key: 'webAndMobile', label: 'Web & Mobile' },
+  { key: 'aiDataAutomation', label: 'AI & Data' },
+  { key: 'databasesAndTools', label: 'Databases & Tools' },
+];
+
 export default function Skills() {
-  const categories = [
-    { title: "Programming Languages", skills: technicalSkills.languages },
-    { title: "Web & Mobile Development", skills: technicalSkills.webAndMobile },
-    { title: "AI, Data & Automation", skills: technicalSkills.aiDataAutomation },
-    { title: "Databases & Tools", skills: technicalSkills.databasesAndTools },
+  const [activeCategory, setActiveCategory] = useState('all');
+
+  const allSkills = [
+    ...(technicalSkills.languages || []).map((s) => ({ ...s, category: 'languages' })),
+    ...(technicalSkills.webAndMobile || []).map((s) => ({ ...s, category: 'webAndMobile' })),
+    ...(technicalSkills.aiDataAutomation || []).map((s) => ({ ...s, category: 'aiDataAutomation' })),
+    ...(technicalSkills.databasesAndTools || []).map((s) => ({ ...s, category: 'databasesAndTools' })),
   ];
 
+  const visibleSkills =
+    activeCategory === 'all'
+      ? allSkills
+      : allSkills.filter((skill) => skill.category === activeCategory);
+
   return (
-    <section id="skills" className="py-10 sm:py-14 bg-[#f8f9fa] relative border-t border-black/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12">
+    <section id="skills" className="bg-white py-12 lg:py-20 px-5 lg:px-16 xl:px-24">
+      <div className="max-w-7xl mx-auto">
+        {/* Centered Reference Heading */}
+        <motion.h2
+          className="text-2xl lg:text-4xl text-center text-black"
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          My <span className="font-extrabold">Skills</span>
+        </motion.h2>
 
-        {/* Header */}
-        <div className="flex items-center justify-between pb-6 mb-12 border-b border-black/10">
-          <span className="text-xl uppercase tracking-widest text-slate-900">
-            Technical Skills
-          </span>
-          <span className="text-xl  font-semibold ">
-            Directly from Resume
-          </span>
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap justify-center gap-2.5 mt-7 lg:mt-10">
+          {CATEGORIES.map((cat) => {
+            const isSelected = activeCategory === cat.key;
+            return (
+              <button
+                key={cat.key}
+                type="button"
+                onClick={() => setActiveCategory(cat.key)}
+                className={`px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded border-2 border-black transition-all duration-200 cursor-pointer ${
+                  isSelected
+                    ? 'bg-black text-white'
+                    : 'bg-white text-black hover:bg-black hover:text-white'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* 4 Categorized Columns with Natural Equal Heights */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {categories.map((cat) => (
-            <div
-              key={cat.title}
-              className="p-6 sm:p-7 rounded-2xl bg-white border border-black/10 flex flex-col justify-between h-full hover:border-[#455ce9]/40 transition-colors duration-300 shadow-sm"
-            >
-              <div>
-                <h4 className="text-base sm:text-lg font-bold text-[#1c1d20] tracking-tight mb-5 flex items-center justify-between">
-                  <span>{cat.title}</span>
-                  <span className="text-xs   font-semibold text-black px-2 py-0.5 rounded-full border border-black-10">
-                    {cat.skills?.length || 0}
-                  </span>
-                </h4>
-
-                <div className="space-y-2">
-                  {cat.skills?.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs hover:bg-slate-100 transition-colors"
-                    >
-                      <span className="font-semibold text-[#1c1d20]">{skill.name}</span>
-                      <span className="text-[10px]   text-slate-500">{skill.type}</span>
-                    </div>
-                  ))}
+        {/* Reference 5-Column Square Monochrome Skill Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 lg:gap-6 mt-8 lg:mt-14 w-full">
+          {visibleSkills.map((skill, idx) => {
+            const Icon = SKILL_ICONS[skill.name] || Code2;
+            return (
+              <motion.div
+                key={skill.name}
+                className="group bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all duration-300 rounded p-4 min-h-[138px] lg:min-h-[168px] flex flex-col items-center justify-center gap-3 text-center"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.6,
+                  ease: 'easeOut',
+                  delay: (idx % 5) * 0.08,
+                }}
+                viewport={{ once: true, amount: 0.1 }}
+              >
+                <Icon size={36} strokeWidth={1.75} className="shrink-0" />
+                <div>
+                  <p className="font-bold text-sm lg:text-base leading-snug">
+                    {skill.name}
+                  </p>
+                  <p className="text-[11px] font-normal text-[#71717A] group-hover:text-[#D4D4D8] mt-1 transition-colors">
+                    {skill.type}
+                  </p>
                 </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-[11px]   text-slate-400">
-                {/* <span>Verified in Production</span> */}
-                {/* <span className="text-[#455ce9]">●</span> */}
-              </div>
-            </div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

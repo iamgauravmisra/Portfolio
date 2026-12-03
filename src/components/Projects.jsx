@@ -1,8 +1,36 @@
-import React, { useEffect } from 'react';
-import { Github, Play, ExternalLink } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Github, ExternalLink } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
-import ProjectInteractions from './interactions/ProjectInteractions';
 import { useProjectInteractions } from '../hooks/useProjectInteractions';
+
+const ProjectInteractions = lazy(() => import('./interactions/ProjectInteractions'));
+
+function ProjectThumbnail({ src, alt }) {
+  const imgRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete) {
+      setLoaded(true);
+    }
+  }, []);
+
+  return (
+    <div className="w-full rounded-2xl overflow-hidden aspect-[4/3] border border-white/20 bg-zinc-900">
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onLoad={() => setLoaded(true)}
+        className={`w-full h-full object-cover hover:scale-105 transition-all duration-500 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </div>
+  );
+}
 
 export default function Projects() {
   const { getProjectData, loading, setReaction, addComment, toggleCommentLike } =
@@ -15,7 +43,10 @@ export default function Projects() {
       const target = document.getElementById(hash.slice(1));
       if (target) {
         setTimeout(() => {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.scrollTo({
+            top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 100),
+            behavior: 'smooth',
+          });
         }, 120);
       }
     };
@@ -24,111 +55,125 @@ export default function Projects() {
     window.addEventListener('hashchange', scrollToHashProject);
     return () => window.removeEventListener('hashchange', scrollToHashProject);
   }, []);
+
   return (
-    <section id="work" className="py-10 sm:py-14 bg-[#f8f9fa] relative border-t border-black/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12">
+    <section
+      id="work"
+      className="bg-black w-full py-12 lg:py-20 px-5 lg:px-16 xl:px-24 text-white overflow-x-clip"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Centered Reference Heading */}
+        <motion.h2
+          className="text-2xl lg:text-4xl text-center text-white"
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          My <span className="font-extrabold">Projects</span>
+        </motion.h2>
 
-        {/* Section Header */}
-        <div className="flex items-center justify-between pb-6 mb-10 border-b border-black/10">
-          <span className="text-xl uppercase   tracking-widest text-slate-900">
-            Selected Work & Implementations
-          </span>
-          <span className="text-xl   font-semibold ">
-            Directly from Resume
-          </span>
-        </div>
+        {/* Alternating Showcase Rows */}
+        <div className="mt-10 lg:mt-16 space-y-14 lg:space-y-20">
+          {projectsData.map((project, index) => {
+            const numberLabel = String(index + 1).padStart(2, '0');
+            const isEven = index % 2 === 0;
 
-        {/* Projects Cards — All Fully Expanded */}
-        <div className="space-y-10">
-          {projectsData.map((project) => (
-            <div
-              key={project.id}
-              id={`project-${project.id}`}
-              className="scroll-mt-12 rounded-3xl border border-black/10 bg-white shadow-md hover:shadow-xl hover:border-black/20 transition-all duration-300 overflow-hidden"
-            >
-              {/* Header Row */}
-              <div className="p-6 sm:p-8 border-b border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-
-                    {/* {project.featured && ( */}
-                    {/* <span className="text-[11px]   text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 font-semibold"> */}
-                    {/* <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> */}
-                    {/* Featured Application */}
-                    {/* </span> */}
-
+            return (
+              <motion.article
+                key={project.id}
+                id={`project-${project.id}`}
+                className="scroll-mt-24 border border-white/15 rounded-2xl p-5 sm:p-7 lg:p-8 bg-black"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 80,
+                  damping: 14,
+                  delay: (index % 2) * 0.12,
+                }}
+                viewport={{ once: true, amount: 0.1 }}
+              >
+                <div
+                  className={`flex justify-between items-center flex-col gap-8 lg:gap-12 ${
+                    isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                  }`}
+                >
+                  {/* Thumbnail Column */}
+                  <div className="lg:w-[46%] w-full">
+                    <ProjectThumbnail src={project.image} alt={project.title} />
                   </div>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1c1d20] tracking-tight">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-slate-500 font-light mt-1">
-                    {project.subtitle}
-                  </p>
-                </div>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className="text-xs text-slate-600 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200">
-                    {project.stackSummary}
-                  </span>
-                </div>
-              </div>
+                  {/* Content Column */}
+                  <div className="lg:w-[54%] w-full space-y-4 lg:space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-extrabold text-white text-3xl lg:text-5xl tabular-nums">
+                        {numberLabel}
+                      </span>
+                      <span className="text-xs px-3 py-1 rounded-full border border-white/25 text-[#D4D4D8]">
+                        {project.category}
+                      </span>
+                    </div>
 
-              {/* Detailed Content (Clean Expanded View) */}
-              <div className="p-6 sm:p-8">
-                <div className="grid lg:grid-cols-12 gap-8 items-start">
+                    <div>
+                      <h3 className="font-bold text-white text-xl lg:text-3xl leading-snug">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#A1A1AA] mt-1">
+                        {project.subtitle}
+                      </p>
+                    </div>
 
-                  {/* Left: Bullets & Metrics */}
-                  <div className="lg:col-span-8 space-y-6">
-
-                    {/* Metrics Badges */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {project.metrics.map((m, i) => (
-                        <div key={i} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center flex flex-col justify-center">
-                          <span className="block text-sm sm:text-base font-bold text-[#1c1d20]   tabular-nums">{m.value}</span>
-                          <span className="block text-[11px] text-slate-500 mt-0.5">{m.label}</span>
+                    {/* Metrics */}
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {project.metrics.map((m) => (
+                        <div
+                          key={m.label}
+                          className="p-2.5 sm:p-3 rounded border border-white/20 bg-white/[0.03] text-center"
+                        >
+                          <span className="block text-xs sm:text-sm font-bold text-white tabular-nums">
+                            {m.value}
+                          </span>
+                          <span className="block text-[10px] sm:text-[11px] text-[#A1A1AA] mt-0.5">
+                            {m.label}
+                          </span>
                         </div>
                       ))}
                     </div>
 
-                    {/* Resume Bullet Points with Clean Hanging Indent */}
-                    <div className="space-y-3">
-                      <h4 className="text-xl uppercase tracking-wider text-slate-900 font-semibold">
-                        Key Architectural Highlights (From Resume)
-                      </h4>
-                      <ul className="space-y-2.5">
-                        {project.highlights.map((bullet, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5 text-sm text-[#575b63] leading-relaxed">
-                            <span className="text-black mt-0.5 shrink-0 font-bold">▪</span>
-                            <span className="flex-1">{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    {/* Highlights */}
+                    <ul className="space-y-2 text-xs sm:text-sm/6 text-[#D4D4D8] font-light">
+                      {project.highlights.map((bullet, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="text-white font-bold mt-0.5 shrink-0">—</span>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                    {/* Technologies Tags */}
+                    {/* Technologies */}
                     <div className="flex flex-wrap gap-2 pt-1">
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700 border border-slate-200"
+                          className="px-2.5 py-1 rounded text-xs border border-white/20 text-[#D4D4D8]"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
 
-                    {/* Action Buttons */}
+                    {/* Live & GitHub Links */}
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold hover:bg-[#334bd3] text-black shadow-sm transition-all"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded border-2 border-white bg-white text-black hover:bg-black hover:text-white transition-colors duration-200 text-xs font-semibold"
                         >
-                          <Play size={13} fill="currentColor" />
-                          <span>Live Application</span>
-                          <ExternalLink size={12} />
+                          <span>Live Demo</span>
+                          <ExternalLink size={14} />
                         </a>
                       )}
 
@@ -137,44 +182,40 @@ export default function Projects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold hover:bg-[#334bd3] text-black shadow-sm transition-all"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded border-2 border-white/60 text-white hover:border-white hover:bg-white hover:text-black transition-colors duration-200 text-xs font-semibold"
                         >
                           <Github size={14} />
                           <span>GitHub Repository</span>
                         </a>
                       )}
                     </div>
-
                   </div>
-
-                  {/* Right: Mockup / Screenshot */}
-                  <div className="lg:col-span-4 rounded-2xl overflow-hidden aspect-[4/3] border border-black/10 shadow-md bg-black">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-
                 </div>
-              </div>
 
-              {/* LinkedIn-style Reactions, Comments & Share Interactions */}
-              <ProjectInteractions
-                projectId={project.id}
-                shareUrl={project.liveUrl || project.githubUrl}
-                data={getProjectData(project.id)}
-                loading={loading}
-                onSetReaction={setReaction}
-                onAddComment={addComment}
-                onToggleCommentLike={toggleCommentLike}
-              />
-
-            </div>
-          ))}
+                {/* Preserved LinkedIn-style Reactions, Comments & Share */}
+                <div className="mt-6 rounded-xl bg-white text-[#1c1d20] overflow-hidden">
+                  <Suspense
+                    fallback={
+                      <div className="border-t border-black/10 bg-slate-50/40 px-6 sm:px-8 py-3 text-xs text-slate-400">
+                        Loading interactions...
+                      </div>
+                    }
+                  >
+                    <ProjectInteractions
+                      projectId={project.id}
+                      shareUrl={project.liveUrl || project.githubUrl}
+                      data={getProjectData(project.id)}
+                      loading={loading}
+                      onSetReaction={setReaction}
+                      onAddComment={addComment}
+                      onToggleCommentLike={toggleCommentLike}
+                    />
+                  </Suspense>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

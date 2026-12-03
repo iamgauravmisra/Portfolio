@@ -1,28 +1,103 @@
 import React, { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
-import { X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Download, Menu, X } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { runRippleTransition } from '../utils/viewTransition';
 
+function BrandLogo({ onClick }) {
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.92 }}
+      aria-label="Go to top"
+      className="flex items-center gap-2.5 cursor-pointer focus:outline-none"
+    >
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="h-8 w-8 shrink-0"
+      >
+        <rect
+          x="1.5"
+          y="1.5"
+          width="29"
+          height="29"
+          rx="6"
+          fill="#000000"
+          stroke="#000000"
+          strokeWidth="2"
+        />
+        <path
+          d="M11 11.5L7.5 16L11 20.5"
+          stroke="#FFFFFF"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M21 11.5L24.5 16L21 20.5"
+          stroke="#FFFFFF"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M17.5 10L14.5 22"
+          stroke="#FFFFFF"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="text-xl font-bold tracking-tight text-black">
+        Gaurav
+      </span>
+    </motion.button>
+  );
+}
+
+function ResumeButton({ className = '', onClick }) {
+  return (
+    <motion.a
+      href={personalInfo.resumeUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.96 }}
+      className={`relative inline-block px-4 py-2 font-medium group ${className}`}
+    >
+      <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-black group-hover:translate-x-0 group-hover:translate-y-0" />
+      <span className="absolute inset-0 w-full h-full bg-white border-2 border-black transition-colors duration-200 group-hover:bg-black" />
+      <span className="relative text-black group-hover:text-white flex items-center gap-x-2.5 text-sm font-semibold transition-colors duration-200">
+        <span>Resume</span>
+        <Download size={16} strokeWidth={2.2} />
+      </span>
+    </motion.a>
+  );
+}
+
 export default function Navbar({ activeSection }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [showFixedNav, setShowFixedNav] = useState(false);
+  const [hasShadow, setHasShadow] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 150) {
-        setShowFixedNav(true);
-      } else {
-        setShowFixedNav(false);
-      }
+      setHasShadow(window.scrollY > 0);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (isMenuOpen) {
+    if (isOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -30,207 +105,172 @@ export default function Navbar({ activeSection }) {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isMenuOpen]);
+  }, [isOpen]);
 
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setIsMenuOpen(false);
+        setIsOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const handleScrollTo = (e, id) => {
-    e.preventDefault();
+  const scrollToSection = (e, id) => {
+    if (e && typeof e.preventDefault === 'function') {
+      e.preventDefault();
+    }
     const el = document.getElementById(id);
-    if (!el) return;
+    if (!el && id !== 'home') return;
+
+    const headerOffset = 90;
+    const getTargetY = () => {
+      if (id === 'home') return 0;
+      return Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
+    };
 
     runRippleTransition(
       e,
       () => {
-        if (isMenuOpen) {
+        if (isOpen) {
           document.body.style.overflow = '';
         }
+        const targetY = getTargetY();
         const prevScrollBehavior = document.documentElement.style.scrollBehavior;
         document.documentElement.style.scrollBehavior = 'auto';
-        el.scrollIntoView({ behavior: 'instant' });
+        window.scrollTo({ top: targetY, behavior: 'instant' });
         document.documentElement.style.scrollBehavior = prevScrollBehavior;
 
-        const nextShowFixedNav = window.scrollY > 150;
-        if (isMenuOpen || showFixedNav !== nextShowFixedNav) {
+        if (isOpen) {
           flushSync(() => {
-            setIsMenuOpen(false);
-            setShowFixedNav(nextShowFixedNav);
+            setIsOpen(false);
           });
         }
+        window.dispatchEvent(new CustomEvent('portfolio:reveal-in-view'));
       },
       () => {
-        setIsMenuOpen(false);
-        // Small timeout to allow overlay unmount before smooth scroll
+        const targetY = getTargetY();
+        setIsOpen(false);
         setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
         }, 50);
       }
     );
   };
 
-  const handleToggleMenu = (e) => {
-    runRippleTransition(
-      e,
-      () => {
-        flushSync(() => {
-          setIsMenuOpen((prev) => !prev);
-        });
-      },
-      () => {
-        setIsMenuOpen((prev) => !prev);
-      }
-    );
-  };
-
   const navLinks = [
-    { name: 'Work', id: 'work' },
     { name: 'About', id: 'about' },
     { name: 'Skills', id: 'skills' },
+    { name: 'Projects', id: 'work' },
     { name: 'Experience', id: 'experience' },
-    { name: 'Contact', id: 'contact' }
+    { name: 'Contact', id: 'contact' },
   ];
 
   return (
-    <>
-      {/* Top Main Navigation Bar */}
-      <header className="absolute top-0 left-0 right-0 z-30 px-6 sm:px-12 py-8 flex items-center justify-center pointer-events-auto">
+    <motion.nav
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      aria-label="Primary Navigation"
+      className={`fixed xl:px-24 lg:px-16 px-5 top-0 left-0 w-full z-50 bg-white py-4 lg:py-5 transition-shadow duration-300 font-sora ${
+        hasShadow ? 'shadow-md' : 'shadow-none'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto flex justify-between items-center">
+        {/* Left: Brand Logo */}
+        <BrandLogo onClick={(e) => scrollToSection(e, 'home')} />
 
-        {/* Center: Clean Text Navigation Links (Desktop) */}
-        <nav aria-label="Desktop Nav" className="hidden md:flex items-center gap-8">
+        {/* Center: Desktop Nav Links */}
+        <ul className="hidden lg:flex items-center gap-x-7 font-semibold text-black text-base">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
-              <a
+              <motion.li
                 key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => handleScrollTo(e, link.id)}
-                className={`relative text-sm sm:text-base font-medium transition-colors group py-1 ${isActive ? 'text-[#1c1d20]' : 'text-slate-600 hover:text-[#1c1d20]'
-                  }`}
+                className="group"
+                whileHover={{ scale: 1.08 }}
+                transition={{ duration: 0.2 }}
               >
-                <span>{link.name}</span>
+                <a
+                  href={`#${link.id}`}
+                  onClick={(e) => scrollToSection(e, link.id)}
+                  className="cursor-pointer block py-1"
+                >
+                  {link.name}
+                </a>
                 <span
-                  className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#1c1d20] transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                    }`}
+                  className={`transition-all duration-300 h-[2px] bg-black flex ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
                 />
-              </a>
+              </motion.li>
             );
           })}
-        </nav>
-      </header>
+        </ul>
 
-      {/* Floating Magnetic Hamburger Button
-          - Always visible and active on mobile (< md)
-          - On desktop (>= md), appears when scrolled or when menu is open */}
-      <div
-        className={`fixed top-5 right-5 sm:top-8 sm:right-10 z-[60] transition-[opacity,transform] duration-300 ease-out ${showFixedNav || isMenuOpen
-            ? 'opacity-100 scale-100 pointer-events-auto'
-            : 'opacity-100 scale-100 pointer-events-auto md:opacity-0 md:scale-75 md:pointer-events-none'
-          }`}
-      >
-        <button
+        {/* Right: Offset-Shadow Resume Button (Desktop) */}
+        <ResumeButton className="hidden lg:inline-block" />
+
+        {/* Mobile Menu Trigger */}
+        <motion.button
           type="button"
-          onClick={handleToggleMenu}
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isMenuOpen}
-          className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-white hover:bg-[#455ce9] border border-black/10 text-[#1c1d20] hover:text-white flex flex-col items-center justify-center gap-1.5 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455ce9]"
+          className="lg:hidden text-black p-1 cursor-pointer"
+          onClick={() => setIsOpen((prev) => !prev)}
+          whileHover={{ scale: 1.15 }}
+          whileTap={{ scale: 0.92 }}
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
         >
-          {isMenuOpen ? (
-            <X size={24} className="transition-transform duration-200" />
-          ) : (
-            <>
-              <span className="w-5 sm:w-6 h-0.5 bg-[#1c1d20] group-hover:bg-white rounded-full transition-all duration-300" />
-              <span className="w-5 sm:w-6 h-0.5 bg-[#1c1d20] group-hover:bg-white rounded-full transition-all duration-300" />
-            </>
-          )}
-        </button>
+          {isOpen ? <X size={26} /> : <Menu size={26} />}
+        </motion.button>
       </div>
 
-      {/* Full-Screen Overlay Navigation Menu */}
-      {isMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Navigation Menu"
-          className="fixed inset-0 z-50 bg-[#f8f9fa] flex flex-col justify-between p-6 sm:p-12 md:p-16 overflow-y-auto"
-        >
-          {/* Header row in overlay */}
-          <div className="flex justify-between items-center border-b border-black/10 pb-6 pr-16 sm:pr-20">
-            <span className="text-xs uppercase   text-slate-500 tracking-widest">
-              Navigation
-            </span>
-          </div>
-
-          {/* Nav links */}
-          <nav className="flex flex-col gap-4 sm:gap-6 my-auto py-8">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={`#${link.id}`}
-                  onClick={(e) => handleScrollTo(e, link.id)}
-                  className={`text-3xl sm:text-5xl md:text-6xl font-bold transition-all duration-300 flex items-center justify-between group py-1 ${isActive
-                      ? 'text-[#1c1d20] translate-x-2'
-                      : 'text-slate-600 hover:text-[#1c1d20] hover:translate-x-2'
-                    }`}
-                >
-                  <span>{link.name}</span>
-                  <span
-                    className={`w-2.5 h-2.5 rounded-full bg-[#455ce9] transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                      }`}
-                  />
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Socials & Email footer in overlay */}
-          <div className="border-t border-black/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs   text-slate-500">
-            <div className="flex items-center gap-6">
-              <a
-                href={personalInfo.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1c1d20] transition-colors"
-              >
-                GitHub
-              </a>
-              <a
-                href={personalInfo.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1c1d20] transition-colors"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={personalInfo.socials.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1c1d20] transition-colors"
-              >
-                Twitter
-              </a>
-            </div>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="text-[#1c1d20] font-semibold hover:text-[#455ce9] transition-colors"
+      {/* Mobile Full-Screen Slide-Down Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            initial={{ y: '-100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '-100%' }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="lg:hidden fixed top-0 right-0 h-full w-full bg-white shadow z-50"
+          >
+            <button
+              type="button"
+              className="absolute top-5 right-5 text-black p-2 cursor-pointer"
+              onClick={() => setIsOpen(false)}
+              aria-label="Close navigation menu"
             >
-              {personalInfo.email}
-            </a>
-          </div>
+              <X size={26} />
+            </button>
 
-        </div>
-      )}
-    </>
+            <ul className="flex flex-col items-start ml-10 sm:ml-16 mt-24 h-full gap-y-6 font-semibold text-lg text-black">
+              {navLinks.map((link) => (
+                <motion.li
+                  key={link.id}
+                  className="border-b border-black/15 pb-1"
+                  whileHover={{ scale: 1.06 }}
+                >
+                  <a
+                    href={`#${link.id}`}
+                    onClick={(e) => scrollToSection(e, link.id)}
+                    className="block py-1"
+                  >
+                    {link.name}
+                  </a>
+                </motion.li>
+              ))}
+              <li className="pt-2">
+                <ResumeButton onClick={() => setIsOpen(false)} />
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.nav>
   );
 }

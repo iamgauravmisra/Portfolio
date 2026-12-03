@@ -8,21 +8,69 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#f1f3f5] border-t border-black/10 py-10 text-[#1c1d20]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs    text-slate-500">
-        
-        {/* Version info */}
-        
+    <footer className="bg-black px-5 lg:px-16 xl:px-24 py-5 lg:py-7 text-white font-sora">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Left: Inverted Brand Mark */}
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="flex items-center gap-2.5 cursor-pointer focus:outline-none"
+          aria-label="Scroll back to top"
+        >
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            className="h-7 w-7 shrink-0"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="29"
+              height="29"
+              rx="6"
+              fill="#FFFFFF"
+              stroke="#FFFFFF"
+              strokeWidth="2"
+            />
+            <path
+              d="M11 11.5L7.5 16L11 20.5"
+              stroke="#000000"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M21 11.5L24.5 16L21 20.5"
+              stroke="#000000"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M17.5 10L14.5 22"
+              stroke="#000000"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="text-base lg:text-lg font-bold tracking-tight text-white">
+            {personalInfo.name}
+          </span>
+        </button>
 
-        {/* Socials */}
-        <div className="flex items-center gap-6">
+        {/* Center: Socials */}
+        <div className="flex items-center gap-5 text-[#D4D4D8]">
           <a
             href={personalInfo.socials.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
             title="GitHub"
-            className="hover:text-[#1c1d20] transition-colors"
+            className="hover:text-white transition-colors"
           >
             <Github size={17} strokeWidth={1.8} />
           </a>
@@ -32,7 +80,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             aria-label="LinkedIn"
             title="LinkedIn"
-            className="hover:text-[#1c1d20] transition-colors"
+            className="hover:text-white transition-colors"
           >
             <Linkedin size={17} strokeWidth={1.8} />
           </a>
@@ -42,24 +90,24 @@ export default function Footer() {
             rel="noopener noreferrer"
             aria-label="Twitter"
             title="Twitter"
-            className="hover:text-[#1c1d20] transition-colors"
+            className="hover:text-white transition-colors"
           >
             <Twitter size={17} strokeWidth={1.8} />
           </a>
         </div>
 
-        {/* Scroll back to top */}
-        <button
-          type="button"
-          onClick={scrollToTop}
-          className="flex items-center gap-2 hover:text-[#1c1d20] transition-colors group"
-        >
-          <span>Back to top</span>
-          <div className="w-7 h-7 rounded-full bg-white border border-black/10 flex items-center justify-center group-hover:bg-[#455ce9] group-hover:border-transparent group-hover:text-white transition-all shadow-sm">
+        {/* Right: Back to Top & Attribution */}
+        <div className="flex items-center gap-4 text-xs text-[#D4D4D8]">
+          <span>&copy; {new Date().getFullYear()} {personalInfo.name}</span>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-white/30 text-white hover:bg-white hover:text-black transition-colors cursor-pointer font-medium"
+          >
+            <span>Top</span>
             <ArrowUp size={13} />
-          </div>
-        </button>
-
+          </button>
+        </div>
       </div>
     </footer>
   );
