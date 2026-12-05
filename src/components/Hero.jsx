@@ -1,75 +1,162 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { GitHubLogo, LinkedInLogo, XLogo } from './BrandIcons';
 import { personalInfo } from '../data/portfolioData';
 import HeroIllustration from './HeroIllustration';
 
-function TypewriterName({ text, speed = 85, pauseMs = 1400 }) {
+const SPECIALIZATIONS = [
+  { primary: 'Fullstack', outline: 'Developer' },
+  { primary: 'GenAI & RAG', outline: 'Engineer' },
+  { primary: 'Multi-Agent', outline: 'Systems' },
+];
+
+function usePrefersReducedMotion() {
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false
   );
-  const [displayText, setDisplayText] = useState(() =>
-    reducedMotion ? text : ''
-  );
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = () => {
-      setReducedMotion(mq.matches);
-      if (mq.matches) setDisplayText(text);
-    };
+    const onChange = () => setReducedMotion(mq.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
-  }, [text]);
+  }, []);
+
+  return reducedMotion;
+}
+
+function TypewriterName({ text, speed = 70 }) {
+  const reducedMotion = usePrefersReducedMotion();
+  const [displayText, setDisplayText] = useState(() =>
+    reducedMotion ? text : ''
+  );
+  const [done, setDone] = useState(() => reducedMotion);
 
   useEffect(() => {
     if (reducedMotion) {
       setDisplayText(text);
+      setDone(true);
       return undefined;
     }
 
     let index = 0;
-    let deleting = false;
     let timerId = null;
+    setDone(false);
 
     const step = () => {
-      if (!deleting) {
-        index += 1;
-        setDisplayText(text.slice(0, index));
-        if (index >= text.length) {
-          deleting = true;
-          timerId = window.setTimeout(step, pauseMs);
-        } else {
-          timerId = window.setTimeout(step, speed);
-        }
+      index += 1;
+      setDisplayText(text.slice(0, index));
+      if (index >= text.length) {
+        setDone(true);
       } else {
-        index -= 1;
-        setDisplayText(text.slice(0, Math.max(0, index)));
-        if (index <= 0) {
-          deleting = false;
-          timerId = window.setTimeout(step, 350);
-        } else {
-          timerId = window.setTimeout(step, Math.max(40, speed * 0.6));
-        }
+        timerId = window.setTimeout(step, speed);
       }
     };
 
-    timerId = window.setTimeout(step, 250);
+    timerId = window.setTimeout(step, 200);
     return () => {
       if (timerId !== null) window.clearTimeout(timerId);
     };
-  }, [text, speed, pauseMs, reducedMotion]);
+  }, [text, speed, reducedMotion]);
 
   return (
     <span className="font-semibold">
       {displayText}
-      {!reducedMotion && (
+      {!reducedMotion && !done && (
         <span
           aria-hidden="true"
           className="inline-block w-[2px] h-[0.9em] bg-black align-middle ml-1 animate-pulse"
+        />
+      )}
+    </span>
+  );
+}
+
+function RotatingSpecialization({
+  items = SPECIALIZATIONS,
+  typeSpeed = 75,
+  deleteSpeed = 42,
+  pauseMs = 2000,
+}) {
+  const reducedMotion = usePrefersReducedMotion();
+  const [itemIndex, setItemIndex] = useState(0);
+  const [charCount, setCharCount] = useState(() =>
+    reducedMotion ? `${items[0].primary} ${items[0].outline}`.length : `${items[0].primary} ${items[0].outline}`.length
+  );
+
+  useEffect(() => {
+    const fullZero = `${items[0].primary} ${items[0].outline}`;
+    if (reducedMotion) {
+      setItemIndex(0);
+      setCharCount(fullZero.length);
+      return undefined;
+    }
+
+    let currentIdx = 0;
+    let count = fullZero.length;
+    let deleting = true;
+    let timerId = null;
+
+    const step = () => {
+      const current = items[currentIdx];
+      const fullText = `${current.primary} ${current.outline}`;
+
+      if (!deleting) {
+        count += 1;
+        setCharCount(count);
+        if (count >= fullText.length) {
+          deleting = true;
+          timerId = window.setTimeout(step, pauseMs);
+        } else {
+          timerId = window.setTimeout(step, typeSpeed);
+        }
+      } else {
+        count -= 1;
+        setCharCount(Math.max(0, count));
+        if (count <= 0) {
+          deleting = false;
+          currentIdx = (currentIdx + 1) % items.length;
+          setItemIndex(currentIdx);
+          timerId = window.setTimeout(step, 280);
+        } else {
+          timerId = window.setTimeout(step, deleteSpeed);
+        }
+      }
+    };
+
+    timerId = window.setTimeout(step, pauseMs);
+    return () => {
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, [items, typeSpeed, deleteSpeed, pauseMs, reducedMotion]);
+
+  const active = items[itemIndex];
+  const primarySlice = active.primary.slice(0, Math.min(charCount, active.primary.length));
+  const outlineChars = Math.max(0, charCount - active.primary.length - 1);
+  const hasSpace = charCount > active.primary.length;
+  const outlineSlice = hasSpace ? active.outline.slice(0, outlineChars) : '';
+
+  return (
+    <span className="inline-flex items-baseline flex-wrap sm:flex-nowrap min-h-[1.2em]">
+      <span className="font-extrabold">{primarySlice}</span>
+      {hasSpace && (
+        <>
+          <span>&nbsp;</span>
+          <span
+            className="text-white font-extrabold"
+            style={{ WebkitTextStroke: '1.25px #000000', paintOrder: 'stroke fill' }}
+          >
+            {outlineSlice}
+          </span>
+        </>
+      )}
+      {!reducedMotion && (
+        <span
+          aria-hidden="true"
+          className="inline-block w-[2.5px] h-[0.85em] bg-black self-center ml-1 animate-pulse"
         />
       )}
     </span>
@@ -125,6 +212,17 @@ const socialLinks = [
 ];
 
 export default function Hero() {
+  const scrollToTarget = (e, id) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      window.scrollTo({
+        top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90),
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
     <section
       id="home"
@@ -148,14 +246,8 @@ export default function Hero() {
               Hello, <TypewriterName text={`I am ${personalInfo.name}`} />
             </motion.h1>
 
-            <motion.h2 variants={headlineLine}>
-              <span className="font-extrabold">Fullstack</span>{' '}
-              <span
-                className="text-white font-extrabold"
-                style={{ WebkitTextStroke: '1.25px #000000', paintOrder: 'stroke fill' }}
-              >
-                Developer
-              </span>
+            <motion.h2 variants={headlineLine} className="lg:whitespace-nowrap">
+              <RotatingSpecialization />
             </motion.h2>
 
             <motion.h2 variants={headlineLine}>
@@ -176,7 +268,37 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            className="flex items-center gap-x-5 mt-10 lg:mt-14"
+            className="flex flex-wrap items-center gap-4 mt-7 lg:mt-9"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.65, duration: 0.8 }}
+          >
+            <motion.a
+              href="#work"
+              onClick={(e) => scrollToTarget(e, 'work')}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="relative inline-block px-5 py-2.5 font-medium group"
+            >
+              <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-black group-hover:translate-x-0 group-hover:translate-y-0" />
+              <span className="absolute inset-0 w-full h-full bg-white border-2 border-black transition-colors duration-200 group-hover:bg-black" />
+              <span className="relative text-black group-hover:text-white flex items-center gap-2 text-sm font-semibold transition-colors duration-200">
+                <span>View Projects</span>
+                <ArrowUpRight size={16} strokeWidth={2.2} />
+              </span>
+            </motion.a>
+
+            <a
+              href="#contact"
+              onClick={(e) => scrollToTarget(e, 'contact')}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded border-2 border-black bg-black text-white text-sm font-semibold hover:bg-white hover:text-black transition-colors duration-200"
+            >
+              <span>Contact Me</span>
+            </a>
+          </motion.div>
+
+          <motion.div
+            className="flex items-center gap-x-4 sm:gap-x-5 mt-6 lg:mt-8"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 1 }}

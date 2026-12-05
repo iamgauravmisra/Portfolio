@@ -3,7 +3,6 @@ export const personalInfo = {
   shortName: "GM",
   role: "Full Stack Developer & Software Engineer",
   tagline: "Specializing in Full-Stack Web & Mobile development, Python, React, Node.js, RAG, and Multi-Agent AI workflows.",
-  status: "Available for full-time opportunities",
   location: "Satna, Madhya Pradesh, India",
   phone: "+91 6394482175",
   email: "iamgauravmisra@gmail.com",
@@ -89,9 +88,9 @@ export const projectsData = [
       "Integrated local open-weights LLMs via Ollama alongside RESTful FastAPI endpoints and relational database persistence for reliable, privacy-preserving workflow automation."
     ],
     metrics: [
-      { label: "Orchestration", value: "LangGraph" },
-      { label: "LLM Engine", value: "Ollama (Local)" },
-      { label: "Backend & DB", value: "FastAPI" }
+      { label: "Orchestration", value: "Stateful Agents" },
+      { label: "Privacy", value: "100% Local LLM" },
+      { label: "Backend API", value: "FastAPI + DB" }
     ]
   },
   {
@@ -110,9 +109,9 @@ export const projectsData = [
       "Developed an interactive Streamlit interface and deployed the application on Streamlit Community Cloud for real-time multi-document querying."
     ],
     metrics: [
-      { label: "Vector Store", value: "ChromaDB" },
-      { label: "LLM Engine", value: "LLMs" },
-      { label: "Deployment", value: "Streamlit Cloud" }
+      { label: "Retrieval", value: "ChromaDB Vectors" },
+      { label: "Grounding", value: "Page Citations" },
+      { label: "Input Scope", value: "Multi-Doc PDFs" }
     ]
   },
   {
@@ -122,7 +121,7 @@ export const projectsData = [
     stackSummary: "React, Node.js, Socket.IO, Chess.js",
     category: "Full Stack & WebSockets",
     featured: false,
-    image: "https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=1200&h=800&fit=crop&q=80",
+    image: "/chessmaster.png",
     liveUrl: "https://minorproject-chessmaster.vercel.app/login",
     githubUrl: "https://github.com/iamgauravmisra/Chess-MinorProject",
     technologies: ["React", "Node.js", "Socket.IO", "Chess.js", "Express.js", "Tailwind CSS"],
@@ -132,8 +131,8 @@ export const projectsData = [
       "Integrated Chess.js rules engine for turn management, legal move calculations, check/checkmate detection, and board state synchronization."
     ],
     metrics: [
-      { label: "Sync Engine", value: "Socket.IO" },
-      { label: "Move Logic", value: "Chess.js Engine" },
+      { label: "Multiplayer", value: "Live WebSockets" },
+      { label: "Validation", value: "Server + Chess.js" },
       { label: "Latency", value: "<100ms" }
     ]
   },
@@ -144,7 +143,7 @@ export const projectsData = [
     stackSummary: "Python, Scikit-Learn, Streamlit, Pandas, Joblib",
     category: "Machine Learning & Health",
     featured: false,
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=800&fit=crop&q=80",
+    image: "/heart-disease-predictor.png",
     liveUrl: "https://cardiopredicter.streamlit.app/",
     githubUrl: "https://github.com/iamgauravmisra/Heart_Disease_Predictor",
     technologies: ["Python", "Scikit-Learn", "Streamlit", "Pandas", "Joblib", "Machine Learning"],
@@ -154,9 +153,9 @@ export const projectsData = [
       "Hosted the machine learning web application on Streamlit Community Cloud for public access and demonstration."
     ],
     metrics: [
-      { label: "ML Model", value: "Scikit-Learn" },
-      { label: "Serialization", value: "Joblib Pipeline" },
-      { label: "Hosting", value: "Streamlit Cloud" }
+      { label: "Algorithm", value: "Logistic Regression" },
+      { label: "Input Features", value: "11 Clinical Signals" },
+      { label: "Pipeline", value: "Scaler + Joblib" }
     ]
   }
 ];
@@ -212,9 +211,9 @@ export const professionalExperience = [
 ];
 
 export const navigationItems = [
-  { name: "Work", href: "#work" },
-  { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Experience", href: "#experience" },
+  { name: "About", href: "#about" },
+  { name: "Projects", href: "#work" },
   { name: "Contact", href: "#contact" }
 ];

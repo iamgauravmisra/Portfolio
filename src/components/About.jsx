@@ -56,7 +56,7 @@ export default function About() {
             {personalInfo.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="min-w-0 p-3.5 rounded border-2 border-black bg-white text-black flex flex-col justify-center"
+                className="min-w-0 p-3.5 rounded border-2 border-black bg-white text-black shadow-[3px_3px_0_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#000] transition-all duration-200 flex flex-col justify-center"
               >
                 <span className="text-sm sm:text-base font-extrabold tabular-nums leading-snug break-words">
                   {stat.value}
@@ -69,7 +69,7 @@ export default function About() {
           </div>
 
           {/* Education Summary Box */}
-          <div className="p-5 rounded border-2 border-black bg-white mt-5">
+          <div className="p-5 rounded border-2 border-black bg-white shadow-[4px_4px_0_#000] mt-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-start sm:items-center gap-3 min-w-0">
                 <span className="w-9 h-9 rounded bg-black text-white flex items-center justify-center shrink-0">

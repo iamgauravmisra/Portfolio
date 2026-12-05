@@ -51,9 +51,19 @@ export default function Experience() {
                     </p>
                   </div>
                 </div>
-                <span className="text-[#D4D4D8] font-semibold text-sm lg:text-base shrink-0">
-                  {exp.period}
-                </span>
+                {exp.period.toLowerCase().includes('present') ? (
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#4ADE80]/40 bg-[#4ADE80]/10 text-[#4ADE80] font-semibold text-xs sm:text-sm shrink-0">
+                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22C55E]" />
+                    </span>
+                    <span>{exp.period}</span>
+                  </span>
+                ) : (
+                  <span className="text-[#D4D4D8] font-semibold text-sm lg:text-base shrink-0">
+                    {exp.period}
+                  </span>
+                )}
               </div>
 
               <p className="text-[#D4D4D8] mt-5 text-sm/6 lg:text-base font-light">

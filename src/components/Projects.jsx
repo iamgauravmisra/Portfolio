@@ -7,7 +7,7 @@ import { useProjectInteractions } from '../hooks/useProjectInteractions';
 
 const ProjectInteractions = lazy(() => import('./interactions/ProjectInteractions'));
 
-function ProjectThumbnail({ src, alt }) {
+function ProjectThumbnail({ src, alt, liveUrl }) {
   const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -17,18 +17,41 @@ function ProjectThumbnail({ src, alt }) {
     }
   }, []);
 
+  let liveHost = '';
+  if (liveUrl) {
+    try {
+      liveHost = new URL(liveUrl).hostname.replace(/^www\./, '');
+    } catch {
+      liveHost = '';
+    }
+  }
+
   return (
-    <div className="w-full rounded-2xl overflow-hidden aspect-[4/3] border-2 border-black bg-zinc-100">
-      <img
-        ref={imgRef}
-        src={src}
-        alt={alt}
-        loading="lazy"
-        onLoad={() => setLoaded(true)}
-        className={`w-full h-full object-cover hover:scale-105 transition-all duration-500 ${
-          loaded ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
+    <div className="w-full rounded-2xl overflow-hidden border-2 border-black bg-zinc-100 shadow-[4px_4px_0_#000]">
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-zinc-50 border-b border-black/15">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="w-2.5 h-2.5 rounded-full bg-black/20" />
+          <span className="w-2.5 h-2.5 rounded-full bg-black/20" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]" />
+        </div>
+        {liveHost && (
+          <span className="text-[10px] font-mono text-[#71717A] truncate">
+            {liveHost}
+          </span>
+        )}
+      </div>
+      <div className="w-full overflow-hidden aspect-[4/3] bg-zinc-100">
+        <img
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          className={`w-full h-full object-cover hover:scale-105 transition-all duration-500 ${
+            loaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      </div>
     </div>
   );
 }
@@ -38,6 +61,7 @@ function StickyProjectCard({
   index,
   total,
   isCompactViewport,
+  registerCardRef,
   interactionData,
   interactionsLoading,
   onSetReaction,
@@ -50,6 +74,14 @@ function StickyProjectCard({
   const [stickyTop, setStickyTop] = useState(() =>
     isCompactViewport ? 72 + index * 10 : 88 + index * 20
   );
+
+  useEffect(() => {
+    if (registerCardRef) {
+      registerCardRef(index, cardRef.current);
+      return () => registerCardRef(index, null);
+    }
+    return undefined;
+  }, [index, registerCardRef]);
 
   // Measure natural card height so taller cards scroll fully down to their
   // bottom edge before sticking and letting the next card stack over them.
@@ -171,7 +203,7 @@ function StickyProjectCard({
         >
           {/* Thumbnail Column */}
           <div className="lg:w-[44%] w-full min-w-0">
-            <ProjectThumbnail src={project.image} alt={project.title} />
+            <ProjectThumbnail src={project.image} alt={project.title} liveUrl={project.liveUrl} />
           </div>
 
           {/* Details Column */}
@@ -245,9 +277,33 @@ function StickyProjectCard({
 export default function Projects() {
   const { getProjectData, loading, setReaction, addComment, toggleCommentLike } =
     useProjectInteractions();
+  const cardsContainerRef = useRef(null);
+  const cardRefs = useRef([]);
   const [isCompactViewport, setIsCompactViewport] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
+
+  const registerCardRef = (index, el) => {
+    cardRefs.current[index] = el;
+  };
+
+  const scrollToProjectIndex = (index) => {
+    const container = cardsContainerRef.current;
+    if (!container) return;
+    const containerTop = container.getBoundingClientRect().top + window.scrollY;
+    const rowGap = parseFloat(window.getComputedStyle(container).rowGap) || 0;
+    let offset = 0;
+    for (let i = 0; i < index; i += 1) {
+      const cardEl = cardRefs.current[i];
+      if (cardEl) {
+        offset += cardEl.offsetHeight + rowGap;
+      }
+    }
+    window.scrollTo({
+      top: Math.max(0, containerTop + offset - 96),
+      behavior: 'smooth',
+    });
+  };
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -261,14 +317,10 @@ export default function Projects() {
     const scrollToHashProject = () => {
       const hash = window.location.hash;
       if (!hash.startsWith('#project-')) return;
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        setTimeout(() => {
-          window.scrollTo({
-            top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 100),
-            behavior: 'smooth',
-          });
-        }, 120);
+      const targetId = hash.slice('#project-'.length);
+      const targetIdx = projectsData.findIndex((p) => p.id === targetId);
+      if (targetIdx >= 0) {
+        setTimeout(() => scrollToProjectIndex(targetIdx), 120);
       }
     };
 
@@ -294,8 +346,28 @@ export default function Projects() {
           My <span className="font-extrabold">Projects</span>
         </motion.h2>
 
+        {/* Quick-Jump Index Pills */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mt-7 lg:mt-9">
+          {projectsData.map((project, idx) => (
+            <button
+              key={project.id}
+              type="button"
+              onClick={() => scrollToProjectIndex(idx)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/25 bg-zinc-50 hover:bg-black hover:text-white hover:border-black text-xs font-semibold text-black transition-colors duration-200 cursor-pointer"
+            >
+              <span className="font-mono text-[11px] opacity-65">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span>{project.title}</span>
+            </button>
+          ))}
+        </div>
+
         {/* Sticky Stacking Cards Container */}
-        <div className="mt-10 lg:mt-16 space-y-12 sm:space-y-16 lg:space-y-24">
+        <div
+          ref={cardsContainerRef}
+          className="mt-8 lg:mt-14 flex flex-col gap-12 sm:gap-16 lg:gap-24"
+        >
           {projectsData.map((project, index) => (
             <StickyProjectCard
               key={project.id}
@@ -303,6 +375,7 @@ export default function Projects() {
               index={index}
               total={projectsData.length}
               isCompactViewport={isCompactViewport}
+              registerCardRef={registerCardRef}
               interactionData={getProjectData(project.id)}
               interactionsLoading={loading}
               onSetReaction={setReaction}

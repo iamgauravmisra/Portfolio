@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { navigationItems, personalInfo } from '../data/portfolioData';
 import { runRippleTransition } from '../utils/viewTransition';
 
 function BrandLogo({ onClick }) {
@@ -159,13 +159,10 @@ export default function Navbar({ activeSection }) {
     );
   };
 
-  const navLinks = [
-    { name: 'About', id: 'about' },
-    { name: 'Skills', id: 'skills' },
-    { name: 'Projects', id: 'work' },
-    { name: 'Experience', id: 'experience' },
-    { name: 'Contact', id: 'contact' },
-  ];
+  const navLinks = navigationItems.map((item) => ({
+    name: item.name,
+    id: item.href.replace(/^#/, ''),
+  }));
 
   return (
     <motion.nav
@@ -249,21 +246,26 @@ export default function Navbar({ activeSection }) {
             </button>
 
             <ul className="flex flex-col items-start ml-10 sm:ml-16 mt-24 h-full gap-y-6 font-semibold text-lg text-black">
-              {navLinks.map((link) => (
-                <motion.li
-                  key={link.id}
-                  className="border-b border-black/15 pb-1"
-                  whileHover={{ scale: 1.06 }}
-                >
-                  <a
-                    href={`#${link.id}`}
-                    onClick={(e) => scrollToSection(e, link.id)}
-                    className="block py-1"
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <motion.li
+                    key={link.id}
+                    className={`pb-1 border-b-2 ${
+                      isActive ? 'border-black font-bold' : 'border-black/15'
+                    }`}
+                    whileHover={{ scale: 1.06 }}
                   >
-                    {link.name}
-                  </a>
-                </motion.li>
-              ))}
+                    <a
+                      href={`#${link.id}`}
+                      onClick={(e) => scrollToSection(e, link.id)}
+                      className="block py-1"
+                    >
+                      {link.name}
+                    </a>
+                  </motion.li>
+                );
+              })}
               <li className="pt-2">
                 <ResumeButton onClick={() => setIsOpen(false)} />
               </li>

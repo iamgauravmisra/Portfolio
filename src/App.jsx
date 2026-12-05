@@ -16,13 +16,21 @@ export default function App() {
     const sectionIds = ['home', 'skills', 'experience', 'about', 'work', 'contact'];
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 250;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (atBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const scrollPosition = window.scrollY + 180;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const id = sectionIds[i];
         const el = document.getElementById(id);
         if (el) {
-          const top = el.offsetTop;
+          const top = el.getBoundingClientRect().top + window.scrollY;
           if (scrollPosition >= top) {
             setActiveSection(id);
             break;
