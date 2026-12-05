@@ -81,7 +81,7 @@ export default function Skills() {
       : allSkills.filter((skill) => skill.category === activeCategory);
 
   return (
-    <section id="skills" className="bg-white py-12 lg:py-20 px-5 lg:px-16 xl:px-24">
+    <section id="skills" className="bg-white py-12 lg:py-20 px-5 lg:px-16 xl:px-24 overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         {/* Centered Reference Heading */}
         <motion.h2
@@ -122,7 +122,7 @@ export default function Skills() {
             return (
               <motion.div
                 key={skill.name}
-                className="group bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all duration-300 rounded p-4 min-h-[138px] lg:min-h-[168px] flex flex-col items-center justify-center gap-3 text-center"
+                className="min-w-0 group bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all duration-300 rounded p-3.5 sm:p-4 min-h-[132px] lg:min-h-[168px] flex flex-col items-center justify-center gap-3 text-center"
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{
@@ -133,11 +133,11 @@ export default function Skills() {
                 viewport={{ once: true, amount: 0.1 }}
               >
                 <Icon size={36} strokeWidth={1.75} className="shrink-0" />
-                <div>
-                  <p className="font-bold text-sm lg:text-base leading-snug">
+                <div className="min-w-0 w-full">
+                  <p className="font-bold text-sm lg:text-base leading-snug break-words">
                     {skill.name}
                   </p>
-                  <p className="text-[11px] font-normal text-[#71717A] group-hover:text-[#D4D4D8] mt-1 transition-colors">
+                  <p className="text-[11px] font-normal text-[#71717A] group-hover:text-[#D4D4D8] mt-1 transition-colors break-words">
                     {skill.type}
                   </p>
                 </div>

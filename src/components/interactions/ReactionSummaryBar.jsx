@@ -20,7 +20,7 @@ export default function ReactionSummaryBar({
     .filter(Boolean);
 
   return (
-    <div className="flex items-center justify-between text-xs text-slate-500 pb-2.5">
+    <div className="flex items-center justify-between text-xs text-[#71717A] pb-2">
       <div className="flex items-center gap-2">
         {activeReactions.length > 0 ? (
           <div className="flex items-center -space-x-1.5">
@@ -36,7 +36,7 @@ export default function ReactionSummaryBar({
           </div>
         ) : (
           <span
-            className="w-5 h-5 rounded-full inline-flex items-center justify-center bg-slate-200 text-slate-500"
+            className="w-5 h-5 rounded-full inline-flex items-center justify-center bg-zinc-200 text-black"
             title={LINKEDIN_REACTIONS[0].label}
           >
             <ThumbsUp size={11} />
@@ -55,7 +55,7 @@ export default function ReactionSummaryBar({
       <button
         type="button"
         onClick={onToggleComments}
-        className="hover:underline hover:text-[#1c1d20] transition-colors tabular-nums"
+        className="hover:underline hover:text-black transition-colors tabular-nums cursor-pointer"
       >
         {totalComments === 0
           ? 'No comments yet'

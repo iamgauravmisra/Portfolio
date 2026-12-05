@@ -143,7 +143,7 @@ export default function ProjectInteractions({
   };
 
   return (
-    <div className="border-t border-black/10 bg-slate-50/40 px-6 sm:px-8 py-3">
+    <div className="px-1 py-1">
       <ReactionSummaryBar
         likesCount={data.likesCount}
         reactionCounts={data.reactionCounts}
@@ -153,7 +153,7 @@ export default function ProjectInteractions({
       />
 
       {/* LinkedIn-style Action Row: Like · Comment · Share */}
-      <div className="grid grid-cols-3 gap-2 border-t border-black/5 pt-2">
+      <div className="grid grid-cols-3 gap-2 border-t border-black/10 pt-2">
         <ReactionPicker
           userReaction={data.userReaction}
           disabled={reacting}
@@ -164,10 +164,10 @@ export default function ProjectInteractions({
           type="button"
           onClick={handleToggleComments}
           aria-expanded={commentsOpen}
-          className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all ${
+          className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             commentsOpen
-              ? 'text-[#1c1d20] bg-slate-200/70'
-              : 'text-slate-600 hover:bg-slate-200/60 hover:text-[#1c1d20]'
+              ? 'text-black bg-zinc-200/80'
+              : 'text-[#52525B] hover:bg-zinc-100 hover:text-black'
           }`}
         >
           <MessageCircle size={15} />
@@ -177,10 +177,10 @@ export default function ProjectInteractions({
         <button
           type="button"
           onClick={handleShare}
-          className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all ${
+          className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             copiedShare
               ? 'text-emerald-700 bg-emerald-50'
-              : 'text-slate-600 hover:bg-slate-200/60 hover:text-[#1c1d20]'
+              : 'text-[#52525B] hover:bg-zinc-100 hover:text-black'
           }`}
         >
           {copiedShare ? <Check size={15} /> : <Share2 size={15} />}
@@ -195,7 +195,7 @@ export default function ProjectInteractions({
       )}
 
       {commentsOpen && (
-        <div className="mt-3 pt-3 border-t border-black/5 space-y-4">
+        <div className="mt-3 pt-3 border-t border-black/10 space-y-4">
           <CommentComposer
             authorName={authorName}
             authorRole={authorRole}
@@ -223,7 +223,7 @@ export default function ProjectInteractions({
                     />
 
                     {replies.length > 0 && (
-                      <div className="ml-9 pl-3 border-l-2 border-slate-200 space-y-2.5">
+                      <div className="ml-5 sm:ml-9 pl-3 border-l-2 border-zinc-200 space-y-2.5">
                         {replies.map((reply) => (
                           <CommentItem
                             key={reply.id}
@@ -238,11 +238,11 @@ export default function ProjectInteractions({
                     {replyingToId === comment.id && (
                       <form
                         onSubmit={(e) => handleReplySubmit(e, comment.id)}
-                        className="ml-9 pl-3 border-l-2 border-[#0a66c2]/40 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+                        className="ml-5 sm:ml-9 pl-3 border-l-2 border-black/30 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 min-w-0"
                       >
                         <CornerDownRight
                           size={14}
-                          className="text-slate-400 hidden sm:block shrink-0"
+                          className="text-[#71717A] hidden sm:block shrink-0"
                         />
                         {!authorName.trim() && (
                           <input
@@ -251,7 +251,7 @@ export default function ProjectInteractions({
                             value={authorName}
                             onChange={(e) => setAuthorName(e.target.value)}
                             placeholder="Your name *"
-                            className="sm:w-36 px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-[#1c1d20] focus:outline-none focus:border-[#0a66c2]"
+                            className="sm:w-36 min-w-0 w-full px-3 py-1.5 rounded-full border border-black/25 bg-white text-xs text-black placeholder:text-[#71717A] focus:outline-none focus:border-black"
                           />
                         )}
                         <input
@@ -261,12 +261,12 @@ export default function ProjectInteractions({
                           value={replyText}
                           onChange={(e) => setReplyText(e.target.value)}
                           placeholder={`Reply to ${comment.authorName}...`}
-                          className="flex-1 px-3.5 py-1.5 rounded-full border border-slate-300 bg-white text-xs text-[#1c1d20] focus:outline-none focus:border-[#0a66c2]"
+                          className="flex-1 min-w-0 w-full px-3.5 py-1.5 rounded-full border border-black/25 bg-white text-xs text-black placeholder:text-[#71717A] focus:outline-none focus:border-black"
                         />
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="px-4 py-1.5 rounded-full bg-[#0a66c2] hover:bg-[#004182] disabled:opacity-50 text-white text-xs font-semibold transition-colors shrink-0"
+                          className="px-4 py-1.5 rounded-full bg-black hover:bg-zinc-800 disabled:opacity-50 text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
                         >
                           Reply
                         </button>
@@ -277,7 +277,7 @@ export default function ProjectInteractions({
               })}
             </div>
           ) : (
-            <p className="text-xs text-slate-400 text-center py-2">
+            <p className="text-xs text-[#71717A] text-center py-2">
               No comments yet. Be the first to share your thoughts!
             </p>
           )}

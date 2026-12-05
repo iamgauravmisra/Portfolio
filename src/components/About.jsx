@@ -24,7 +24,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto flex justify-between items-center flex-col lg:flex-row gap-10 lg:gap-14">
         {/* Left: Crisp Vector Illustration (No Personal Photo) */}
         <motion.div
-          className="lg:w-[46%] w-full max-w-md lg:max-w-none"
+          className="lg:w-[46%] w-full min-w-0 max-w-md lg:max-w-none"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ type: 'spring', stiffness: 80, damping: 14 }}
@@ -35,7 +35,7 @@ export default function About() {
 
         {/* Right: About Me Narrative, Stats & Education */}
         <motion.div
-          className="lg:w-[54%] w-full"
+          className="lg:w-[54%] w-full min-w-0"
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ type: 'spring', stiffness: 80, damping: 14, delay: 0.15 }}
@@ -56,12 +56,12 @@ export default function About() {
             {personalInfo.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="p-3.5 rounded border-2 border-black bg-white text-black flex flex-col justify-center"
+                className="min-w-0 p-3.5 rounded border-2 border-black bg-white text-black flex flex-col justify-center"
               >
-                <span className="text-sm sm:text-base font-extrabold tabular-nums leading-snug">
+                <span className="text-sm sm:text-base font-extrabold tabular-nums leading-snug break-words">
                   {stat.value}
                 </span>
-                <span className="text-[11px] text-[#71717A] mt-1 font-medium">
+                <span className="text-[11px] text-[#71717A] mt-1 font-medium break-words">
                   {stat.label}
                 </span>
               </div>
@@ -71,15 +71,15 @@ export default function About() {
           {/* Education Summary Box */}
           <div className="p-5 rounded border-2 border-black bg-white mt-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-3">
+              <div className="flex items-start sm:items-center gap-3 min-w-0">
                 <span className="w-9 h-9 rounded bg-black text-white flex items-center justify-center shrink-0">
                   <GraduationCap size={18} />
                 </span>
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-black">
+                <div className="min-w-0">
+                  <h3 className="text-sm sm:text-base font-bold text-black break-words">
                     {education.institution}
                   </h3>
-                  <p className="text-xs text-[#71717A]">{education.degree}</p>
+                  <p className="text-xs text-[#71717A] break-words">{education.degree}</p>
                 </div>
               </div>
               <span className="text-xs font-semibold px-2.5 py-1 rounded border border-black text-black self-start sm:self-center">

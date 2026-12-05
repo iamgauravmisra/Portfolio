@@ -77,13 +77,13 @@ export const projectsData = [
     id: "multi-agent-research",
     title: "Multi-Agent System",
     subtitle: "Stateful Multi-Agent Orchestration & Privacy-Preserving LLM Workflows",
-    stackSummary: "Python, LangGraph, FastAPI, Ollama, PostgreSQL",
+    stackSummary: "Python, LangGraph, FastAPI",
     category: "AI & Multi-Agent Systems",
     featured: true,
     image: "/multi-agent-research.jpg",
     liveUrl: "https://multi-agents-research.streamlit.app/",
     githubUrl: "https://github.com/iamgauravmisra/Multi-Agents",
-    technologies: ["Python", "LangGraph", "FastAPI", "Ollama", "PostgreSQL"],
+    technologies: ["Python", "LangGraph", "FastAPI"],
     highlights: [
       "Architected a stateful multi-agent orchestration pipeline using LangGraph and Python to coordinate specialized LLM agents for automated task routing, analysis, and structured execution.",
       "Integrated local open-weights LLMs via Ollama alongside RESTful FastAPI endpoints and relational database persistence for reliable, privacy-preserving workflow automation."
@@ -91,27 +91,27 @@ export const projectsData = [
     metrics: [
       { label: "Orchestration", value: "LangGraph" },
       { label: "LLM Engine", value: "Ollama (Local)" },
-      { label: "Backend & DB", value: "FastAPI + PostgreSQL" }
+      { label: "Backend & DB", value: "FastAPI" }
     ]
   },
   {
     id: "pdf-rag-assistant",
     title: "PDF RAG Assistant",
     subtitle: "Conversational Q&A Over Multi-Document PDFs with Grounded Citations",
-    stackSummary: "Python, LangChain, ChromaDB, Streamlit, Ollama / LLMs",
+    stackSummary: "Python, LangChain, ChromaDB, Streamlit, LLMs",
     category: "AI & Retrieval Systems",
     featured: true,
     image: "/pdf-rag-assistant.jpg",
-    liveUrl: "https://pdf-rag-assistant-vits.streamlit.app/",
+    liveUrl: "https://majorproject-rag.vercel.app/",
     githubUrl: "https://github.com/iamgauravmisra/PDF-RAG-Assistant-",
-    technologies: ["Python", "LangChain", "ChromaDB", "Streamlit", "Ollama / LLMs"],
+    technologies: ["Python", "LangChain", "ChromaDB", "Streamlit", "LLMs"],
     highlights: [
       "Built a Retrieval-Augmented Generation (RAG) document Q&A assistant that parses PDF files, chunks text, generates vector embeddings, and retrieves contextually grounded answers via ChromaDB.",
       "Developed an interactive Streamlit interface and deployed the application on Streamlit Community Cloud for real-time multi-document querying."
     ],
     metrics: [
       { label: "Vector Store", value: "ChromaDB" },
-      { label: "LLM Engine", value: "Ollama / LLMs" },
+      { label: "LLM Engine", value: "LLMs" },
       { label: "Deployment", value: "Streamlit Cloud" }
     ]
   },

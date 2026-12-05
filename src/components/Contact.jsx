@@ -85,7 +85,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-white py-12 lg:py-20 px-5 lg:px-16 xl:px-24 text-black overflow-x-clip"
+      className="bg-white py-12 lg:py-20 px-5 lg:px-16 xl:px-24 text-black border-t border-black/10 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
         {/* Centered Reference Heading */}
@@ -106,7 +106,7 @@ export default function Contact() {
             whileInView={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, amount: 0.15 }}
-            className="lg:w-[44%] w-full"
+            className="lg:w-[44%] w-full min-w-0"
           >
             <form onSubmit={handleSubmit} className="w-full space-y-4">
               <input
@@ -150,7 +150,7 @@ export default function Contact() {
                   {status === 'submitting' ? 'Sending...' : 'Get In Touch'}
                 </motion.button>
 
-                <div className="flex items-center gap-x-3">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   {socialLinks.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -196,7 +196,7 @@ export default function Contact() {
             whileInView={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, amount: 0.15 }}
-            className="lg:w-[50%] w-full"
+            className="lg:w-[50%] w-full min-w-0"
           >
             <div className="font-extrabold text-2xl sm:text-3xl lg:text-5xl space-y-1 lg:space-y-3 text-black">
               <h3>
@@ -223,13 +223,13 @@ export default function Contact() {
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <motion.a
                   whileHover={{ x: 5 }}
-                  className="flex items-center gap-2.5 group text-black"
+                  className="flex items-center gap-2.5 group text-black min-w-0"
                   href={`mailto:${personalInfo.email}`}
                 >
-                  <span className="border-2 transition-all border-transparent group-hover:border-black rounded-full p-1.5">
+                  <span className="border-2 transition-all border-transparent group-hover:border-black rounded-full p-1.5 shrink-0">
                     <Mail className="w-4 h-4 lg:w-5 lg:h-5" />
                   </span>
-                  <span>{personalInfo.email}</span>
+                  <span className="break-all sm:break-normal">{personalInfo.email}</span>
                 </motion.a>
 
                 <button
@@ -267,7 +267,7 @@ export default function Contact() {
             </div>
 
             {/* Live IST Clock */}
-            <div className="mt-6 p-3.5 rounded border-2 border-black bg-white text-xs text-black flex items-center justify-between">
+            <div className="mt-6 p-3.5 rounded border-2 border-black bg-white text-xs text-black flex flex-wrap items-center justify-between gap-2">
               <span className="text-[#71717A] font-medium">
                 {personalInfo.location} (IST)
               </span>

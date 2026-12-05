@@ -37,21 +37,21 @@ export default function Experience() {
               }}
               viewport={{ once: true, amount: 0.15 }}
             >
-              <div className="flex justify-between flex-col items-start lg:flex-row lg:items-center gap-3">
-                <div className="flex items-center gap-4">
+              <div className="flex justify-between flex-col items-start lg:flex-row lg:items-center gap-3 min-w-0">
+                <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 w-full lg:w-auto">
                   <div className="w-10 h-10 rounded border border-white/30 bg-white text-black flex items-center justify-center shrink-0">
                     <Briefcase size={20} />
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-white text-lg lg:text-xl">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold text-white text-lg lg:text-xl break-words">
                       {exp.role} at {exp.organization}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#A1A1AA] mt-0.5">
+                    <p className="text-xs sm:text-sm text-[#A1A1AA] mt-0.5 break-words">
                       {exp.location} · {exp.type}
                     </p>
                   </div>
                 </div>
-                <span className="text-[#D4D4D8] font-semibold text-sm lg:text-base">
+                <span className="text-[#D4D4D8] font-semibold text-sm lg:text-base shrink-0">
                   {exp.period}
                 </span>
               </div>
@@ -86,11 +86,11 @@ export default function Experience() {
         {/* Achievements & Academic Background */}
         <div className="grid lg:grid-cols-12 gap-6 mt-8 lg:mt-10 items-stretch">
           {/* Achievements (7 cols) */}
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-7 min-w-0 grid sm:grid-cols-2 gap-6">
             {achievements.map((item, idx) => (
               <motion.div
                 key={item.title}
-                className="bg-black p-6 border border-[#D4D4D8]/60 rounded-md hover:bg-[#27272A] transition-all duration-300 flex flex-col justify-between"
+                className="min-w-0 bg-black p-5 sm:p-6 border border-[#D4D4D8]/60 rounded-md hover:bg-[#27272A] transition-all duration-300 flex flex-col justify-between"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: idx * 0.12 }}
@@ -121,7 +121,7 @@ export default function Experience() {
 
           {/* Education Card (5 cols) */}
           <motion.div
-            className="lg:col-span-5 bg-black p-6 border border-[#D4D4D8]/60 rounded-md hover:bg-[#27272A] transition-all duration-300 flex flex-col justify-between"
+            className="lg:col-span-5 min-w-0 bg-black p-5 sm:p-6 border border-[#D4D4D8]/60 rounded-md hover:bg-[#27272A] transition-all duration-300 flex flex-col justify-between"
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ type: 'spring', stiffness: 100, damping: 14, delay: 0.15 }}
@@ -165,16 +165,16 @@ export default function Experience() {
             </div>
 
             {education.schooling && (
-              <div className="mt-4 pt-3 border-t border-white/15 space-y-1.5">
+              <div className="mt-4 pt-3 border-t border-white/15 space-y-2">
                 <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                   Secondary &amp; Higher Secondary
                 </p>
                 {education.schooling.map((item) => (
                   <div
                     key={item.title}
-                    className="flex items-center justify-between gap-2 text-xs text-[#D4D4D8]"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 text-xs text-[#D4D4D8] min-w-0"
                   >
-                    <span className="truncate">
+                    <span className="min-w-0 break-words">
                       {item.title} — {item.school}
                     </span>
                     <span className="text-[#A1A1AA] shrink-0">{item.status}</span>

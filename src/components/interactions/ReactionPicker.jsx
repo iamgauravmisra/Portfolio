@@ -39,7 +39,7 @@ export default function ReactionPicker({ userReaction, disabled, onSelectReactio
       {/* Floating LinkedIn reaction tray */}
       {trayOpen && (
         <div className="absolute bottom-full left-0 pb-2 z-30">
-          <div className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-white border border-black/10 shadow-lg">
+          <div className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-white border border-black/15 shadow-lg">
             {LINKEDIN_REACTIONS.map((reaction) => {
               const isSelected = userReaction === reaction.id;
               return (
@@ -49,12 +49,12 @@ export default function ReactionPicker({ userReaction, disabled, onSelectReactio
                   disabled={disabled}
                   onClick={() => handleTrayPick(reaction.id)}
                   aria-label={reaction.label}
-                  className={`group relative w-9 h-9 rounded-full flex items-center justify-center text-lg transition-transform duration-150 hover:scale-125 hover:-translate-y-1 ${
-                    isSelected ? 'bg-slate-100 ring-2 ring-[#0a66c2]/40' : 'hover:bg-slate-50'
+                  className={`group relative w-9 h-9 rounded-full flex items-center justify-center text-lg transition-transform duration-150 hover:scale-125 hover:-translate-y-1 cursor-pointer ${
+                    isSelected ? 'bg-zinc-100 ring-2 ring-black/30' : 'hover:bg-zinc-50'
                   }`}
                 >
                   <span>{reaction.emoji}</span>
-                  <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-[#1c1d20] text-white text-[10px] font-medium whitespace-nowrap shadow-sm">
+                  <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-black text-white text-[10px] font-medium whitespace-nowrap shadow-sm">
                     {reaction.label}
                   </span>
                 </button>
@@ -69,10 +69,10 @@ export default function ReactionPicker({ userReaction, disabled, onSelectReactio
         onClick={handlePrimaryClick}
         disabled={disabled}
         aria-pressed={Boolean(activeReaction)}
-        className={`w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all ${
+        className={`w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
           activeReaction
             ? `${activeReaction.textColor} ${activeReaction.activeBg}`
-            : 'text-slate-600 hover:bg-slate-200/60 hover:text-[#1c1d20]'
+            : 'text-[#52525B] hover:bg-zinc-100 hover:text-black'
         }`}
       >
         {activeReaction ? (
