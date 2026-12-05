@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Twitter } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { GitHubLogo, LinkedInLogo, XLogo } from './BrandIcons';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -72,7 +73,7 @@ export default function Footer() {
             title="GitHub"
             className="hover:text-white transition-colors"
           >
-            <Github size={17} strokeWidth={1.8} />
+            <GitHubLogo size={19} />
           </a>
           <a
             href={personalInfo.socials.linkedin}
@@ -82,30 +83,30 @@ export default function Footer() {
             title="LinkedIn"
             className="hover:text-white transition-colors"
           >
-            <Linkedin size={17} strokeWidth={1.8} />
+            <LinkedInLogo size={19} />
           </a>
           <a
             href={personalInfo.socials.twitter}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Twitter"
-            title="Twitter"
+            aria-label="X"
+            title="X"
             className="hover:text-white transition-colors"
           >
-            <Twitter size={17} strokeWidth={1.8} />
+            <XLogo size={19} />
           </a>
         </div>
 
         {/* Right: Back to Top & Attribution */}
         <div className="flex items-center gap-4 text-xs text-[#D4D4D8]">
-          <span>&copy; {new Date().getFullYear()} {personalInfo.name}</span>
+          {/* <span>&copy; {new Date().getFullYear()} {personalInfo.name}</span> */}
           <button
             type="button"
             onClick={scrollToTop}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-white/30 text-white hover:bg-white hover:text-black transition-colors cursor-pointer font-medium"
           >
             <span>Top</span>
-            <ArrowUp size={13} />
+            <ArrowUp size={20} />
           </button>
         </div>
       </div>

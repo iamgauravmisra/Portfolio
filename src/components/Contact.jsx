@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Copy, Check, Mail, Phone, Github, Linkedin, Twitter } from 'lucide-react';
+import { Copy, Check, Mail, Phone } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { GitHubLogo, LinkedInLogo, XLogo } from './BrandIcons';
 
 const socialLinks = [
-  { name: 'GitHub', href: personalInfo.socials.github, icon: Github, external: true },
-  { name: 'LinkedIn', href: personalInfo.socials.linkedin, icon: Linkedin, external: true },
-  { name: 'Twitter', href: personalInfo.socials.twitter, icon: Twitter, external: true },
+  { name: 'GitHub', href: personalInfo.socials.github, icon: GitHubLogo, external: true },
+  { name: 'LinkedIn', href: personalInfo.socials.linkedin, icon: LinkedInLogo, external: true },
+  { name: 'X', href: personalInfo.socials.twitter, icon: XLogo, external: true },
   { name: 'Email', href: personalInfo.socials.email, icon: Mail, external: false },
 ];
 

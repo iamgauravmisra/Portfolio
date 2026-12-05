@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { Github, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import { GitHubLogo } from './BrandIcons';
 import { projectsData } from '../data/portfolioData';
 import { useProjectInteractions } from '../hooks/useProjectInteractions';
 
@@ -155,7 +156,7 @@ function StickyProjectCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-black bg-white text-black px-5 py-2 text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors duration-200 hover:bg-black hover:text-white"
               >
-                <Github size={13} />
+                <GitHubLogo size={14} />
                 <span>GitHub</span>
               </a>
             )}

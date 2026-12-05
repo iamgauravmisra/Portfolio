@@ -2,59 +2,70 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Code2,
-  Terminal,
   Cpu,
   Database,
-  Layers,
-  Smartphone,
   Server,
   Globe,
   BrainCircuit,
   Search,
   ShieldCheck,
-  GitBranch,
   Cloud,
   Send,
-  Sparkles,
-  FileCode2,
   Workflow,
   Table2,
+  Flame,
+  Bot,
+  Activity,
 } from 'lucide-react';
 import { technicalSkills } from '../data/portfolioData';
+import {
+  Css3Logo,
+  FastApiLogo,
+  GitHubLogo,
+  GitLogo,
+  Html5Logo,
+  JavaScriptLogo,
+  MongoDbLogo,
+  NodeJsLogo,
+  PythonLogo,
+  ReactLogo,
+  TailwindLogo,
+} from './BrandIcons';
 
-const SKILL_ICONS = {
-  Python: Terminal,
-  'JavaScript (ES6+)': FileCode2,
-  'C++': Cpu,
-  Java: Code2,
-  SQL: Table2,
-  React: Layers,
-  'React Native': Smartphone,
-  'Node.js': Server,
-  'Express.js': Workflow,
-  FastAPI: Workflow,
-  'Socket.IO': Globe,
-  HTML5: FileCode2,
-  CSS3: Sparkles,
-  'Tailwind CSS': Sparkles,
-  Streamlit: Globe,
-  LangChain: BrainCircuit,
-  LangGraph: Workflow,
-  RAG: BrainCircuit,
-  Ollama: BrainCircuit,
-  'Scikit-Learn': Cpu,
-  Pandas: Table2,
-  Selenium: Globe,
-  OAuth: ShieldCheck,
-  'API Pagination': Server,
-  'Application Testing': ShieldCheck,
-  PostgreSQL: Database,
-  MongoDB: Database,
-  MySQL: Database,
-  ChromaDB: Search,
-  Git: GitBranch,
-  GitHub: GitBranch,
-  Render: Cloud,
+const SKILL_ICON_META = {
+  Python: { Icon: PythonLogo },
+  'JavaScript (ES6+)': { Icon: JavaScriptLogo },
+  'C++': { Icon: Cpu, colorClass: 'text-[#00599C]' },
+  Java: { Icon: Code2, colorClass: 'text-[#EA580C]' },
+  SQL: { Icon: Table2, colorClass: 'text-[#2563EB]' },
+  React: { Icon: ReactLogo },
+  'React Native': { Icon: ReactLogo },
+  'Node.js': { Icon: NodeJsLogo },
+  'Express.js': { Icon: Workflow, colorClass: 'text-zinc-700 group-hover:text-white transition-colors' },
+  FastAPI: { Icon: FastApiLogo },
+  'Socket.IO': { Icon: Activity, colorClass: 'text-[#16A34A]' },
+  HTML5: { Icon: Html5Logo },
+  CSS3: { Icon: Css3Logo },
+  'Tailwind CSS': { Icon: TailwindLogo },
+  Streamlit: { Icon: Flame, colorClass: 'text-[#FF4B4B]' },
+  LangChain: { Icon: BrainCircuit, colorClass: 'text-[#16A34A]' },
+  LangGraph: { Icon: Workflow, colorClass: 'text-[#8B5CF6]' },
+  RAG: { Icon: BrainCircuit, colorClass: 'text-[#0EA5E9]' },
+  Ollama: { Icon: Bot, colorClass: 'text-[#F97316]' },
+  'Scikit-Learn': { Icon: Cpu, colorClass: 'text-[#F59E0B]' },
+  Pandas: { Icon: Table2, colorClass: 'text-[#6366F1]' },
+  Selenium: { Icon: Globe, colorClass: 'text-[#22C55E]' },
+  OAuth: { Icon: ShieldCheck, colorClass: 'text-[#0284C7]' },
+  'API Pagination': { Icon: Server, colorClass: 'text-[#6366F1]' },
+  'Application Testing': { Icon: ShieldCheck, colorClass: 'text-[#10B981]' },
+  PostgreSQL: { Icon: Database, colorClass: 'text-[#4169E1]' },
+  MongoDB: { Icon: MongoDbLogo },
+  MySQL: { Icon: Database, colorClass: 'text-[#00758F]' },
+  ChromaDB: { Icon: Search, colorClass: 'text-[#EC4899]' },
+  Git: { Icon: GitLogo, colorClass: 'text-[#F05032]' },
+  GitHub: { Icon: GitHubLogo, colorClass: 'text-black group-hover:text-white transition-colors' },
+  Render: { Icon: Cloud, colorClass: 'text-[#10B981]' },
+  Postman: { Icon: Send, colorClass: 'text-[#FF6C37]' },
 };
 
 const CATEGORIES = [
@@ -115,10 +126,15 @@ export default function Skills() {
           })}
         </div>
 
-        {/* Reference 5-Column Square Monochrome Skill Grid */}
+        {/* Reference 5-Column Square Skill Grid with Colored Tech Icons */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 lg:gap-6 mt-8 lg:mt-14 w-full">
           {visibleSkills.map((skill, idx) => {
-            const Icon = SKILL_ICONS[skill.name] || Code2;
+            const meta = SKILL_ICON_META[skill.name] || {
+              Icon: Code2,
+              colorClass: 'text-[#16A34A]',
+            };
+            const Icon = meta.Icon;
+
             return (
               <motion.div
                 key={skill.name}
@@ -132,7 +148,11 @@ export default function Skills() {
                 }}
                 viewport={{ once: true, amount: 0.1 }}
               >
-                <Icon size={36} strokeWidth={1.75} className="shrink-0" />
+                <Icon
+                  size={36}
+                  strokeWidth={1.85}
+                  className={`shrink-0 ${meta.colorClass || ''}`}
+                />
                 <div className="min-w-0 w-full">
                   <p className="font-bold text-sm lg:text-base leading-snug break-words">
                     {skill.name}

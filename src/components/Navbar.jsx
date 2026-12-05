@@ -55,7 +55,7 @@ function BrandLogo({ onClick }) {
           strokeLinecap="round"
         />
       </svg>
-      <span className="text-xl font-bold tracking-tight text-black">
+      <span className="text-2xl font-bold tracking-tight text-black">
         Gaurav
       </span>
     </motion.button>

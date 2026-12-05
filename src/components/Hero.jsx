@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import { GitHubLogo, LinkedInLogo, XLogo } from './BrandIcons';
 import { personalInfo } from '../data/portfolioData';
 import HeroIllustration from './HeroIllustration';
 
@@ -100,19 +101,19 @@ const socialLinks = [
   {
     name: 'GitHub',
     href: personalInfo.socials.github,
-    icon: Github,
+    icon: GitHubLogo,
     external: true,
   },
   {
     name: 'LinkedIn',
     href: personalInfo.socials.linkedin,
-    icon: Linkedin,
+    icon: LinkedInLogo,
     external: true,
   },
   {
-    name: 'Twitter',
+    name: 'X',
     href: personalInfo.socials.twitter,
-    icon: Twitter,
+    icon: XLogo,
     external: true,
   },
   {
