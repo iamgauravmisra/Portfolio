@@ -1,5 +1,56 @@
 import React from 'react';
 
+export function BrandMark({ inverted = false, className = 'w-8 h-8' }) {
+  const bg = inverted ? '#FFFFFF' : '#000000';
+  const fg = inverted ? '#000000' : '#FFFFFF';
+  const accent = inverted ? '#16A34A' : '#4ADE80';
+
+  return (
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect
+        x="1.5"
+        y="1.5"
+        width="29"
+        height="29"
+        rx="7"
+        fill={bg}
+        stroke={bg}
+        strokeWidth="2"
+      />
+      {/* Geometric G */}
+      <path
+        d="M14.2 10H8C6.9 10 6 10.9 6 12V20C6 21.1 6.9 22 8 22H12.4C13.5 22 14.2 21.2 14.2 20V16.6"
+        stroke={fg}
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10.6 16.6H14.2"
+        stroke={accent}
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+      {/* Geometric M */}
+      <path
+        d="M17.8 22V10L21.9 16.4L26 10V22"
+        stroke={fg}
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function GitHubLogo({ className = 'w-5 h-5', size }) {
   return (
     <svg

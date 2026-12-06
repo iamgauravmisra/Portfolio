@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
 import { navigationItems, personalInfo } from '../data/portfolioData';
+import { BrandMark } from './BrandIcons';
 import { runRippleTransition } from '../utils/viewTransition';
 
 function BrandLogo({ onClick }) {
@@ -15,46 +16,7 @@ function BrandLogo({ onClick }) {
       aria-label="Go to top"
       className="flex items-center gap-2.5 cursor-pointer focus:outline-none"
     >
-      <svg
-        width="32"
-        height="32"
-        viewBox="0 0 32 32"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="h-8 w-8 shrink-0"
-      >
-        <rect
-          x="1.5"
-          y="1.5"
-          width="29"
-          height="29"
-          rx="6"
-          fill="#000000"
-          stroke="#000000"
-          strokeWidth="2"
-        />
-        <path
-          d="M11 11.5L7.5 16L11 20.5"
-          stroke="#FFFFFF"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M21 11.5L24.5 16L21 20.5"
-          stroke="#FFFFFF"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M17.5 10L14.5 22"
-          stroke="#FFFFFF"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-        />
-      </svg>
+      <BrandMark className="h-8 w-8 shrink-0" />
       <span className="text-2xl font-bold tracking-tight text-black">
         Gaurav
       </span>

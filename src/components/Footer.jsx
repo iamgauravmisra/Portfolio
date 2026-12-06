@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import { GitHubLogo, LinkedInLogo, XLogo } from './BrandIcons';
+import { BrandMark, GitHubLogo, LinkedInLogo, XLogo } from './BrandIcons';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -18,46 +18,7 @@ export default function Footer() {
           className="flex items-center gap-2.5 cursor-pointer focus:outline-none"
           aria-label="Scroll back to top"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 32 32"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="h-7 w-7 shrink-0"
-          >
-            <rect
-              x="1.5"
-              y="1.5"
-              width="29"
-              height="29"
-              rx="6"
-              fill="#FFFFFF"
-              stroke="#FFFFFF"
-              strokeWidth="2"
-            />
-            <path
-              d="M11 11.5L7.5 16L11 20.5"
-              stroke="#000000"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M21 11.5L24.5 16L21 20.5"
-              stroke="#000000"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M17.5 10L14.5 22"
-              stroke="#000000"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-            />
-          </svg>
+          <BrandMark inverted className="h-7 w-7 shrink-0" />
           <span className="text-base lg:text-lg font-bold tracking-tight text-white">
             {personalInfo.name}
           </span>
