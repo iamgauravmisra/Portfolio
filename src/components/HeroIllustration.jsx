@@ -21,7 +21,7 @@ export default function HeroIllustration({ className = '' }) {
         cx="412"
         cy="288"
         r="212"
-        fill="#F0FDF4"
+        fill="var(--illu-mint, #F0FDF4)"
         stroke="#16A34A"
         strokeWidth="2"
         strokeDasharray="8 8"
@@ -36,24 +36,24 @@ export default function HeroIllustration({ className = '' }) {
           width="216"
           height="146"
           rx="12"
-          fill="#FFFFFF"
-          stroke="#000000"
+          fill="var(--illu-surface, #FFFFFF)"
+          stroke="var(--illu-ink, #000000)"
           strokeWidth="2.8"
         />
         <path
           d="M74 120C74 113.373 79.3726 108 86 108H278C284.627 108 290 113.373 290 120V138H74V120Z"
-          fill="#F4F4F5"
+          fill="var(--illu-bar, #F4F4F5)"
         />
-        <line x1="74" y1="138" x2="290" y2="138" stroke="#000000" strokeWidth="2.4" />
-        <circle cx="94" cy="123" r="4.5" fill="#EF4444" stroke="#000000" strokeWidth="1.5" />
-        <circle cx="110" cy="123" r="4.5" fill="#FACC15" stroke="#000000" strokeWidth="1.5" />
-        <circle cx="126" cy="123" r="4.5" fill="#22C55E" stroke="#000000" strokeWidth="1.5" />
+        <line x1="74" y1="138" x2="290" y2="138" stroke="var(--illu-ink, #000000)" strokeWidth="2.4" />
+        <circle cx="94" cy="123" r="4.5" fill="#EF4444" stroke="var(--illu-ink, #000000)" strokeWidth="1.5" />
+        <circle cx="110" cy="123" r="4.5" fill="#FACC15" stroke="var(--illu-ink, #000000)" strokeWidth="1.5" />
+        <circle cx="126" cy="123" r="4.5" fill="#22C55E" stroke="var(--illu-ink, #000000)" strokeWidth="1.5" />
         {/* Code lines */}
         <path d="M96 164L109 174L96 184" stroke="#16A34A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <line x1="120" y1="174" x2="210" y2="174" stroke="#18181B" strokeWidth="3.2" strokeLinecap="round" />
+        <line x1="120" y1="174" x2="210" y2="174" stroke="var(--illu-ink, #18181B)" strokeWidth="3.2" strokeLinecap="round" />
         <line x1="96" y1="200" x2="172" y2="200" stroke="#22C55E" strokeWidth="3" strokeLinecap="round" />
         <line x1="184" y1="200" x2="246" y2="200" stroke="#A1A1AA" strokeWidth="2.8" strokeLinecap="round" />
-        <line x1="96" y1="222" x2="230" y2="222" stroke="#18181B" strokeWidth="2.8" strokeLinecap="round" />
+        <line x1="96" y1="222" x2="230" y2="222" stroke="var(--illu-ink, #18181B)" strokeWidth="2.8" strokeLinecap="round" />
       </g>
 
       {/* Right Floating AI / Node Graph Card */}
@@ -64,20 +64,20 @@ export default function HeroIllustration({ className = '' }) {
           width="178"
           height="126"
           rx="12"
-          fill="#FFFFFF"
-          stroke="#000000"
+          fill="var(--illu-surface, #FFFFFF)"
+          stroke="var(--illu-ink, #000000)"
           strokeWidth="2.8"
         />
-        <line x1="582" y1="118" x2="634" y2="142" stroke="#000000" strokeWidth="2.2" />
-        <line x1="582" y1="166" x2="634" y2="142" stroke="#000000" strokeWidth="2.2" />
-        <line x1="634" y1="142" x2="688" y2="118" stroke="#000000" strokeWidth="2.2" />
-        <line x1="634" y1="142" x2="688" y2="166" stroke="#000000" strokeWidth="2.2" />
-        <circle cx="582" cy="118" r="9" fill="#DCFCE7" stroke="#000000" strokeWidth="2.6" />
-        <circle cx="582" cy="166" r="9" fill="#DCFCE7" stroke="#000000" strokeWidth="2.6" />
-        <circle cx="634" cy="142" r="13" fill="#22C55E" stroke="#000000" strokeWidth="2.4" />
+        <line x1="582" y1="118" x2="634" y2="142" stroke="var(--illu-ink, #000000)" strokeWidth="2.2" />
+        <line x1="582" y1="166" x2="634" y2="142" stroke="var(--illu-ink, #000000)" strokeWidth="2.2" />
+        <line x1="634" y1="142" x2="688" y2="118" stroke="var(--illu-ink, #000000)" strokeWidth="2.2" />
+        <line x1="634" y1="142" x2="688" y2="166" stroke="var(--illu-ink, #000000)" strokeWidth="2.2" />
+        <circle cx="582" cy="118" r="9" fill="#DCFCE7" stroke="var(--illu-ink, #000000)" strokeWidth="2.6" />
+        <circle cx="582" cy="166" r="9" fill="#DCFCE7" stroke="var(--illu-ink, #000000)" strokeWidth="2.6" />
+        <circle cx="634" cy="142" r="13" fill="#22C55E" stroke="var(--illu-ink, #000000)" strokeWidth="2.4" />
         <circle cx="634" cy="142" r="4.5" fill="#FFFFFF" />
-        <circle cx="688" cy="118" r="9" fill="#E0F2FE" stroke="#000000" strokeWidth="2.6" />
-        <circle cx="688" cy="166" r="9" fill="#E0F2FE" stroke="#000000" strokeWidth="2.6" />
+        <circle cx="688" cy="118" r="9" fill="#E0F2FE" stroke="var(--illu-ink, #000000)" strokeWidth="2.6" />
+        <circle cx="688" cy="166" r="9" fill="#E0F2FE" stroke="var(--illu-ink, #000000)" strokeWidth="2.6" />
       </g>
 
       {/* Minimal Sparkles & Geometric Accents */}
@@ -106,7 +106,7 @@ export default function HeroIllustration({ className = '' }) {
       <rect x="526" y="454" width="24" height="96" fill="#52525B" stroke="#000000" strokeWidth="2.8" />
       <path
         d="M466 593L498 550H578L610 593"
-        stroke="#000000"
+        stroke="var(--illu-ink, #000000)"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -224,8 +224,8 @@ export default function HeroIllustration({ className = '' }) {
         stroke="#000000"
         strokeWidth="2.9"
       />
-      <line x1="156" y1="422" x2="156" y2="593" stroke="#000000" strokeWidth="3" />
-      <line x1="402" y1="422" x2="402" y2="593" stroke="#000000" strokeWidth="3" />
+      <line x1="156" y1="422" x2="156" y2="593" stroke="var(--illu-ink, #000000)" strokeWidth="3" />
+      <line x1="402" y1="422" x2="402" y2="593" stroke="var(--illu-ink, #000000)" strokeWidth="3" />
 
       {/* Open Laptop on Desk */}
       {/* Laptop Screen */}
@@ -304,8 +304,8 @@ export default function HeroIllustration({ className = '' }) {
         strokeLinejoin="round"
       />
 
-      {/* Ground Baseline (Matches Reference 3px Black Line) */}
-      <rect x="0" y="593" width="795" height="3" fill="#000000" />
+      {/* Ground Baseline */}
+      <rect x="0" y="593" width="795" height="3" fill="var(--illu-ink, #000000)" />
     </svg>
   );
 }

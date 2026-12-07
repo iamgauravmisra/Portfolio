@@ -3,6 +3,8 @@ import { defineConfig, loadEnv } from 'vite';
 const LOCAL_API_ROUTES = {
   '/api/interactions': () => import('./api/interactions.js'),
   '/api/contact': () => import('./api/contact.js'),
+  '/api/github': () => import('./api/github.js'),
+  '/api/ask': () => import('./api/ask.js'),
 };
 
 const SERVER_ENV_KEYS = [
@@ -11,6 +13,9 @@ const SERVER_ENV_KEYS = [
   'EMAIL_USER',
   'EMAIL_APP_PASSWORD',
   'NOTIFY_EMAIL',
+  'GEMINI_API_KEY',
+  'GROQ_API_KEY',
+  'OPENAI_API_KEY',
 ];
 
 /**

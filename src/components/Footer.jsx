@@ -9,7 +9,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-black px-5 lg:px-16 xl:px-24 py-5 lg:py-7 text-white font-sora">
+    <footer className="bg-black border-t border-transparent dark:border-zinc-800/80 px-5 lg:px-16 xl:px-24 py-5 lg:py-7 text-white font-sora">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Left: Inverted Brand Mark */}
         <button

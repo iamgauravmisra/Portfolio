@@ -86,7 +86,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-white py-12 lg:py-20 px-5 lg:px-16 xl:px-24 text-black border-t border-black/10 overflow-x-clip"
+      className="bg-white dark:bg-zinc-950 py-12 lg:py-20 px-5 lg:px-16 xl:px-24 text-black dark:text-zinc-50 border-t border-black/10 dark:border-zinc-800 overflow-x-clip transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto">
         {/* Centered Reference Heading */}
@@ -95,7 +95,7 @@ export default function Contact() {
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="text-2xl lg:text-4xl text-center text-black"
+          className="text-2xl lg:text-4xl text-center text-black dark:text-white"
         >
           Contact <span className="font-extrabold">Me</span>
         </motion.h2>
@@ -117,7 +117,7 @@ export default function Contact() {
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Your name"
                 aria-label="Your name"
-                className="border-2 px-5 py-3 border-black rounded placeholder:text-[#71717A] text-sm w-full bg-white text-black focus:outline-none focus:ring-2 focus:ring-black/15"
+                className="border-2 px-5 py-3 border-black dark:border-zinc-700 rounded placeholder:text-[#71717A] dark:placeholder:text-zinc-500 text-sm w-full bg-white dark:bg-zinc-900 text-black dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/15"
               />
 
               <input
@@ -127,7 +127,7 @@ export default function Contact() {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="Email"
                 aria-label="Your email"
-                className="border-2 px-5 py-3 border-black rounded placeholder:text-[#71717A] text-sm w-full bg-white text-black focus:outline-none focus:ring-2 focus:ring-black/15"
+                className="border-2 px-5 py-3 border-black dark:border-zinc-700 rounded placeholder:text-[#71717A] dark:placeholder:text-zinc-500 text-sm w-full bg-white dark:bg-zinc-900 text-black dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/15"
               />
 
               <textarea
@@ -137,7 +137,7 @@ export default function Contact() {
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="How can I help?*"
                 aria-label="Message"
-                className="resize-none border-2 px-5 py-3 h-36 border-black placeholder:text-[#71717A] rounded text-sm w-full bg-white text-black focus:outline-none focus:ring-2 focus:ring-black/15"
+                className="resize-none border-2 px-5 py-3 h-36 border-black dark:border-zinc-700 placeholder:text-[#71717A] dark:placeholder:text-zinc-500 rounded text-sm w-full bg-white dark:bg-zinc-900 text-black dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/15"
               />
 
               <div className="flex justify-between gap-3 lg:gap-4 flex-col sm:flex-row pt-1">
@@ -146,7 +146,7 @@ export default function Contact() {
                   whileTap={{ scale: 0.97 }}
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="bg-black justify-center sm:flex-1 hover:shadow-lg text-white px-5 py-3 rounded flex items-center gap-x-3 font-medium text-sm disabled:opacity-60 cursor-pointer transition-shadow"
+                  className="bg-black dark:bg-zinc-100 justify-center sm:flex-1 hover:shadow-lg text-white dark:text-black px-5 py-3 rounded flex items-center gap-x-3 font-medium text-sm disabled:opacity-60 cursor-pointer transition-all"
                 >
                   {status === 'submitting' ? 'Sending...' : 'Get In Touch'}
                 </motion.button>
@@ -162,12 +162,8 @@ export default function Contact() {
                         rel={item.external ? 'noopener noreferrer' : undefined}
                         aria-label={item.name}
                         title={item.name}
-                        className="bg-white text-black p-2.5 lg:p-3 rounded border-2 border-black"
-                        whileHover={{
-                          scale: 1.1,
-                          backgroundColor: '#000000',
-                          color: '#ffffff',
-                        }}
+                        className="bg-white dark:bg-zinc-900 text-black dark:text-zinc-100 p-2.5 lg:p-3 rounded border-2 border-black dark:border-zinc-700 hover:bg-black hover:text-white dark:hover:bg-zinc-100 dark:hover:text-black dark:hover:border-zinc-100 transition-colors duration-200"
+                        whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                       >
                         <Icon className="w-4 h-4 lg:w-5 lg:h-5" />
@@ -178,13 +174,13 @@ export default function Contact() {
               </div>
 
               {status === 'sent' && (
-                <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-4 py-3">
+                <p className="text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded px-4 py-3">
                   Message sent! Thanks for reaching out — your inquiry has been saved and I&apos;ve been notified.
                 </p>
               )}
 
               {status === 'error' && (
-                <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded px-4 py-3">
+                <p className="text-xs text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 rounded px-4 py-3">
                   {errorMessage}
                 </p>
               )}
@@ -199,13 +195,10 @@ export default function Contact() {
             viewport={{ once: true, amount: 0.15 }}
             className="lg:w-[50%] w-full min-w-0"
           >
-            <div className="font-extrabold text-2xl sm:text-3xl lg:text-5xl space-y-1 lg:space-y-3 text-black">
+            <div className="font-extrabold text-2xl sm:text-3xl lg:text-5xl space-y-1 lg:space-y-3 text-black dark:text-white">
               <h3>
                 Let&apos;s{' '}
-                <span
-                  className="text-white"
-                  style={{ WebkitTextStroke: '1.25px #000000', paintOrder: 'stroke fill' }}
-                >
+                <span className="text-stroke-editorial">
                   talk
                 </span>{' '}
                 for
@@ -213,7 +206,7 @@ export default function Contact() {
               <h3>Something special</h3>
             </div>
 
-            <p className="text-[#71717A] text-sm/6 lg:text-base mt-4 lg:mt-6 leading-relaxed">
+            <p className="text-[#71717A] dark:text-zinc-400 text-sm/6 lg:text-base mt-4 lg:mt-6 leading-relaxed">
               I&apos;m actively seeking full-stack software development roles. Whether you
               have an open position, an engineering project, or simply want to connect,
               feel free to reach out.
@@ -224,10 +217,10 @@ export default function Contact() {
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <motion.a
                   whileHover={{ x: 5 }}
-                  className="flex items-center gap-2.5 group text-black min-w-0"
+                  className="flex items-center gap-2.5 group text-black dark:text-zinc-100 min-w-0"
                   href={`mailto:${personalInfo.email}`}
                 >
-                  <span className="border-2 transition-all border-transparent group-hover:border-black rounded-full p-1.5 shrink-0">
+                  <span className="border-2 transition-all border-transparent group-hover:border-black dark:group-hover:border-white rounded-full p-1.5 shrink-0">
                     <Mail className="w-4 h-4 lg:w-5 lg:h-5" />
                   </span>
                   <span className="break-all sm:break-normal">{personalInfo.email}</span>
@@ -236,9 +229,9 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded border border-black/25 hover:border-black text-[#71717A] hover:text-black transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded border border-black/25 dark:border-zinc-700 hover:border-black dark:hover:border-white text-[#71717A] dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
                 >
-                  {copiedEmail ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                  {copiedEmail ? <Check size={13} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={13} />}
                   <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
@@ -247,10 +240,10 @@ export default function Contact() {
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <motion.a
                   whileHover={{ x: 5 }}
-                  className="flex items-center gap-2.5 group text-black"
+                  className="flex items-center gap-2.5 group text-black dark:text-zinc-100"
                   href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
                 >
-                  <span className="border-2 transition-all border-transparent group-hover:border-black rounded-full p-1.5">
+                  <span className="border-2 transition-all border-transparent group-hover:border-black dark:group-hover:border-white rounded-full p-1.5">
                     <Phone className="w-4 h-4 lg:w-5 lg:h-5" />
                   </span>
                   <span>{personalInfo.phone}</span>
@@ -259,17 +252,17 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded border border-black/25 hover:border-black text-[#71717A] hover:text-black transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded border border-black/25 dark:border-zinc-700 hover:border-black dark:hover:border-white text-[#71717A] dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
                 >
-                  {copiedPhone ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                  {copiedPhone ? <Check size={13} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={13} />}
                   <span>{copiedPhone ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
             </div>
 
             {/* Live IST Clock */}
-            <div className="mt-6 p-3.5 rounded border-2 border-black bg-white text-xs text-black flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[#71717A] font-medium">
+            <div className="mt-6 p-3.5 rounded border-2 border-black dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs text-black dark:text-zinc-50 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[#71717A] dark:text-zinc-400 font-medium">
                 {personalInfo.location} (IST)
               </span>
               <span className="font-bold tabular-nums">{time}</span>

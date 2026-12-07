@@ -91,6 +91,13 @@ export const projectsData = [
       { label: "Orchestration", value: "Stateful Agents" },
       { label: "Privacy", value: "100% Local LLM" },
       { label: "Backend API", value: "FastAPI + DB" }
+    ],
+    skillTags: ["Python", "LangGraph", "FastAPI", "Ollama", "RAG", "SQL"],
+    architecture: [
+      { id: "router", title: "LangGraph Router", role: "State Machine", detail: "Coordinates agent turns, tracks research state, and prevents loop deadlocks across worker nodes." },
+      { id: "workers", title: "Search & Reader Agents", role: "Specialized Workers", detail: "Splits discovery, page reading, critique, and synthesis into isolated Python agent steps." },
+      { id: "ollama", title: "Ollama Local LLM", role: "Inference Engine", detail: "Runs open-weights language models locally for privacy-preserving execution with zero cloud leakage." },
+      { id: "fastapi", title: "FastAPI + Persistence", role: "Backend Layer", detail: "Exposes REST endpoints for orchestration runs and stores task outputs in relational storage." }
     ]
   },
   {
@@ -112,6 +119,13 @@ export const projectsData = [
       { label: "Retrieval", value: "ChromaDB Vectors" },
       { label: "Grounding", value: "Page Citations" },
       { label: "Input Scope", value: "Multi-Doc PDFs" }
+    ],
+    skillTags: ["Python", "LangChain", "ChromaDB", "Streamlit", "RAG"],
+    architecture: [
+      { id: "ingest", title: "PDF Parser & Chunker", role: "Document Pipeline", detail: "Parses multi-page PDF documents and splits content into overlapping semantic chunks with page metadata." },
+      { id: "vectors", title: "ChromaDB Vector Store", role: "Semantic Index", detail: "Embeds text chunks and runs top-k vector similarity search for relevant multi-document context." },
+      { id: "chain", title: "LangChain Grounding", role: "QA Synthesis", detail: "Prompts the LLM strictly from retrieved PDF segments while preserving source page references." },
+      { id: "ui", title: "Streamlit Interface", role: "Interactive App", detail: "Lets users upload multiple PDFs, ask questions, and inspect cited context passages in real time." }
     ]
   },
   {
@@ -134,6 +148,13 @@ export const projectsData = [
       { label: "Multiplayer", value: "Live WebSockets" },
       { label: "Validation", value: "Server + Chess.js" },
       { label: "Latency", value: "<100ms" }
+    ],
+    skillTags: ["React", "Node.js", "Socket.IO", "Express.js", "Tailwind CSS", "JavaScript (ES6+)"],
+    architecture: [
+      { id: "client", title: "React Responsive UI", role: "Game Client", detail: "Renders interactive board state, legal move highlights, and captured piece tracking on desktop & mobile." },
+      { id: "ws", title: "Socket.IO Rooms", role: "WebSocket Layer", detail: "Maintains bidirectional match rooms for instant <100ms turn updates between paired opponents." },
+      { id: "rules", title: "Chess.js Validator", role: "Server Authority", detail: "Enforces legal moves, turn order, castling/en-passant, and check/checkmate checks server-side." },
+      { id: "express", title: "Express + Node API", role: "Session Backend", detail: "Handles player auth, match creation, and persistent room state coordination." }
     ]
   },
   {
@@ -156,6 +177,13 @@ export const projectsData = [
       { label: "Algorithm", value: "Logistic Regression" },
       { label: "Input Features", value: "11 Clinical Signals" },
       { label: "Pipeline", value: "Scaler + Joblib" }
+    ],
+    skillTags: ["Python", "Scikit-Learn", "Streamlit", "Pandas"],
+    architecture: [
+      { id: "form", title: "11 Clinical Inputs", role: "Streamlit UI", detail: "Captures Age, Sex, Chest Pain Type, Resting BP, Cholesterol, Fasting BS, ECG, Max HR, Angina, Oldpeak & ST Slope." },
+      { id: "encode", title: "Pandas Feature Align", role: "Preprocessing", detail: "One-hot encodes categorical attributes and aligns exact column order from serialized schema (`columns.pkl`)." },
+      { id: "scaler", title: "StandardScaler", role: "Normalization", detail: "Transforms clinical measurements using the fitted training scaler (`scaler.pkl`) for consistent inference." },
+      { id: "model", title: "Logistic Regression", role: "Joblib Classifier", detail: "Evaluates binary cardiac risk probability cleanly via serialized Scikit-Learn model (`LR_heart.pkl`)." }
     ]
   }
 ];

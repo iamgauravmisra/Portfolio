@@ -68,7 +68,7 @@ function TypewriterName({ text, speed = 70 }) {
       {!reducedMotion && !done && (
         <span
           aria-hidden="true"
-          className="inline-block w-[2px] h-[0.9em] bg-black align-middle ml-1 animate-pulse"
+          className="inline-block w-[2px] h-[0.9em] bg-black dark:bg-white align-middle ml-1 animate-pulse"
         />
       )}
     </span>
@@ -145,10 +145,7 @@ function RotatingSpecialization({
       {hasSpace && (
         <>
           <span>&nbsp;</span>
-          <span
-            className="text-white font-extrabold"
-            style={{ WebkitTextStroke: '1.25px #000000', paintOrder: 'stroke fill' }}
-          >
+          <span className="text-stroke-editorial font-extrabold">
             {outlineSlice}
           </span>
         </>
@@ -156,7 +153,7 @@ function RotatingSpecialization({
       {!reducedMotion && (
         <span
           aria-hidden="true"
-          className="inline-block w-[2.5px] h-[0.85em] bg-black self-center ml-1 animate-pulse"
+          className="inline-block w-[2.5px] h-[0.85em] bg-black dark:bg-white self-center ml-1 animate-pulse"
         />
       )}
     </span>
@@ -226,7 +223,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative z-20 bg-white pt-20 font-sora border-b border-black/10 overflow-x-clip"
+      className="relative z-20 bg-white dark:bg-zinc-950 pt-20 font-sora border-b border-black/10 dark:border-zinc-800 overflow-x-clip transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center py-10 lg:py-16 px-5 lg:px-16 xl:px-24 lg:flex-row flex-col-reverse gap-10 lg:gap-8 min-h-[calc(100vh-5rem)]">
         {/* Left: Typographic Hero Content */}
@@ -237,7 +234,7 @@ export default function Hero() {
           transition={{ duration: 1, ease: 'easeInOut' }}
         >
           <motion.div
-            className="text-2xl sm:text-3xl lg:text-[2.15rem] xl:text-[2.75rem] flex flex-col mt-4 lg:mt-0 gap-2 lg:gap-4 text-black leading-tight"
+            className="text-2xl sm:text-3xl lg:text-[2.15rem] xl:text-[2.75rem] flex flex-col mt-4 lg:mt-0 gap-2 lg:gap-4 text-black dark:text-zinc-50 leading-tight"
             initial="hidden"
             animate="visible"
             variants={headlineContainer}
@@ -256,7 +253,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.p
-            className="text-[#71717A] text-sm lg:text-base mt-5 leading-relaxed"
+            className="text-[#71717A] dark:text-zinc-400 text-sm lg:text-base mt-5 leading-relaxed"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
@@ -280,9 +277,9 @@ export default function Hero() {
               whileTap={{ scale: 0.97 }}
               className="relative inline-block px-5 py-2.5 font-medium group"
             >
-              <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-black group-hover:translate-x-0 group-hover:translate-y-0" />
-              <span className="absolute inset-0 w-full h-full bg-white border-2 border-black transition-colors duration-200 group-hover:bg-black" />
-              <span className="relative text-black group-hover:text-white flex items-center gap-2 text-sm font-semibold transition-colors duration-200">
+              <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-black dark:bg-zinc-100 group-hover:translate-x-0 group-hover:translate-y-0" />
+              <span className="absolute inset-0 w-full h-full bg-white dark:bg-zinc-950 border-2 border-black dark:border-zinc-100 transition-colors duration-200 group-hover:bg-black dark:group-hover:bg-zinc-100" />
+              <span className="relative text-black dark:text-white group-hover:text-white dark:group-hover:text-black flex items-center gap-2 text-sm font-semibold transition-colors duration-200">
                 <span>View Projects</span>
                 <ArrowUpRight size={16} strokeWidth={2.2} />
               </span>
@@ -291,7 +288,7 @@ export default function Hero() {
             <a
               href="#contact"
               onClick={(e) => scrollToTarget(e, 'contact')}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded border-2 border-black bg-black text-white text-sm font-semibold hover:bg-white hover:text-black transition-colors duration-200"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded border-2 border-black dark:border-zinc-100 bg-black dark:bg-zinc-100 text-white dark:text-black text-sm font-semibold hover:bg-white hover:text-black dark:hover:bg-zinc-950 dark:hover:text-white transition-colors duration-200"
             >
               <span>Contact Me</span>
             </a>
@@ -313,14 +310,9 @@ export default function Hero() {
                   rel={item.external ? 'noopener noreferrer' : undefined}
                   aria-label={item.name}
                   title={item.name}
-                  className="bg-white text-black p-2.5 lg:p-3 rounded border-2 border-black"
-                  whileHover={{
-                    scale: 1.1,
-                    backgroundColor: '#000000',
-                    color: '#ffffff',
-                  }}
+                  className="bg-white dark:bg-zinc-900 text-black dark:text-zinc-100 p-2.5 lg:p-3 rounded border-2 border-black dark:border-zinc-700 hover:bg-black hover:text-white dark:hover:bg-zinc-100 dark:hover:text-black dark:hover:border-zinc-100 transition-colors duration-200"
+                  whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  transition={{ duration: 0.2 }}
                 >
                   <Icon className="w-4 h-4 lg:w-5 lg:h-5" strokeWidth={2} />
                 </motion.a>

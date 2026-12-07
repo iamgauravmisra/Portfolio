@@ -23,14 +23,14 @@ export default function AboutIllustration({ className = '' }) {
         width="444"
         height="422"
         rx="24"
-        fill="#FFFFFF"
-        stroke="#000000"
+        fill="var(--illu-surface, #FFFFFF)"
+        stroke="var(--illu-ink, #000000)"
         strokeWidth="3"
       />
       {/* Offset Editorial Shadow Accent */}
       <path
         d="M84 466H492C505.255 466 516 455.255 516 442V84"
-        stroke="#000000"
+        stroke="var(--illu-ink, #000000)"
         strokeWidth="3"
         strokeLinecap="round"
       />
@@ -38,20 +38,20 @@ export default function AboutIllustration({ className = '' }) {
       {/* Top Window Bar */}
       <path
         d="M48 68C48 54.7452 58.7452 44 72 44H468C481.255 44 492 54.7452 492 68V96H48V68Z"
-        fill="#F4F4F5"
+        fill="var(--illu-bar, #F4F4F5)"
       />
-      <line x1="48" y1="96" x2="492" y2="96" stroke="#000000" strokeWidth="2.6" />
-      <circle cx="82" cy="70" r="6" fill="#EF4444" stroke="#000000" strokeWidth="1.8" />
-      <circle cx="104" cy="70" r="6" fill="#FACC15" stroke="#000000" strokeWidth="1.8" />
-      <circle cx="126" cy="70" r="6" fill="#22C55E" stroke="#000000" strokeWidth="1.8" />
-      <rect x="330" y="61" width="132" height="18" rx="9" fill="#DCFCE7" stroke="#000000" strokeWidth="2.2" />
+      <line x1="48" y1="96" x2="492" y2="96" stroke="var(--illu-ink, #000000)" strokeWidth="2.6" />
+      <circle cx="82" cy="70" r="6" fill="#EF4444" stroke="var(--illu-ink, #000000)" strokeWidth="1.8" />
+      <circle cx="104" cy="70" r="6" fill="#FACC15" stroke="var(--illu-ink, #000000)" strokeWidth="1.8" />
+      <circle cx="126" cy="70" r="6" fill="#22C55E" stroke="var(--illu-ink, #000000)" strokeWidth="1.8" />
+      <rect x="330" y="61" width="132" height="18" rx="9" fill="#DCFCE7" stroke="var(--illu-ink, #000000)" strokeWidth="2.2" />
 
       {/* Subtle Mint Circular Backdrop */}
       <circle
         cx="270"
         cy="278"
         r="122"
-        fill="#F0FDF4"
+        fill="var(--illu-mint, #F0FDF4)"
         stroke="#16A34A"
         strokeWidth="2.2"
         strokeDasharray="7 7"
@@ -147,13 +147,13 @@ export default function AboutIllustration({ className = '' }) {
           width="108"
           height="84"
           rx="12"
-          fill="#FFFFFF"
-          stroke="#000000"
+          fill="var(--illu-surface, #FFFFFF)"
+          stroke="var(--illu-ink, #000000)"
           strokeWidth="2.6"
         />
-        <path d="M384 182V216C384 221 396.5 225 412 225C427.5 225 440 221 440 216V182" fill="#DCFCE7" stroke="#000000" strokeWidth="2.4" />
-        <ellipse cx="412" cy="182" rx="28" ry="9" fill="#4ADE80" stroke="#000000" strokeWidth="2.4" />
-        <path d="M384 199C384 204 396.5 208 412 208C427.5 208 440 204 440 199" stroke="#000000" strokeWidth="2.2" />
+        <path d="M384 182V216C384 221 396.5 225 412 225C427.5 225 440 221 440 216V182" fill="#DCFCE7" stroke="var(--illu-ink, #000000)" strokeWidth="2.4" />
+        <ellipse cx="412" cy="182" rx="28" ry="9" fill="#4ADE80" stroke="var(--illu-ink, #000000)" strokeWidth="2.4" />
+        <path d="M384 199C384 204 396.5 208 412 208C427.5 208 440 204 440 199" stroke="var(--illu-ink, #000000)" strokeWidth="2.2" />
       </g>
 
       {/* Subtle Plus / Sparkle Accents */}

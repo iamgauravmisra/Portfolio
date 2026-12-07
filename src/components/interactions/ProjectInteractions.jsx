@@ -153,7 +153,7 @@ export default function ProjectInteractions({
       />
 
       {/* LinkedIn-style Action Row: Like · Comment · Share */}
-      <div className="grid grid-cols-3 gap-2 border-t border-black/10 pt-2">
+      <div className="grid grid-cols-3 gap-2 border-t border-black/10 dark:border-zinc-800 pt-2">
         <ReactionPicker
           userReaction={data.userReaction}
           disabled={reacting}
@@ -166,8 +166,8 @@ export default function ProjectInteractions({
           aria-expanded={commentsOpen}
           className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             commentsOpen
-              ? 'text-black bg-zinc-200/80'
-              : 'text-[#52525B] hover:bg-zinc-100 hover:text-black'
+              ? 'text-black dark:text-white bg-zinc-200/80 dark:bg-zinc-800'
+              : 'text-[#52525B] dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white'
           }`}
         >
           <MessageCircle size={15} />
@@ -179,8 +179,8 @@ export default function ProjectInteractions({
           onClick={handleShare}
           className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             copiedShare
-              ? 'text-emerald-700 bg-emerald-50'
-              : 'text-[#52525B] hover:bg-zinc-100 hover:text-black'
+              ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60'
+              : 'text-[#52525B] dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white'
           }`}
         >
           {copiedShare ? <Check size={15} /> : <Share2 size={15} />}
@@ -189,13 +189,13 @@ export default function ProjectInteractions({
       </div>
 
       {feedbackError && (
-        <p className="mt-2 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-1.5">
+        <p className="mt-2 text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 rounded-lg px-3 py-1.5">
           {feedbackError}
         </p>
       )}
 
       {commentsOpen && (
-        <div className="mt-3 pt-3 border-t border-black/10 space-y-4">
+        <div className="mt-3 pt-3 border-t border-black/10 dark:border-zinc-800 space-y-4">
           <CommentComposer
             authorName={authorName}
             authorRole={authorRole}
@@ -223,7 +223,7 @@ export default function ProjectInteractions({
                     />
 
                     {replies.length > 0 && (
-                      <div className="ml-5 sm:ml-9 pl-3 border-l-2 border-zinc-200 space-y-2.5">
+                      <div className="ml-5 sm:ml-9 pl-3 border-l-2 border-zinc-200 dark:border-zinc-800 space-y-2.5">
                         {replies.map((reply) => (
                           <CommentItem
                             key={reply.id}
@@ -238,11 +238,11 @@ export default function ProjectInteractions({
                     {replyingToId === comment.id && (
                       <form
                         onSubmit={(e) => handleReplySubmit(e, comment.id)}
-                        className="ml-5 sm:ml-9 pl-3 border-l-2 border-black/30 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 min-w-0"
+                        className="ml-5 sm:ml-9 pl-3 border-l-2 border-black/30 dark:border-zinc-600 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 min-w-0"
                       >
                         <CornerDownRight
                           size={14}
-                          className="text-[#71717A] hidden sm:block shrink-0"
+                          className="text-[#71717A] dark:text-zinc-400 hidden sm:block shrink-0"
                         />
                         {!authorName.trim() && (
                           <input
@@ -251,7 +251,7 @@ export default function ProjectInteractions({
                             value={authorName}
                             onChange={(e) => setAuthorName(e.target.value)}
                             placeholder="Your name *"
-                            className="sm:w-36 min-w-0 w-full px-3 py-1.5 rounded-full border border-black/25 bg-white text-xs text-black placeholder:text-[#71717A] focus:outline-none focus:border-black"
+                            className="sm:w-36 min-w-0 w-full px-3 py-1.5 rounded-full border border-black/25 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs text-black dark:text-zinc-50 placeholder:text-[#71717A] dark:placeholder:text-zinc-500 focus:outline-none focus:border-black dark:focus:border-white"
                           />
                         )}
                         <input
@@ -261,12 +261,12 @@ export default function ProjectInteractions({
                           value={replyText}
                           onChange={(e) => setReplyText(e.target.value)}
                           placeholder={`Reply to ${comment.authorName}...`}
-                          className="flex-1 min-w-0 w-full px-3.5 py-1.5 rounded-full border border-black/25 bg-white text-xs text-black placeholder:text-[#71717A] focus:outline-none focus:border-black"
+                          className="flex-1 min-w-0 w-full px-3.5 py-1.5 rounded-full border border-black/25 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs text-black dark:text-zinc-50 placeholder:text-[#71717A] dark:placeholder:text-zinc-500 focus:outline-none focus:border-black dark:focus:border-white"
                         />
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="px-4 py-1.5 rounded-full bg-black hover:bg-zinc-800 disabled:opacity-50 text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+                          className="px-4 py-1.5 rounded-full bg-black dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-300 disabled:opacity-50 text-white dark:text-black text-xs font-semibold transition-colors shrink-0 cursor-pointer"
                         >
                           Reply
                         </button>
@@ -277,7 +277,7 @@ export default function ProjectInteractions({
               })}
             </div>
           ) : (
-            <p className="text-xs text-[#71717A] text-center py-2">
+            <p className="text-xs text-[#71717A] dark:text-zinc-400 text-center py-2">
               No comments yet. Be the first to share your thoughts!
             </p>
           )}

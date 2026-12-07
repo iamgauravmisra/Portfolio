@@ -1,9 +1,10 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, ExternalLink } from 'lucide-react';
+import { ChevronDown, ExternalLink, X } from 'lucide-react';
 import { GitHubLogo } from './BrandIcons';
 import { projectsData } from '../data/portfolioData';
 import { useProjectInteractions } from '../hooks/useProjectInteractions';
+import ProjectInteractiveTabs from './ProjectInteractiveTabs';
 
 const ProjectInteractions = lazy(() => import('./interactions/ProjectInteractions'));
 
@@ -27,20 +28,20 @@ function ProjectThumbnail({ src, alt, liveUrl }) {
   }
 
   return (
-    <div className="w-full rounded-xl md:rounded-2xl overflow-hidden border-2 border-black bg-zinc-100 shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000]">
-      <div className="flex items-center justify-between gap-2 px-3 py-1.5 md:px-3.5 md:py-2 bg-zinc-50 border-b border-black/15">
+    <div className="w-full rounded-xl sm:rounded-2xl overflow-hidden border-2 border-black dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shadow-[3px_3px_0_#000] dark:shadow-[3px_3px_0_#3f3f46]">
+      <div className="flex items-center justify-between gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 bg-zinc-50 dark:bg-zinc-950 border-b border-black/15 dark:border-zinc-800">
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-black/20" />
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-black/20" />
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-[#22C55E]" />
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-black/20 dark:bg-white/25" />
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-black/20 dark:bg-white/25" />
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#22C55E]" />
         </div>
         {liveHost && (
-          <span className="text-[10px] font-mono text-[#71717A] truncate">
+          <span className="text-[10px] font-mono text-[#71717A] dark:text-zinc-400 truncate">
             {liveHost}
           </span>
         )}
       </div>
-      <div className="w-full overflow-hidden aspect-[16/9] md:aspect-[4/3] bg-zinc-100">
+      <div className="w-full overflow-hidden aspect-[16/9] bg-zinc-100 dark:bg-zinc-800">
         <img
           ref={imgRef}
           src={src}
@@ -137,45 +138,39 @@ function StickyProjectCard({
       <motion.article
         ref={articleRef}
         style={{ scale }}
-        className="origin-top mx-auto w-full border-2 border-black rounded-2xl sm:rounded-[36px] lg:rounded-[50px] p-4 sm:p-7 lg:p-8 bg-white text-black shadow-[0_-10px_32px_rgba(0,0,0,0.08)]"
+        className="origin-top mx-auto w-full border-2 border-black dark:border-zinc-700 rounded-2xl sm:rounded-[36px] lg:rounded-[44px] p-4 sm:p-6 lg:p-8 bg-white dark:bg-zinc-900 text-black dark:text-zinc-50 shadow-[0_-10px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_32px_rgba(0,0,0,0.45)] transition-colors duration-200"
       >
-        {/* Top Header Row: Nandita-style Giant Numeral + Title + Action Pills */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-6 pb-3.5 md:pb-5 border-b border-black/10">
-          <div className="flex flex-row items-center sm:items-start gap-3 sm:gap-5 lg:gap-8 min-w-0 flex-1">
+        {/* Top Header Row: Nandita-style Numeral + Title + Action Pills */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6 pb-3.5 sm:pb-5 border-b border-black/10 dark:border-zinc-800">
+          <div className="flex flex-row items-center gap-3 sm:gap-5 lg:gap-7 min-w-0 flex-1">
             <div
               className={`shrink-0 font-['Kanit',sans-serif] font-black leading-none select-none ${
-                index % 2 === 1 ? 'text-white' : 'text-black'
+                index % 2 === 1 ? 'text-stroke-numeral' : 'text-black dark:text-white'
               }`}
               style={{
-                fontSize: 'clamp(2.1rem, 10vw, 140px)',
-                ...(index % 2 === 1
-                  ? { WebkitTextStroke: '2px #000000', paintOrder: 'stroke fill' }
-                  : {}),
+                fontSize: 'clamp(2.1rem, 8vw, 112px)',
               }}
             >
               {numberLabel}
             </div>
 
-            <div className="flex flex-col gap-0.5 sm:gap-2 pt-0.5 sm:pt-2 lg:pt-3 min-w-0 flex-1">
-              <span className="font-light uppercase tracking-widest text-black/60 text-[10px] sm:text-xs lg:text-sm">
+            <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0 flex-1">
+              <span className="font-light uppercase tracking-widest text-black/60 dark:text-zinc-400 text-[10px] sm:text-xs">
                 {project.category}
               </span>
-              <h3 className="font-bold uppercase text-black leading-tight text-base sm:text-2xl lg:text-3xl break-words">
+              <h3 className="font-bold uppercase text-black dark:text-white leading-tight text-base sm:text-2xl lg:text-3xl break-words">
                 {project.title}
               </h3>
-              <p className="hidden md:block text-xs sm:text-sm text-[#71717A] font-normal">
-                {project.subtitle}
-              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0 pt-0.5 sm:pt-2 lg:pt-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-black bg-black text-white px-3.5 py-1.5 md:px-5 md:py-2 text-[11px] md:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors duration-200 hover:bg-white hover:text-black"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-black dark:border-zinc-100 bg-black dark:bg-zinc-100 text-white dark:text-black px-3.5 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors duration-200 hover:bg-white hover:text-black dark:hover:bg-zinc-900 dark:hover:text-white"
               >
                 <span>Live Demo</span>
                 <ExternalLink size={12} />
@@ -187,7 +182,7 @@ function StickyProjectCard({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-black bg-white text-black px-3.5 py-1.5 md:px-5 md:py-2 text-[11px] md:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors duration-200 hover:bg-black hover:text-white"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-black dark:border-zinc-600 bg-white dark:bg-zinc-950 text-black dark:text-zinc-100 px-3.5 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors duration-200 hover:bg-black hover:text-white dark:hover:bg-zinc-100 dark:hover:text-black dark:hover:border-zinc-100"
               >
                 <GitHubLogo size={13} />
                 <span>GitHub</span>
@@ -196,9 +191,9 @@ function StickyProjectCard({
           </div>
         </div>
 
-        {/* Body Row: Alternating Thumbnail + Project Details */}
+        {/* Body Row: Unified Compact Layout for Both Mobile and PC */}
         <div
-          className={`mt-3.5 md:mt-6 flex justify-between items-center flex-col gap-3.5 md:gap-6 lg:gap-10 ${
+          className={`mt-3.5 sm:mt-6 flex justify-between items-start flex-col gap-4 sm:gap-6 lg:gap-8 ${
             isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'
           }`}
         >
@@ -208,38 +203,53 @@ function StickyProjectCard({
           </div>
 
           {/* Details Column */}
-          <div className="lg:w-[56%] w-full min-w-0 space-y-3 md:space-y-4">
-            {/* Mobile Compact Summary + Collapsible Toggle */}
-            <div className="md:hidden flex items-center justify-between gap-2 pt-0.5">
-              {detailsOpen ? (
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-black/60">
-                  Overview &amp; Specs
-                </span>
-              ) : (
-                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                  {project.technologies.slice(0, 3).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded text-[11px] border border-black/20 bg-zinc-50 text-black font-medium whitespace-nowrap"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.technologies.length > 3 && (
-                    <span className="text-[11px] text-[#71717A] font-medium">
-                      +{project.technologies.length - 3}
-                    </span>
-                  )}
+          <div className="lg:w-[56%] w-full min-w-0 space-y-3 sm:space-y-4">
+            <p className="text-xs sm:text-sm text-[#71717A] dark:text-zinc-400 font-normal">
+              {project.subtitle}
+            </p>
+
+            {/* Compact 3-Column Metrics */}
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
+              {project.metrics.map((m) => (
+                <div
+                  key={m.label}
+                  className="min-w-0 p-2 sm:p-2.5 rounded-lg border border-black/15 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-center"
+                >
+                  <span className="block text-[11px] sm:text-xs lg:text-sm font-bold text-black dark:text-white tabular-nums break-words">
+                    {m.value}
+                  </span>
+                  <span className="block text-[9px] sm:text-[11px] text-[#71717A] dark:text-zinc-400 mt-0.5 break-words">
+                    {m.label}
+                  </span>
                 </div>
-              )}
+              ))}
+            </div>
+
+            {/* Tech Tags + Collapsible Description Toggle (Unified Mobile & PC) */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-0.5">
+              <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                {(detailsOpen ? project.technologies : project.technologies.slice(0, 3)).map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-0.5 sm:py-1 rounded text-[11px] sm:text-xs border border-black/20 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-black dark:text-zinc-200 font-medium whitespace-nowrap"
+                  >
+                    {tech}
+                  </span>
+                ))}
+                {!detailsOpen && project.technologies.length > 3 && (
+                  <span className="text-[11px] sm:text-xs text-[#71717A] dark:text-zinc-400 font-medium">
+                    +{project.technologies.length - 3}
+                  </span>
+                )}
+              </div>
 
               <button
                 type="button"
                 onClick={() => setDetailsOpen((prev) => !prev)}
                 aria-expanded={detailsOpen}
-                className="shrink-0 inline-flex items-center gap-1 px-3 py-1 rounded-full border border-black/25 bg-zinc-50 text-black text-xs font-semibold hover:bg-black hover:text-white transition-colors cursor-pointer"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/30 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-black dark:text-zinc-100 text-xs font-semibold hover:bg-black hover:text-white hover:border-black dark:hover:bg-zinc-100 dark:hover:text-black dark:hover:border-zinc-100 transition-colors cursor-pointer"
               >
-                <span>{detailsOpen ? 'Hide details' : 'Details'}</span>
+                <span>{detailsOpen ? 'Hide description' : 'Description'}</span>
                 <ChevronDown
                   size={14}
                   className={`transition-transform duration-200 ${detailsOpen ? 'rotate-180' : ''}`}
@@ -247,59 +257,16 @@ function StickyProjectCard({
               </button>
             </div>
 
-            {/* Full Details (Always visible on md+, collapsible on mobile) */}
-            <div className={`${detailsOpen ? 'block space-y-3 pt-1' : 'hidden'} md:block md:space-y-4`}>
-              <p className="md:hidden text-xs text-[#71717A] font-medium">
-                {project.subtitle}
-              </p>
-
-              {/* Metrics */}
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
-                {project.metrics.map((m) => (
-                  <div
-                    key={m.label}
-                    className="min-w-0 p-2 sm:p-3 rounded-lg border border-black/15 bg-zinc-50 text-center"
-                  >
-                    <span className="block text-[11px] sm:text-sm font-bold text-black tabular-nums break-words">
-                      {m.value}
-                    </span>
-                    <span className="block text-[9px] sm:text-[11px] text-[#71717A] mt-0.5 break-words">
-                      {m.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Highlights */}
-              <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm/6 text-[#52525B]">
-                {project.highlights.map((bullet, idx) => (
-                  <li key={idx} className="flex items-start gap-2 sm:gap-2.5 min-w-0">
-                    <span className="text-black font-bold mt-0.5 shrink-0">—</span>
-                    <span className="min-w-0 break-words">{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Technologies (shown inside details on expand or on md+) */}
-              <div className={`${detailsOpen ? 'flex' : 'hidden'} md:flex flex-wrap gap-1.5 sm:gap-2 pt-0.5`}>
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded text-xs border border-black/20 bg-zinc-50 text-black font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+            {/* Collapsible Interactive Overview / Architecture / Live Preview */}
+            {detailsOpen && <ProjectInteractiveTabs project={project} />}
           </div>
         </div>
 
         {/* Preserved LinkedIn-style Reactions, Comments & Share */}
-        <div className="mt-3.5 md:mt-5 border-t border-black/10 pt-2.5 md:pt-3">
+        <div className="mt-3.5 sm:mt-5 border-t border-black/10 dark:border-zinc-800 pt-2.5 sm:pt-3">
           <Suspense
             fallback={
-              <div className="px-2 py-2 text-xs text-[#71717A]">
+              <div className="px-2 py-2 text-xs text-[#71717A] dark:text-zinc-400">
                 Loading interactions...
               </div>
             }
@@ -320,7 +287,7 @@ function StickyProjectCard({
   );
 }
 
-export default function Projects() {
+export default function Projects({ selectedSkillFilter = null, onClearSkillFilter }) {
   const { getProjectData, loading, setReaction, addComment, toggleCommentLike } =
     useProjectInteractions();
   const cardsContainerRef = useRef(null);
@@ -328,6 +295,14 @@ export default function Projects() {
   const [isCompactViewport, setIsCompactViewport] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
+
+  const visibleProjects = selectedSkillFilter
+    ? projectsData.filter((project) =>
+        [...(project.skillTags || []), ...(project.technologies || [])].includes(
+          selectedSkillFilter
+        )
+      )
+    : projectsData;
 
   const registerCardRef = (index, el) => {
     cardRefs.current[index] = el;
@@ -378,12 +353,12 @@ export default function Projects() {
   return (
     <section
       id="work"
-      className="bg-white w-full pt-12 pb-16 lg:pt-20 lg:pb-28 px-5 lg:px-16 xl:px-24 text-black border-t border-black/10 overflow-x-clip"
+      className="bg-white dark:bg-zinc-950 w-full pt-12 pb-16 lg:pt-20 lg:pb-28 px-5 lg:px-16 xl:px-24 text-black dark:text-zinc-50 border-t border-black/10 dark:border-zinc-800 overflow-x-clip transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto">
         {/* Centered Reference Heading */}
         <motion.h2
-          className="text-2xl lg:text-4xl text-center text-black"
+          className="text-2xl lg:text-4xl text-center text-black dark:text-white"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -394,12 +369,12 @@ export default function Projects() {
 
         {/* Quick-Jump Index Pills (Single scrollable row on mobile, wrapped on tablet+) */}
         <div className="flex flex-nowrap md:flex-wrap justify-start md:justify-center gap-2 sm:gap-2.5 mt-6 lg:mt-9 overflow-x-auto pb-1.5 md:pb-0">
-          {projectsData.map((project, idx) => (
+          {visibleProjects.map((project, idx) => (
             <button
               key={project.id}
               type="button"
               onClick={() => scrollToProjectIndex(idx)}
-              className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 md:px-3.5 rounded-full border border-black/25 bg-zinc-50 hover:bg-black hover:text-white hover:border-black text-xs font-semibold text-black transition-colors duration-200 cursor-pointer whitespace-nowrap"
+              className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 md:px-3.5 rounded-full border border-black/25 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-black hover:text-white hover:border-black dark:hover:bg-zinc-100 dark:hover:text-black dark:hover:border-zinc-100 text-xs font-semibold text-black dark:text-zinc-100 transition-colors duration-200 cursor-pointer whitespace-nowrap"
             >
               <span className="font-mono text-[11px] opacity-65">
                 {String(idx + 1).padStart(2, '0')}
@@ -409,17 +384,43 @@ export default function Projects() {
           ))}
         </div>
 
+        {/* Active Skill Filter Pill (from clicking a Skill card or Ctrl+K) */}
+        {selectedSkillFilter && (
+          <div className="mt-4 flex justify-center">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border-2 border-black dark:border-zinc-200 bg-zinc-50 dark:bg-zinc-900 text-xs font-semibold text-black dark:text-zinc-100">
+              <span>
+                Filtered by skill:{' '}
+                <strong className="text-[#16A34A] dark:text-[#4ADE80]">
+                  {selectedSkillFilter}
+                </strong>{' '}
+                ({visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'})
+              </span>
+              {typeof onClearSkillFilter === 'function' && (
+                <button
+                  type="button"
+                  onClick={onClearSkillFilter}
+                  aria-label="Clear skill filter"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black dark:bg-zinc-100 text-white dark:text-black text-[11px] hover:opacity-80 cursor-pointer"
+                >
+                  <X size={11} />
+                  <span>Show all</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Sticky Stacking Cards Container */}
         <div
           ref={cardsContainerRef}
           className="mt-6 lg:mt-14 flex flex-col gap-6 sm:gap-14 lg:gap-24"
         >
-          {projectsData.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <StickyProjectCard
               key={project.id}
               project={project}
               index={index}
-              total={projectsData.length}
+              total={visibleProjects.length}
               isCompactViewport={isCompactViewport}
               registerCardRef={registerCardRef}
               interactionData={getProjectData(project.id)}

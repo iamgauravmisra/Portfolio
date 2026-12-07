@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --color-bg: #ffffff;
   --color-surface: #ffffff;
@@ -12,9 +14,47 @@
   --color-blue-dark: #27272a;
   --color-border: rgba(0, 0, 0, 0.12);
   --color-border-strong: rgba(0, 0, 0, 0.25);
+  --color-scrollbar-thumb: #d4d4d8;
+  --color-scrollbar-thumb-hover: #000000;
+  --illu-ink: #000000;
+  --illu-surface: #ffffff;
+  --illu-bar: #f4f4f5;
+  --illu-mint: #f0fdf4;
   --font-sora: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-main: var(--font-sora);
   -- : 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark {
+  --color-bg: #09090b;
+  --color-surface: #18181b;
+  --color-surface-subtle: #27272a;
+  --color-dark: #fafafa;
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --color-blue: #fafafa;
+  --color-blue-dark: #e4e4e7;
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-border-strong: rgba(255, 255, 255, 0.28);
+  --color-scrollbar-thumb: #3f3f46;
+  --color-scrollbar-thumb-hover: #fafafa;
+  --illu-ink: #e4e4e7;
+  --illu-surface: #18181b;
+  --illu-bar: #27272a;
+  --illu-mint: rgba(34, 197, 94, 0.14);
+}
+
+.text-stroke-editorial {
+  color: var(--color-bg);
+  -webkit-text-stroke: 1.25px var(--color-text-primary);
+  paint-order: stroke fill;
+}
+
+.text-stroke-numeral {
+  color: var(--color-surface);
+  -webkit-text-stroke: 2px var(--color-text-primary);
+  paint-order: stroke fill;
 }
 
 .font-sora {
@@ -55,7 +95,7 @@ body {
   overflow-x: clip;
 }
 
-/* Custom Scrollbar for Light Mode */
+/* Custom Scrollbar for Light/Dark Mode */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -63,11 +103,11 @@ body {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
+  background: var(--color-scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #000000;
+  background: var(--color-scrollbar-thumb-hover);
 }
 
 /* Marquee Text Animation */

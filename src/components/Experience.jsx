@@ -1,13 +1,30 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, Briefcase, GraduationCap } from 'lucide-react';
-import { achievements, professionalExperience, education } from '../data/portfolioData';
+import { Award, Briefcase, ExternalLink, GitBranch, GraduationCap } from 'lucide-react';
+import { GitHubLogo } from './BrandIcons';
+import { achievements, professionalExperience, education, personalInfo } from '../data/portfolioData';
 
 export default function Experience() {
+  const [githubData, setGithubData] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/github')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data) setGithubData(data);
+      })
+      .catch(() => {
+        // Silent fallback if API unavailable offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <section
       id="experience"
-      className="bg-black w-full py-12 lg:py-20 px-5 lg:px-16 xl:px-24 text-white overflow-x-clip"
+      className="bg-black w-full py-12 lg:py-20 px-5 lg:px-16 xl:px-24 text-white border-y border-transparent dark:border-zinc-800/80 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
         {/* Centered Reference Heading */}
@@ -194,6 +211,82 @@ export default function Experience() {
             )}
           </motion.div>
         </div>
+
+        {/* Live GitHub & Coding Activity Pulse */}
+        <motion.div
+          className="mt-6 bg-black p-5 sm:p-6 border border-[#D4D4D8]/60 rounded-md"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/15">
+            <div className="flex items-center gap-3">
+              <span className="w-9 h-9 rounded border border-white/30 bg-white text-black flex items-center justify-center shrink-0">
+                <GitHubLogo size={18} />
+              </span>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-semibold text-white text-base sm:text-lg">
+                    GitHub Engineering Activity
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-full border border-[#4ADE80]/40 bg-[#4ADE80]/10 text-[#4ADE80]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+                    {githubData?.source === 'live' ? 'Live GitHub Feed' : 'Verified Repos'}
+                  </span>
+                </div>
+                <p className="text-xs text-[#A1A1AA]">
+                  {githubData
+                    ? `@${githubData.username} · ${githubData.publicRepos} Public Repositories`
+                    : '@iamgauravmisra · Open Source & Production Builds'}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={githubData?.profileUrl || personalInfo.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 self-start sm:self-center px-3.5 py-1.5 rounded border border-white/30 text-xs font-semibold text-white hover:bg-white hover:text-black transition-colors"
+            >
+              <span>View GitHub</span>
+              <ExternalLink size={12} />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+            {(githubData?.repos || [
+              { name: 'Multi-Agents', language: 'Python', url: 'https://github.com/iamgauravmisra/Multi-Agents', description: 'Stateful multi-agent orchestration pipeline' },
+              { name: 'PDF-RAG-Assistant-', language: 'Python', url: 'https://github.com/iamgauravmisra/PDF-RAG-Assistant-', description: 'Document Q&A with ChromaDB vector search' },
+              { name: 'Chess-MinorProject', language: 'JavaScript', url: 'https://github.com/iamgauravmisra/Chess-MinorProject', description: 'Live two-player online chess platform' },
+              { name: 'Heart_Disease_Predictor', language: 'Python', url: 'https://github.com/iamgauravmisra/Heart_Disease_Predictor', description: 'Scikit-Learn clinical risk predictor' },
+            ]).map((repo) => (
+              <a
+                key={repo.name}
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-3.5 rounded border border-white/15 bg-zinc-950/70 hover:bg-[#27272A] hover:border-white/40 transition-all flex flex-col justify-between gap-2 min-w-0"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white truncate">
+                      <GitBranch size={12} className="text-[#4ADE80] shrink-0" />
+                      <span className="truncate">{repo.name}</span>
+                    </span>
+                    <ExternalLink size={11} className="text-[#A1A1AA] group-hover:text-white shrink-0" />
+                  </div>
+                  <p className="text-[11px] text-[#A1A1AA] mt-1.5 line-clamp-2">
+                    {repo.description}
+                  </p>
+                </div>
+                <span className="text-[10px] font-mono text-[#D4D4D8] pt-1 border-t border-white/10">
+                  {repo.language || 'Code'}
+                </span>
+              </a>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
