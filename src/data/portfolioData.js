@@ -4,6 +4,7 @@ export const personalInfo = {
   role: "Full Stack Developer & Software Engineer",
   tagline: "Specializing in Full-Stack Web & Mobile development, Python, React, Node.js, RAG, and Multi-Agent AI workflows.",
   location: "Satna, Madhya Pradesh, India",
+  hometown: "Karwi, Uttar Pradesh, India",
   phone: "+91 6394482175",
   email: "iamgauravmisra@gmail.com",
   secondaryEmail: "gauravmishrawork@gmail.com",

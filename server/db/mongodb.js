@@ -13,6 +13,7 @@ async function ensureIndexes(db) {
       db.collection('project_comments').createIndex({ projectId: 1, createdAt: 1 }),
       db.collection('comment_likes').createIndex({ commentId: 1, visitorToken: 1 }, { unique: true }),
       db.collection('contact_messages').createIndex({ createdAt: -1 }),
+      db.collection('portfolio_vectors').createIndex({ chunkId: 1 }, { unique: true }),
     ]).catch((err) => {
       globalThis._portfolioIndexesReady = null;
       throw err;

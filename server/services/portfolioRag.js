@@ -1,3 +1,4 @@
+import { getDatabase } from '../db/mongodb.js';
 import {
   achievements,
   education,
@@ -48,12 +49,14 @@ function buildKnowledgeChunks() {
 
   chunks.push({
     id: 'profile-summary',
-    title: `${personalInfo.name} — Overview & Contact`,
+    title: `${personalInfo.name} — Hometown, Location & Overview`,
     text: [
-      `${personalInfo.name} (${personalInfo.shortName}) is a ${personalInfo.role} based in ${personalInfo.location}.`,
+      `${personalInfo.name} (${personalInfo.shortName}) is a ${personalInfo.role}.`,
+      `Hometown / permanent residence: ${personalInfo.hometown || 'Karwi, Uttar Pradesh, India'}.`,
+      `Current city / study & office location: ${personalInfo.location}.`,
       personalInfo.tagline,
       ...personalInfo.summary,
-      `Email: ${personalInfo.email}. Phone: ${personalInfo.phone}. GitHub: ${personalInfo.socials.github}. LinkedIn: ${personalInfo.socials.linkedin}.`,
+      `Email: ${personalInfo.email}. Secondary Email: ${personalInfo.secondaryEmail}. Phone: ${personalInfo.phone}. GitHub: ${personalInfo.socials.github}. LinkedIn: ${personalInfo.socials.linkedin}.`,
     ].join(' '),
     citation: { label: 'Contact Gaurav', targetType: 'section', targetValue: 'contact' },
   });
@@ -61,9 +64,10 @@ function buildKnowledgeChunks() {
   professionalExperience.forEach((exp, idx) => {
     chunks.push({
       id: `experience-${idx}`,
-      title: `Work Experience — ${exp.role} at ${exp.organization}`,
+      title: `Work Experience & Office Place — ${exp.role} at ${exp.organization}`,
       text: [
-        `${exp.role} at ${exp.organization} in ${exp.location} (${exp.period}, ${exp.type}).`,
+        `${exp.role} at ${exp.organization} (${exp.period}, ${exp.type}).`,
+        `Office place / workplace location: ${exp.organization} office in ${exp.location}.`,
         exp.description,
         'Key contributions:',
         ...exp.contributions,
@@ -109,15 +113,31 @@ function buildKnowledgeChunks() {
     citation: { label: 'Explore Skills Grid', targetType: 'section', targetValue: 'skills' },
   });
 
+  const schoolingText = (education.schooling || [])
+    .map((s) => `${s.title} (${s.status}) from ${s.school}`)
+    .join('; ');
+
   chunks.push({
-    id: 'education-achievements',
-    title: 'Education & Achievements',
+    id: 'education-schooling',
+    title: 'College Education, Schooling & Hometown Background',
     text: [
-      `${education.degree} at ${education.institution}, ${education.location} (${education.period}).`,
+      `College: ${education.degree} at ${education.institution} located in ${education.location} (${education.period}).`,
       `Coursework: ${education.coursework.join(', ')}.`,
-      ...achievements.map((a) => `${a.title}: ${a.description}`),
-    ].join(' '),
+      schoolingText
+        ? `Schooling & High School Academic History (hometown schooling): ${schoolingText}.`
+        : '',
+      `Hometown: ${personalInfo.hometown || 'Karwi, Uttar Pradesh, India'}.`,
+    ]
+      .filter(Boolean)
+      .join(' '),
     citation: { label: 'View About & Education', targetType: 'section', targetValue: 'about' },
+  });
+
+  chunks.push({
+    id: 'achievements-awards',
+    title: 'Hackathon & Coding Achievements',
+    text: achievements.map((a) => `${a.title} (${a.tag}): ${a.description}`).join(' '),
+    citation: { label: 'View Experience & Awards', targetType: 'section', targetValue: 'experience' },
   });
 
   return chunks;
@@ -167,12 +187,13 @@ async function fetchGeminiEmbeddings(texts, apiKey) {
   }));
 
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${EMBEDDING_MODEL}:batchEmbedContents?key=${encodeURIComponent(
-      apiKey
-    )}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${EMBEDDING_MODEL}:batchEmbedContents`,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
       body: JSON.stringify({ requests }),
     }
   );
@@ -183,14 +204,44 @@ async function fetchGeminiEmbeddings(texts, apiKey) {
   return data.embeddings.map((item) => item.values);
 }
 
-async function retrieveTopChunks(query, geminiKey, topK = 4) {
+async function syncChunksToVectorDb(indexedChunks) {
+  try {
+    const db = await getDatabase();
+    const col = db.collection('portfolio_vectors');
+    const ops = indexedChunks.map((chunk) => ({
+      updateOne: {
+        filter: { chunkId: chunk.id },
+        update: {
+          $set: {
+            chunkId: chunk.id,
+            title: chunk.title,
+            text: chunk.text,
+            citation: chunk.citation,
+            vector: Array.isArray(chunk.vector) ? chunk.vector : null,
+            updatedAt: new Date(),
+          },
+        },
+        upsert: true,
+      },
+    }));
+    if (ops.length > 0) {
+      await col.bulkWrite(ops, { ordered: false });
+    }
+  } catch {
+    // Graceful no-op when MongoDB URI is not configured locally
+  }
+}
+
+async function retrieveTopChunks(query, geminiKey, topK = 6) {
   const chunks = buildKnowledgeChunks();
+  const signature = chunks.map((c) => `${c.id}:${c.text.length}`).join('|');
   const queryTokens = tokenize(query);
 
   let queryVec = null;
-  if (geminiKey && !geminiKey.startsWith('AQ.')) {
+  if (geminiKey) {
     try {
-      if (!cachedVectorIndex || cachedEmbeddingKey !== geminiKey) {
+      const cacheTag = `${geminiKey}:${signature}`;
+      if (!cachedVectorIndex || cachedEmbeddingKey !== cacheTag) {
         const docVectors = await fetchGeminiEmbeddings(
           chunks.map((c) => `${c.title}\n${c.text}`),
           geminiKey
@@ -200,15 +251,24 @@ async function retrieveTopChunks(query, geminiKey, topK = 4) {
             ...chunk,
             vector: docVectors[i],
           }));
-          cachedEmbeddingKey = geminiKey;
+        } else {
+          cachedVectorIndex = chunks;
         }
+        cachedEmbeddingKey = cacheTag;
+        await syncChunksToVectorDb(cachedVectorIndex);
       }
 
-      const [qVec] = (await fetchGeminiEmbeddings([query], geminiKey)) || [];
-      if (qVec) queryVec = qVec;
+      if (cachedVectorIndex[0]?.vector) {
+        const [qVec] = (await fetchGeminiEmbeddings([query], geminiKey)) || [];
+        if (qVec) queryVec = qVec;
+      }
     } catch {
       // Fall back smoothly to lexical RAG ranking if embedding endpoint fails
     }
+  } else if (!cachedVectorIndex || cachedEmbeddingKey !== `none:${signature}`) {
+    cachedVectorIndex = chunks;
+    cachedEmbeddingKey = `none:${signature}`;
+    await syncChunksToVectorDb(chunks);
   }
 
   const indexSource = cachedVectorIndex || chunks;
@@ -345,7 +405,7 @@ export async function queryPortfolioAssistant({ question, history = [] }) {
   const groqKey = process.env.GROQ_API_KEY?.trim();
   const openaiKey = process.env.OPENAI_API_KEY?.trim();
 
-  const { chunks, retrievalMethod } = await retrieveTopChunks(question, geminiKey, 3);
+  const { chunks, retrievalMethod } = await retrieveTopChunks(question, geminiKey, 6);
   const systemPrompt = buildSystemPrompt(chunks);
 
   const uniqueCitations = [];
